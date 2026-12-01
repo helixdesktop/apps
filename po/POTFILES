@@ -136,10 +136,8 @@ apps/music/src/tracker.rs
 apps/music/src/ui.rs
 apps/screenshot/src/args.rs
 apps/screenshot/src/main.rs
-apps/screenshot/src/naming.rs
+apps/screenshot/src/prefs.rs
 apps/screenshot/src/shell.rs
-apps/screenshot/src/shortcuts.rs
-apps/screenshot/src/ui.rs
 apps/settings/src/agents.rs
 apps/settings/src/bluez.rs
 apps/settings/src/cups.rs

@@ -323,7 +323,6 @@ msgstr "_Info zu Audio-Wiedergabe"
 #: apps/image-viewer/src/ui.rs:339 apps/logs/src/ui.rs:308
 #: apps/logs/src/ui.rs:310 apps/maps/src/ui.rs:492 apps/maps/src/ui.rs:494
 #: apps/music/src/ui.rs:480 apps/music/src/ui.rs:482
-#: apps/screenshot/src/ui.rs:290 apps/screenshot/src/ui.rs:292
 #: apps/settings/src/ui/mod.rs:220 apps/settings/src/ui/mod.rs:222
 #: apps/system-monitor/src/ui.rs:260 apps/system-monitor/src/ui.rs:262
 #: apps/terminal/src/window.rs:301 apps/terminal/src/window.rs:305
@@ -1406,10 +1405,9 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 #: apps/calendar/src/editor.rs:467 apps/document-scanner/src/shortcuts.rs:21
-#: apps/document-scanner/src/ui.rs:323 apps/screenshot/src/shortcuts.rs:20
-#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:144
-#: apps/text-editor/src/window.rs:181 apps/text-editor/src/window.rs:183
-#: apps/web/src/tab.rs:196
+#: apps/document-scanner/src/ui.rs:323 apps/text-editor/src/shortcuts.rs:16
+#: apps/text-editor/src/window.rs:144 apps/text-editor/src/window.rs:181
+#: apps/text-editor/src/window.rs:183 apps/web/src/tab.rs:196
 msgid "Save"
 msgstr "Speichern"
 
@@ -5306,8 +5304,8 @@ msgstr "Entsperren…"
 
 #: apps/disks/src/ui.rs:1211 apps/document-scanner/src/ui.rs:895
 #: apps/document-scanner/src/ui.rs:1564 apps/files/src/ui/jobs.rs:260
-#: apps/screenshot/src/ui.rs:646 apps/screenshot/src/ui.rs:707
-#: apps/terminal/src/window.rs:486 crates/helix-app-common/src/errors.rs:353
+#: apps/screenshot/src/main.rs:101 apps/terminal/src/window.rs:486
+#: crates/helix-app-common/src/errors.rs:353
 msgid "_Close"
 msgstr "_Schließen"
 
@@ -5850,7 +5848,7 @@ msgstr "Ungültige Argumente für die Nachbearbeitung: {e}"
 msgid "Could not keep the original of {file}: {e}"
 msgstr "Das Original von {file} konnte nicht behalten werden: {e}"
 
-#: apps/document-scanner/src/postproc.rs:118
+#: apps/document-scanner/src/postproc.rs:118 apps/screenshot/src/main.rs:72
 msgid "Could not run {program}: {e}"
 msgstr "{program} konnte nicht ausgeführt werden: {e}"
 
@@ -6173,8 +6171,8 @@ msgstr "Aktuelles Dokument speichern?"
 msgid "Documents that are not saved will be permanently lost."
 msgstr "Nicht gespeicherte Dokumente gehen endgültig verloren."
 
-#: apps/document-scanner/src/ui.rs:1266 apps/screenshot/src/ui.rs:687
-#: apps/text-editor/src/window.rs:142 apps/text-editor/src/window.rs:982
+#: apps/document-scanner/src/ui.rs:1266 apps/text-editor/src/window.rs:142
+#: apps/text-editor/src/window.rs:982
 msgid "_Save"
 msgstr "_Speichern"
 
@@ -6433,7 +6431,7 @@ msgstr "Kommentieren"
 msgid "Password protected"
 msgstr "Passwortgeschützt"
 
-#: apps/document-viewer/src/dialogs.rs:82
+#: apps/document-viewer/src/dialogs.rs:82 apps/screenshot/src/prefs.rs:98
 #: apps/settings/src/ui/extensions.rs:368
 msgid "None"
 msgstr "Keine"
@@ -6883,7 +6881,7 @@ msgid "manager"
 msgstr "Verwaltung"
 
 #: apps/files/src/archive.rs:184 apps/files/src/ops.rs:397
-#: apps/screenshot/src/shell.rs:79 apps/settings/src/agents.rs:1202
+#: apps/screenshot/src/shell.rs:44 apps/settings/src/agents.rs:1202
 #: apps/web/src/window.rs:2341
 msgid "Cancelled"
 msgstr "Abgebrochen"
@@ -7736,7 +7734,8 @@ msgstr "Umbenennen"
 msgid "Show Item Menu"
 msgstr "Objektmenü anzeigen"
 
-#: apps/files/src/ui/shortcuts.rs:67 apps/text-editor/src/shortcuts.rs:34
+#: apps/files/src/ui/shortcuts.rs:67 apps/screenshot/src/prefs.rs:93
+#: apps/text-editor/src/shortcuts.rs:34
 msgid "Editing"
 msgstr "Bearbeiten"
 
@@ -10852,19 +10851,15 @@ msgid "More Controls"
 msgstr "Weitere Bedienelemente"
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.desktop
-msgid "snapshot;capture;print;screenshot;area;window;"
-msgstr "Bildschirmfoto;Aufnahme;Druck;Screenshot;Bereich;Fenster;Snapshot;"
+msgid "snapshot;capture;print;screenshot;area;region;window;screen;"
+msgstr "Schnappschuss;Aufnahme;Drucken;Bildschirmfoto;Bereich;Region;Fenster;Bildschirm;"
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
 msgid ""
-"Screenshot saves an image of the whole screen, a window or a selected area. "
-"Take the picture after a delay, include the pointer, then copy it or save it "
-"to a file."
-msgstr ""
-"Bildschirmfoto speichert ein Bild des gesamten Bildschirms, eines Fensters "
-"oder eines ausgewählten Bereichs. Nehmen Sie das Bild nach einer Verzögerung "
-"auf, schließen Sie den Mauszeiger ein und kopieren Sie es anschließend oder "
-"speichern Sie es in einer Datei."
+"Screenshot takes a picture of a region, a window or a screen, picked with "
+"the mouse over the frozen screen. Every screenshot is saved and copied at "
+"once, and a notification offers to open, show, copy, delete or edit it."
+msgstr "Bildschirmfoto nimmt einen Bereich, ein Fenster oder einen Bildschirm auf, ausgewählt mit der Maus über dem eingefrorenen Bildschirm. Jedes Bildschirmfoto wird sofort gespeichert und kopiert, und eine Benachrichtigung bietet an, es zu öffnen, anzuzeigen, zu kopieren, zu löschen oder zu bearbeiten."
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
 msgid "Take screenshots"
@@ -10882,229 +10877,177 @@ msgstr "Bildschirm"
 msgid "screenshot"
 msgstr "Bildschirmfoto"
 
-#: apps/screenshot/src/args.rs:67
+#. Translators: a screenshot's file name; {stamp} is its date and time.
+#: apps/screenshot/src/args.rs:140
+msgid "Screenshot From {stamp}.png"
+msgstr "Bildschirmfoto vom {stamp}.png"
+
+#: apps/screenshot/src/args.rs:155
 msgid ""
 "invalid delay “{value}”: expected a number of seconds from 0 to {MAX_DELAY}"
 msgstr ""
 "ungültige Verzögerung „{value}“: erwartet wird eine Anzahl Sekunden von 0 "
 "bis {MAX_DELAY}"
 
-#: apps/screenshot/src/args.rs:89
+#: apps/screenshot/src/args.rs:170
+msgid "invalid notification timeout “{value}”: expected milliseconds"
+msgstr "ungültige Dauer der Benachrichtigung „{value}“: Millisekunden erwartet"
+
+#: apps/screenshot/src/args.rs:195
+msgid "unknown mode “{mode}”: expected region, window, output or active"
+msgstr "unbekannter Modus „{mode}“: region, window, output oder active erwartet"
+
+#: apps/screenshot/src/args.rs:217
+msgid "-- needs a command after it"
+msgstr "-- braucht danach einen Befehl"
+
+#: apps/screenshot/src/args.rs:222
 msgid "unexpected argument “{arg}”"
 msgstr "unerwartetes Argument „{arg}“"
 
-#: apps/screenshot/src/args.rs:104
+#: apps/screenshot/src/args.rs:233
 msgid "option --{what} needs a value"
 msgstr "Option --{what} benötigt einen Wert"
 
-#: apps/screenshot/src/args.rs:108
+#: apps/screenshot/src/args.rs:240
 msgid "option --{name} takes no value"
 msgstr "Option --{name} akzeptiert keinen Wert"
 
-#: apps/screenshot/src/args.rs:122
+#: apps/screenshot/src/args.rs:286
 msgid "unknown option --{name}"
 msgstr "unbekannte Option --{name}"
 
-#: apps/screenshot/src/args.rs:146
+#: apps/screenshot/src/args.rs:328
 msgid "option -{c} needs a value"
 msgstr "Option -{c} benötigt einen Wert"
 
-#: apps/screenshot/src/args.rs:156
+#: apps/screenshot/src/args.rs:346
 msgid "unknown option -{c}"
 msgstr "unbekannte Option -{c}"
 
-#: apps/screenshot/src/args.rs:161
-msgid "option --file needs a file name"
-msgstr "Option --file benötigt einen Dateinamen"
+#: apps/screenshot/src/args.rs:355
+msgid "option --filename needs a file name"
+msgstr "Option --filename braucht einen Dateinamen"
 
-#: apps/screenshot/src/main.rs:45 apps/screenshot/src/ui.rs:104
-msgid "Could not save {path}: {e}"
-msgstr "{path} konnte nicht gespeichert werden: {e}"
+#: apps/screenshot/src/args.rs:362
+msgid "option --output-folder needs a folder"
+msgstr "Option --output-folder braucht einen Ordner"
 
-#. Translators: the default file name of a screenshot; {when} is its date and time. ".png" is added after it.
-#: apps/screenshot/src/naming.rs:50
-msgid "Screenshot from {when}"
-msgstr "Bildschirmfoto vom {when}"
+#: apps/screenshot/src/args.rs:376
+msgid "active needs --mode=window or --mode=output"
+msgstr "active braucht --mode=window oder --mode=output"
 
-#: apps/screenshot/src/shell.rs:25
+#: apps/screenshot/src/args.rs:379
+msgid "-- COMMAND needs a saved file, not --clipboard-only"
+msgstr "-- BEFEHL braucht eine gespeicherte Datei, nicht --clipboard-only"
+
+#: apps/screenshot/src/args.rs:382
+msgid "-- COMMAND needs a saved file, not --raw"
+msgstr "-- BEFEHL braucht eine gespeicherte Datei, nicht --raw"
+
+#: apps/screenshot/src/main.rs:64
+msgid "Could not write the image: {e}"
+msgstr "Das Bild konnte nicht geschrieben werden: {e}"
+
+#: apps/screenshot/src/main.rs:79
+msgid "{program} failed ({status})"
+msgstr "{program} ist fehlgeschlagen ({status})"
+
+#: apps/screenshot/src/main.rs:100
+msgid "Could Not Take Screenshot"
+msgstr "Bildschirmfoto konnte nicht aufgenommen werden"
+
+#: apps/screenshot/src/prefs.rs:14
+msgid "Screenshot"
+msgstr "Bildschirmfoto"
+
+#: apps/screenshot/src/prefs.rs:15
+msgid "Take screenshots of a region, a window or a screen"
+msgstr "Bildschirmfotos eines Bereichs, eines Fensters oder eines Bildschirms aufnehmen"
+
+#: apps/screenshot/src/prefs.rs:94
 msgid ""
-"The desktop shell does not offer screenshots. Screenshot needs Helix or "
-"GNOME Shell."
-msgstr ""
-"Die Arbeitsumgebung bietet keine Bildschirmfotos an. Bildschirmfoto benötigt "
-"Helix oder GNOME Shell."
+"Screenshots are saved and copied at once. The notification that says so can "
+"open them in this app."
+msgstr "Bildschirmfotos werden sofort gespeichert und kopiert. Die Benachrichtigung darüber kann sie in dieser Anwendung öffnen."
 
-#: apps/screenshot/src/shell.rs:91
+#: apps/screenshot/src/prefs.rs:100
+msgid "Custom Command"
+msgstr "Eigener Befehl"
+
+#: apps/screenshot/src/prefs.rs:103
+msgid "Edit With"
+msgstr "Bearbeiten mit"
+
+#: apps/screenshot/src/prefs.rs:107
+msgid "Command"
+msgstr "Befehl"
+
+#: apps/screenshot/src/prefs.rs:110
+msgid ""
+"%f is replaced by the screenshot’s file; without it, the file is added at "
+"the end"
+msgstr "%f wird durch die Datei des Bildschirmfotos ersetzt; ohne es wird die Datei am Ende angehängt"
+
+#: apps/screenshot/src/prefs.rs:158
+msgid ""
+"The desktop shell does not offer this setting. It needs a newer Helix "
+"desktop."
+msgstr "Die Desktop-Shell bietet diese Einstellung nicht. Sie braucht einen neueren Helix-Desktop."
+
+#: apps/screenshot/src/prefs.rs:174
+msgid "Screenshot Preferences"
+msgstr "Einstellungen für Bildschirmfotos"
+
+#: apps/screenshot/src/shell.rs:29
+msgid ""
+"The desktop shell does not offer screenshots. Screenshot needs the Helix "
+"desktop."
+msgstr "Die Desktop-Shell bietet keine Bildschirmfotos. Bildschirmfoto braucht den Helix-Desktop."
+
+#: apps/screenshot/src/shell.rs:30
+msgid ""
+"The desktop shell does not offer Helix screenshots "
+"(org.helixdesktop.Screenshot). Screenshot needs a newer Helix desktop."
+msgstr "Die Desktop-Shell bietet keine Helix-Bildschirmfotos (org.helixdesktop.Screenshot). Bildschirmfoto braucht einen neueren Helix-Desktop."
+
+#: apps/screenshot/src/shell.rs:93
 msgid "Could not connect to the session bus: {e}"
 msgstr "Verbindung zum Sitzungsbus nicht möglich: {e}"
 
-#: apps/screenshot/src/shell.rs:107
+#: apps/screenshot/src/shell.rs:112
 msgid "Another screenshot is already being taken."
 msgstr "Es wird bereits ein anderes Bildschirmfoto aufgenommen."
 
-#: apps/screenshot/src/shell.rs:111
+#: apps/screenshot/src/shell.rs:116
 msgid "Could not register as a screenshot tool on the session bus: {e}"
 msgstr ""
 "Registrierung als Bildschirmfoto-Werkzeug auf dem Sitzungsbus nicht möglich: "
 "{e}"
 
-#: apps/screenshot/src/shell.rs:178
-msgid "The shell could not take the screenshot. Is a window focused?"
-msgstr ""
-"Die Shell konnte das Bildschirmfoto nicht aufnehmen. Ist ein Fenster "
-"fokussiert?"
+#: apps/screenshot/src/shell.rs:138
+msgid "Could not make a file for the image: {e}"
+msgstr "Für das Bild konnte keine Datei angelegt werden: {e}"
 
-#: apps/screenshot/src/shell.rs:180
-msgid "The shell could not take the screenshot."
-msgstr "Die Shell konnte das Bildschirmfoto nicht aufnehmen."
+#: apps/screenshot/src/shell.rs:177
+msgid "Could not read the image: {e}"
+msgstr "Das Bild konnte nicht gelesen werden: {e}"
 
-#: apps/screenshot/src/shell.rs:200
-msgid "Could not read the screenshot from {path}: {e}"
-msgstr "Das Bildschirmfoto konnte nicht aus {path} gelesen werden: {e}"
+#: apps/screenshot/src/shell.rs:181
+msgid "The shell did not write a PNG image."
+msgstr "Die Shell hat kein PNG-Bild geschrieben."
 
-#: apps/screenshot/src/shell.rs:207
-msgid "The shell wrote something other than a PNG image to {}."
-msgstr "Die Shell hat etwas anderes als ein PNG-Bild nach {} geschrieben."
-
-#: apps/screenshot/src/shell.rs:266
-msgid "The desktop shell does not support this kind of screenshot ({detail})."
-msgstr ""
-"Die Arbeitsumgebung unterstützt diese Art von Bildschirmfoto nicht "
-"({detail})."
-
-#: apps/screenshot/src/shell.rs:270
+#: apps/screenshot/src/shell.rs:215
 msgid "The desktop shell refused the screenshot: {detail}"
 msgstr "Die Arbeitsumgebung hat das Bildschirmfoto abgelehnt: {detail}"
 
-#: apps/screenshot/src/shell.rs:276
+#: apps/screenshot/src/shell.rs:220
 msgid "The shell reported an error ({name})."
 msgstr "Die Shell hat einen Fehler gemeldet ({name})."
 
-#: apps/screenshot/src/shell.rs:280
+#: apps/screenshot/src/shell.rs:226
 msgid "D-Bus error: {e}"
 msgstr "D-Bus-Fehler: {e}"
-
-#: apps/screenshot/src/shortcuts.rs:16 apps/screenshot/src/ui.rs:18
-#: apps/screenshot/src/ui.rs:367
-msgid "Screenshot"
-msgstr "Bildschirmfoto"
-
-#: apps/screenshot/src/shortcuts.rs:18
-msgid "Retake"
-msgstr "Erneut aufnehmen"
-
-#: apps/screenshot/src/shortcuts.rs:19
-msgid "Copy to Clipboard"
-msgstr "In die Zwischenablage kopieren"
-
-#: apps/screenshot/src/shortcuts.rs:21 apps/screenshot/src/ui.rs:363
-#: apps/screenshot/src/ui.rs:366
-msgid "New Screenshot"
-msgstr "Neues Bildschirmfoto"
-
-#: apps/screenshot/src/ui.rs:19
-msgid "Save images of your screen or individual windows"
-msgstr "Bilder Ihres Bildschirms oder einzelner Fenster speichern"
-
-#: apps/screenshot/src/ui.rs:149
-msgid "Copying screenshot…"
-msgstr "Bildschirmfoto wird kopiert…"
-
-#: apps/screenshot/src/ui.rs:200
-msgid "Screenshot of the whole screen, {width} × {height}"
-msgstr "Bildschirmfoto des gesamten Bildschirms, {width} × {height}"
-
-#: apps/screenshot/src/ui.rs:205
-msgid "Screenshot of a window, {width} × {height}"
-msgstr "Bildschirmfoto eines Fensters, {width} × {height}"
-
-#: apps/screenshot/src/ui.rs:210
-msgid "Screenshot of a selected area, {width} × {height}"
-msgstr "Bildschirmfoto eines ausgewählten Bereichs, {width} × {height}"
-
-#: apps/screenshot/src/ui.rs:283
-msgid "_About Screenshot"
-msgstr "_Info zu Bildschirmfoto"
-
-#: apps/screenshot/src/ui.rs:296
-msgid "_Screen"
-msgstr "_Bildschirm"
-
-#: apps/screenshot/src/ui.rs:297
-msgid "_Window"
-msgstr "_Fenster"
-
-#: apps/screenshot/src/ui.rs:298
-msgid "_Area"
-msgstr "Be_reich"
-
-#: apps/screenshot/src/ui.rs:310 apps/screenshot/src/ui.rs:314
-msgid "Take"
-msgstr "Aufnehmen"
-
-#: apps/screenshot/src/ui.rs:318
-msgid "_Delay in Seconds"
-msgstr "_Verzögerung in Sekunden"
-
-#: apps/screenshot/src/ui.rs:322
-msgid "Show _Pointer"
-msgstr "_Zeiger anzeigen"
-
-#: apps/screenshot/src/ui.rs:326
-msgid "Options"
-msgstr "Optionen"
-
-#: apps/screenshot/src/ui.rs:332
-msgid "_Take Screenshot"
-msgstr "Bildschirmfoto _aufnehmen"
-
-#: apps/screenshot/src/ui.rs:387
-msgid "_Retake"
-msgstr "_Erneut aufnehmen"
-
-#: apps/screenshot/src/ui.rs:390
-msgid "Take the screenshot again"
-msgstr "Das Bildschirmfoto erneut aufnehmen"
-
-#: apps/screenshot/src/ui.rs:394
-msgid "_Copy to Clipboard"
-msgstr "In die Zwischenablage _kopieren"
-
-#: apps/screenshot/src/ui.rs:400
-msgid "_Save…"
-msgstr "_Speichern…"
-
-#: apps/screenshot/src/ui.rs:614
-msgid "The capture thread failed."
-msgstr "Der Aufnahme-Thread ist fehlgeschlagen."
-
-#: apps/screenshot/src/ui.rs:629
-msgid "Could not load the screenshot: {e}"
-msgstr "Das Bildschirmfoto konnte nicht geladen werden: {e}"
-
-#: apps/screenshot/src/ui.rs:645
-msgid "Could Not Take Screenshot"
-msgstr "Bildschirmfoto konnte nicht aufgenommen werden"
-
-#: apps/screenshot/src/ui.rs:668
-msgid "Screenshot copied to clipboard"
-msgstr "Bildschirmfoto in die Zwischenablage kopiert"
-
-#: apps/screenshot/src/ui.rs:677
-msgid "PNG Images"
-msgstr "PNG-Bilder"
-
-#: apps/screenshot/src/ui.rs:682
-msgid "Save Screenshot"
-msgstr "Bildschirmfoto speichern"
-
-#: apps/screenshot/src/ui.rs:702
-msgid "Screenshot saved"
-msgstr "Bildschirmfoto gespeichert"
-
-#: apps/screenshot/src/ui.rs:706
-msgid "Could Not Save Screenshot"
-msgstr "Bildschirmfoto konnte nicht gespeichert werden"
 
 #: apps/settings/data/org.helixdesktop.Settings.desktop
 msgid "Configure the desktop and system"
@@ -19879,6 +19822,139 @@ msgstr "Geschäftlich"
 msgctxt "email, address or website type"
 msgid "Other"
 msgstr "Sonstige"
+
+#~ msgid "snapshot;capture;print;screenshot;area;window;"
+#~ msgstr "Bildschirmfoto;Aufnahme;Druck;Screenshot;Bereich;Fenster;Snapshot;"
+
+#~ msgid ""
+#~ "Screenshot saves an image of the whole screen, a window or a selected "
+#~ "area. Take the picture after a delay, include the pointer, then copy it "
+#~ "or save it to a file."
+#~ msgstr ""
+#~ "Bildschirmfoto speichert ein Bild des gesamten Bildschirms, eines "
+#~ "Fensters oder eines ausgewählten Bereichs. Nehmen Sie das Bild nach einer "
+#~ "Verzögerung auf, schließen Sie den Mauszeiger ein und kopieren Sie es "
+#~ "anschließend oder speichern Sie es in einer Datei."
+
+#~ msgid "option --file needs a file name"
+#~ msgstr "Option --file benötigt einen Dateinamen"
+
+#~ msgid "Could not save {path}: {e}"
+#~ msgstr "{path} konnte nicht gespeichert werden: {e}"
+
+#~ msgid "Screenshot from {when}"
+#~ msgstr "Bildschirmfoto vom {when}"
+
+#~ msgid ""
+#~ "The desktop shell does not offer screenshots. Screenshot needs Helix or "
+#~ "GNOME Shell."
+#~ msgstr ""
+#~ "Die Arbeitsumgebung bietet keine Bildschirmfotos an. Bildschirmfoto "
+#~ "benötigt Helix oder GNOME Shell."
+
+#~ msgid "The shell could not take the screenshot. Is a window focused?"
+#~ msgstr ""
+#~ "Die Shell konnte das Bildschirmfoto nicht aufnehmen. Ist ein Fenster "
+#~ "fokussiert?"
+
+#~ msgid "The shell could not take the screenshot."
+#~ msgstr "Die Shell konnte das Bildschirmfoto nicht aufnehmen."
+
+#~ msgid "Could not read the screenshot from {path}: {e}"
+#~ msgstr "Das Bildschirmfoto konnte nicht aus {path} gelesen werden: {e}"
+
+#~ msgid "The shell wrote something other than a PNG image to {}."
+#~ msgstr "Die Shell hat etwas anderes als ein PNG-Bild nach {} geschrieben."
+
+#~ msgid ""
+#~ "The desktop shell does not support this kind of screenshot ({detail})."
+#~ msgstr ""
+#~ "Die Arbeitsumgebung unterstützt diese Art von Bildschirmfoto nicht "
+#~ "({detail})."
+
+#~ msgid "Retake"
+#~ msgstr "Erneut aufnehmen"
+
+#~ msgid "Copy to Clipboard"
+#~ msgstr "In die Zwischenablage kopieren"
+
+#~ msgid "New Screenshot"
+#~ msgstr "Neues Bildschirmfoto"
+
+#~ msgid "Save images of your screen or individual windows"
+#~ msgstr "Bilder Ihres Bildschirms oder einzelner Fenster speichern"
+
+#~ msgid "Copying screenshot…"
+#~ msgstr "Bildschirmfoto wird kopiert…"
+
+#~ msgid "Screenshot of the whole screen, {width} × {height}"
+#~ msgstr "Bildschirmfoto des gesamten Bildschirms, {width} × {height}"
+
+#~ msgid "Screenshot of a window, {width} × {height}"
+#~ msgstr "Bildschirmfoto eines Fensters, {width} × {height}"
+
+#~ msgid "Screenshot of a selected area, {width} × {height}"
+#~ msgstr "Bildschirmfoto eines ausgewählten Bereichs, {width} × {height}"
+
+#~ msgid "_About Screenshot"
+#~ msgstr "_Info zu Bildschirmfoto"
+
+#~ msgid "_Screen"
+#~ msgstr "_Bildschirm"
+
+#~ msgid "_Window"
+#~ msgstr "_Fenster"
+
+#~ msgid "_Area"
+#~ msgstr "Be_reich"
+
+#~ msgid "Take"
+#~ msgstr "Aufnehmen"
+
+#~ msgid "_Delay in Seconds"
+#~ msgstr "_Verzögerung in Sekunden"
+
+#~ msgid "Show _Pointer"
+#~ msgstr "_Zeiger anzeigen"
+
+#~ msgid "Options"
+#~ msgstr "Optionen"
+
+#~ msgid "_Take Screenshot"
+#~ msgstr "Bildschirmfoto _aufnehmen"
+
+#~ msgid "_Retake"
+#~ msgstr "_Erneut aufnehmen"
+
+#~ msgid "Take the screenshot again"
+#~ msgstr "Das Bildschirmfoto erneut aufnehmen"
+
+#~ msgid "_Copy to Clipboard"
+#~ msgstr "In die Zwischenablage _kopieren"
+
+#~ msgid "_Save…"
+#~ msgstr "_Speichern…"
+
+#~ msgid "The capture thread failed."
+#~ msgstr "Der Aufnahme-Thread ist fehlgeschlagen."
+
+#~ msgid "Could not load the screenshot: {e}"
+#~ msgstr "Das Bildschirmfoto konnte nicht geladen werden: {e}"
+
+#~ msgid "Screenshot copied to clipboard"
+#~ msgstr "Bildschirmfoto in die Zwischenablage kopiert"
+
+#~ msgid "PNG Images"
+#~ msgstr "PNG-Bilder"
+
+#~ msgid "Save Screenshot"
+#~ msgstr "Bildschirmfoto speichern"
+
+#~ msgid "Screenshot saved"
+#~ msgstr "Bildschirmfoto gespeichert"
+
+#~ msgid "Could Not Save Screenshot"
+#~ msgstr "Bildschirmfoto konnte nicht gespeichert werden"
 
 #~ msgid ""
 #~ "screen lock;lock;blank;idle;recent files;file "
