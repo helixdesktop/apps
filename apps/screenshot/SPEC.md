@@ -1,215 +1,187 @@
 # Screenshot
 
-Drop-in replacement for the classic GNOME Screenshot app
-(`gnome-screenshot`).
+Screenshots the way [Hyprshot](https://github.com/Gustash/Hyprshot)
+takes them (helixdesktop/apps#217): press a key or run a command, pick a
+region, a window or a screen with the mouse, and the image is saved,
+copied and announced. It replaces the classic GNOME Screenshot app
+(`gnome-screenshot`), whose command-line options still work.
 
 - **App ID**: `org.helixdesktop.Screenshot`
 - **Binary**: `helix-screenshot`
 - **Crate**: `apps/screenshot`
 
 ## Purpose
-Take a screenshot of the whole screen, of the focused window or of an
-area the user drags out, after an optional delay; then save it as a PNG
-file or copy it to the clipboard. Also usable from the command line and
-from keyboard shortcuts without showing a window.
-
 Wayland does not let ordinary clients read the screen, so every capture
-is made by the desktop shell. This is what X11-only tools such as
-xfce4-screenshooter cannot do under Helix (area selection in particular).
-
-## Main windows
-- **Options**: what to capture, delay, pointer, *Take Screenshot*.
-- **Preview**: the captured image with *Retake*, *Copy to Clipboard*,
-  *Save…* and *New Screenshot*.
+is made by the desktop shell. The shell does all of it: freezing the
+screen, the picker, the capture overlay, saving, the clipboard and the
+notification (helixdesktop/desktop#313). This program asks for a
+screenshot with the options it was given, waits for it, and then writes
+the image to standard output (`--raw`) or runs a command with the file.
+It has no window of its own except its preferences.
 
 ## Contracts used
-- D-Bus `org.gnome.Shell.Screenshot` (bus `org.gnome.Shell`, object
-  `/org/gnome/Shell/Screenshot`): `Screenshot`, `ScreenshotWindow`,
-  `ScreenshotArea`, `SelectArea`
-  (`helixdesktop/spec/contracts/dbus/org.gnome.Shell.Screenshot.md`).
+- D-Bus `org.helixdesktop.Screenshot` (bus `org.gnome.Shell`, object
+  `/org/gnome/Shell/Screenshot`), Helix-private: `Capture(a{sv}) → a{sv}`
+  (`helixdesktop/spec/contracts/dbus/org.helixdesktop.Screenshot.md`).
 - D-Bus well-known name `org.gnome.Screenshot` on the session bus, owned
   while a capture runs: the shell only answers callers that own it.
-- Helix-private `org.helixdesktop.ScreenshotWindowPicker.PickWindow` at the same
-  object (optional; see "Window").
-- XDG user directories (`XDG_PICTURES_DIR`), `XDG_RUNTIME_DIR`.
-- The clipboard (`image/png` and the other image formats GTK offers for a
-  texture).
+- GSettings `org.helixdesktop.shell` `screenshot-edit-command` (the
+  preferences; `contracts/gsettings/org.helixdesktop.shell.md`), when
+  the installed shell schema has it.
+- XDG user directories (`XDG_PICTURES_DIR`, through the shell),
+  `XDG_RUNTIME_DIR`.
 
 ## Non-goals
 - File formats other than PNG (the shell always writes PNG).
-- Effects on the captured window (drop shadow, border effects) and ICC
-  profile embedding.
-- The `org.gnome.gnome-screenshot` GSettings schema: it is not installed
-  on GNOME 51 systems (the app was retired in favour of the shell's
-  screenshot UI), so the choices are kept in an app-private file instead.
-- Taking screenshots without a shell that implements the interface (X11
-  window managers, other Wayland compositors): the app reports the error.
+- Taking screenshots without a shell that implements
+  `org.helixdesktop.Screenshot` (GNOME Shell, older Helix, other
+  compositors): the app says so and exits (below).
+- Drawing on screenshots: the annotator is helixdesktop/apps#218.
+- The `org.gnome.gnome-screenshot` GSettings schema (not installed on
+  GNOME 51 systems).
 
 ---
 
 ## Behaviour (derived spec)
 
-### Options page
-- One `AdwApplicationWindow` (default 560×520, minimum 360×400) holding
-  both pages in a `GtkStack`. Header bar with the primary menu (*About
-  Screenshot*, *Quit*). Content, top to bottom:
-  - under the heading "Take", a row of three linked toggle buttons (icon
-    above label, with mnemonics) choosing the mode, exactly one active:
-    **Screen** (the whole desktop, all monitors), **Window** (a window),
-    **Area** (a rectangle the user drags out); for assistive technology
-    the row is a group named "Take";
-  - under "Options", a boxed list with **Delay in Seconds** (`AdwSpinRow`,
-    0–99, step 1) and **Show Pointer** (`AdwSwitchRow`), the latter
-    insensitive in Area mode because the shell's area capture has no
-    pointer option;
-  - a **Take Screenshot** button (pill, suggested action). Enter activates
-    it.
-- The choices (mode, delay, pointer) and the last folder a screenshot was
-  saved to are kept in `$XDG_CONFIG_HOME/helix-screenshot/settings.json`
-  (written when *Take Screenshot* is pressed and after a save) and
-  restored at start. A missing or broken file means the defaults: Screen,
-  0 s, pointer off. Command-line choices override them for that run.
-
-### Taking the screenshot
-1. The window hides (it is never part of the image).
-2. **Area**: the shell's area selection runs (`SelectArea`). If the user
-   cancels it (Escape, right click), the window comes back unchanged and
-   nothing else happens.
-3. The delay runs (with the window still hidden). A short settling pause
-   (about 0.3 s) follows hiding the window or ending the selection so that
-   neither shows in the image.
-4. The capture: `Screenshot(pointer, flash, file)`,
-   `ScreenshotWindow(true, pointer, flash, file)` or
-   `ScreenshotArea(x, y, w, h, flash, file)` with the rectangle from step
-   2. `flash` is true. `file` is a fresh absolute path in
-   `$XDG_RUNTIME_DIR` (the user cache directory when unset), named
-   `helix-screenshot-<pid>-<n>.png`.
-5. The file the shell reports (`filename_used`) is read into memory and
-   deleted, so no temporary file outlives the capture. The image is shown
-   on the preview page and the window comes back.
-- All D-Bus traffic for one capture (name request, selection, capture)
-  uses one private session-bus connection that owns `org.gnome.Screenshot`;
-  it is closed after the capture, which releases the name. If the name is
-  already owned (another screenshot tool is busy) the capture fails with
-  "Another screenshot is already being taken."
-- The D-Bus calls run on a worker thread (`gio::spawn_blocking`); the UI
-  never blocks.
-
-### Window mode
-- `ScreenshotWindow` captures the *focused* window. Because this window is
-  hidden, that is the window that had focus before (or the one the user
-  focused during the delay), as in the classic app; the window frame Helix
-  draws for X11 windows is included.
-- From the options page with a delay of 0, the shell's window picker is
-  used instead when it is offered (`org.helixdesktop.ScreenshotWindowPicker`
-  `PickWindow`): the user clicks the window to capture; Escape cancels and
-  returns to the window, as for Area. When the shell does not have the
-  picker (`UnknownMethod`/`UnknownInterface`/`UnknownObject`), the focused
-  window is captured.
-
-### Errors
-- Any failure shows an `AdwAlertDialog` "Could Not Take Screenshot" with
-  the reason, and the options page returns. Reasons:
-  - no session bus;
-  - no shell: `org.gnome.Shell` has no owner — "The desktop shell does
-    not offer screenshots. Screenshot needs Helix or GNOME Shell.";
-  - access denied by the shell (the D-Bus error message is shown);
-  - `success` false: "The shell could not take the screenshot." plus, in
-    Window mode, "Is a window focused?" (the shell also refuses while the
-    session is locked);
-  - the file could not be read or is not an image.
-
-### Preview page
-- Header bar: a back button (*New Screenshot*, also `Escape`/`Alt+Left`)
-  returns to the options page and drops the image; title "Screenshot".
-- The image, scaled down to fit (never up), inside a card frame; its pixel
-  size as the subtitle ("1920 × 1080"). Its alternative text says what was
-  captured and the size ("Screenshot of the whole screen, 1920 × 1080";
-  "… of a window", "… of a selected area").
-- Bottom: **Retake** (`Ctrl+R`), **Copy to Clipboard** (`Ctrl+C`) and
-  **Save…** (suggested, `Ctrl+S`). In one row, centred, when the window is wide enough
-  for it; otherwise a centred column of equally wide buttons, so long
-  labels never make the window wider (`row_or_column.rs`).
-- **Retake** takes the same screenshot again, with the same options
-  (delay, pointer): the whole screen again; in Window mode the window
-  again (clicked again where the shell offers the window picker); in Area
-  mode a new area is selected. The new image replaces the shown one. If
-  the new selection is cancelled, the image already shown stays; if the
-  capture fails, the options page comes back with the reason, as for
-  *Take Screenshot*.
-- **Save…** opens a `GtkFileDialog` (save mode) in the last folder a
-  screenshot was saved to, or the pictures directory, or the home
-  directory, with the name
-  `Screenshot from YYYY-MM-DD HH-MM-SS.png` (local time of the capture).
-  The PNG bytes are written as they came from the shell; the folder is
-  remembered; a toast "Screenshot saved" follows. A write error shows an
-  alert with the reason.
-- **Copy to Clipboard** puts the image on the clipboard as a texture and
-  shows the toast "Screenshot copied to clipboard".
-
-### Keeping the clipboard
-- Wayland drops a clipboard's content when the app that owns it exits. So
-  when the window is closed (or the app quits through `Ctrl+Q`) while this
-  app still owns the clipboard, the window goes away but the process stays
-  in the background until another app takes the clipboard, then exits.
+### Starting it
+- **From the app grid, or with no options** (`-i` too): the shell's
+  capture overlay opens over the frozen screen, with its toolbar (Region,
+  Window, Screen; Show Pointer; a timer menu of 3, 5 and 10 seconds;
+  Capture; Close), fully usable with the keyboard
+  (`contracts/dbus/org.gnome.Shell.Screenshot.md`, "Capture overlay").
+  The old options and preview window are gone; the notification's
+  buttons replace the preview.
+- **With a mode** (`--mode`, `-a`, `-w`): that capture at once, with no
+  toolbar.
+- **`--preferences`** (also the launcher's *Preferences* action): the
+  preferences window.
 
 ### Command line
-`helix-screenshot [OPTION…]`, options compatible with `gnome-screenshot`:
+`helix-screenshot [OPTION…] [-- COMMAND [ARG…]]`
 
 | Option | Meaning |
 |---|---|
-| `-w`, `--window` | Window mode |
-| `-a`, `--area` | Area mode |
-| `-d N`, `--delay N`, `--delay=N` | Delay in seconds (0–99) |
-| `-p`, `--include-pointer` | Show the pointer (Screen and Window) |
-| `-b`, `--include-border` | Include the window frame (default) |
-| `-B`, `--remove-border` | Leave out the window frame |
-| `-c`, `--clipboard` | Copy the result to the clipboard |
-| `-f PATH`, `--file PATH`, `--file=PATH` | Save to PATH (overwriting) |
-| `-i`, `--interactive` | Open the options page with these choices |
-| `-h`, `--help` | Usage |
-| `--version` | Version |
+| `-m MODE`, `--mode MODE`, `--mode=MODE` | `region` (drag out a rectangle, taken when the drag ends), `window` (click a window, highlighted under the pointer), `output` (click a screen, highlighted under the pointer); `active` makes `window` or `output` take the focused window or the screen under the pointer without picking (`-m window -m active`, as Hyprshot) |
+| `--active` | the same as `--mode active` |
+| `-z`, `--freeze` | pick over the frozen screen (the default) |
+| `--no-freeze` | pick over the live screen; the capture is taken when the pick ends (e.g. to take a playing video afterwards) |
+| `-d N`, `--delay N`, `--delay=N` | count down N seconds first (0–99; a small countdown that is never in the image); picking starts, and the screen freezes, when it ends |
+| `-p`, `--include-pointer` | draw the pointer into the image |
+| `-b`, `--include-border` / `-B`, `--remove-border` | the active window with or without the title bar Helix draws for X11 windows (default: with) |
+| `-o DIR`, `--output-folder DIR` | save in DIR (relative to the working directory), named `Screenshot From YYYY-MM-DD HH-MM-SS.png`; default: the `Screenshots` folder of the pictures directory |
+| `-f NAME`, `--filename NAME`, `--file NAME` | save as NAME, in DIR with `-o`, else relative to the working directory (as gnome-screenshot did); an existing file is replaced |
+| `--clipboard-only`, `-c`, `--clipboard` | copy only, save no file |
+| `-r`, `--raw` | write the PNG image to standard output only (not saved, copied or announced) |
+| `-s`, `--silent` | no notification |
+| `-t MS`, `--notif-timeout MS` | the notification's time on screen in milliseconds (0: until dismissed) |
+| `-- COMMAND [ARG…]` | after saving, run COMMAND with its arguments and the file's path, and wait for it |
+| `-w`, `--window` | gnome-screenshot's: the focused window (`--mode window --active`) |
+| `-a`, `--area` | gnome-screenshot's: `--mode region` |
+| `-i`, `--interactive` | the capture overlay |
+| `--preferences` | the preferences window |
+| `-h`, `--help` / `--version` | usage / version |
 
-Short flags can be grouped (`-ac`, `-d5`). Unknown options or a bad delay
-print the usage to stderr and exit with status 2.
+- Short options can be grouped and take values attached or apart
+  (`-ac`, `-d5`, `-mregion`, `-pfout.png`). The last mode given wins.
+- **gnome-screenshot's default.** With none of `--mode`, `-a`, `-w` and
+  `-i`, any of `-c`, `-f`, `-d`, `-p`, `-b` or `-B` takes every screen at
+  once (no picking), as `gnome-screenshot` did, so existing shortcuts
+  and scripts keep working; `-i` with them opens the overlay with those
+  choices (the timer set to the delay).
+- **Always saved and copied.** Every screenshot is saved and put on the
+  clipboard (`image/png`); there is no setting for it. `--clipboard-only`
+  and `--raw` are for scripts.
+- Errors: an unknown option, a bad value, `--active` without `window` or
+  `output`, `--clipboard-only` or `--raw` with `-- COMMAND`, or `--`
+  without a command print the usage to standard error and exit with
+  status 2.
 
-- No options, or `-i`: the window opens on the options page (with the
-  given mode, delay and pointer).
-- With `-c` and/or `-f`: the screenshot is taken at once, nothing is shown
-  except the shell's own selection UI in Area mode, and the result goes to
-  the clipboard and/or the file. Errors go to stderr with status 1; a
-  cancelled selection exits quietly with status 1.
-  - `-f` alone does not start GTK at all. A relative PATH is relative to
-    the working directory; the file is written as PNG whatever its
-    extension.
-  - `-c`: Wayland only lets the focused app set the clipboard, so a small
-    window ("Copying screenshot…") appears for a moment, takes the
-    clipboard, and hides; the process then stays in the background until
-    another app takes the clipboard (see "Keeping the clipboard").
-- Mode, delay or pointer options without `-c`, `-f` or `-i` (e.g. a
-  shortcut bound to `helix-screenshot -a`): the screenshot is taken at
-  once and the window opens on its preview page. If the selection is
-  cancelled the app exits.
+### What happens
+1. The program opens its own session-bus connection, claims
+   `org.gnome.Screenshot` (never queued: "Another screenshot is already
+   being taken." when another tool holds it) and calls `Capture` with:
+   `mode` (`overlay`, `screen`, `region`, `window`, `output`), `active`,
+   `freeze`, `pointer`, `frame`, `delay`; `save` (false with
+   `--clipboard-only` or `--raw`), `path` (absolute, from `-o`/`-f`)
+   with `overwrite` (true with `-f`); `copy` (false with `--raw`),
+   `notify` (false with `--silent` or `--raw`), `notify-timeout`; and
+   with `--raw` `raw-fd`, an unnamed file in `XDG_RUNTIME_DIR` the shell
+   writes the image into. The name is released afterwards.
+2. The shell picks, freezes, captures, saves, copies and announces.
+3. `--raw`: the image (checked to be a PNG) goes to standard output.
+   `-- COMMAND`: COMMAND runs with the saved file's path as its last
+   argument; its failure is the program's.
+- Exit status: 0 done; 1 cancelled (Escape, right click, Close; nothing
+  is printed) or failed; 2 a usage error.
 
-### Shortcuts
-| Keys | Action |
-|---|---|
-| `Enter` | Take Screenshot (options page) |
-| `Ctrl+S` | Save… (preview) |
-| `Ctrl+R` | Retake (preview) |
-| `Ctrl+C` | Copy to Clipboard (preview) |
-| `Escape`, `Alt+Left` | New Screenshot (preview) |
-| `Ctrl+W` | Close window |
-| `Ctrl+Q` | Quit |
+### Errors
+The reason goes to standard error. When standard error is not a
+terminal (started from the app grid or a shortcut) a dialog "Could Not
+Take Screenshot" also shows it. Reasons:
+- no session bus;
+- no shell: "The desktop shell does not offer screenshots. Screenshot
+  needs the Helix desktop.";
+- a shell without `org.helixdesktop.Screenshot`: "The desktop shell does
+  not offer Helix screenshots (org.helixdesktop.Screenshot). Screenshot
+  needs a newer Helix desktop.";
+- access denied by the shell (its message is shown);
+- the shell's failure (locked session, no focused window, a file that
+  could not be written: its message);
+- with `--raw`, an image that is not a PNG, or standard output that
+  cannot be written; with `-- COMMAND`, a command that cannot be started
+  or fails.
+
+### The notification (the shell's)
+"Screenshot captured", with the image as icon and a preview; clicking it
+opens the image; buttons **Show in Files**, **Copy**, **Delete** (to the
+trash) and, when an editor is set (below), **Edit with APP**. An
+**Annotate** button for helixdesktop/apps#218 stays hidden until the
+annotator exists.
+
+### Preferences
+- One `AdwApplicationWindow` ("Screenshot Preferences", default
+  520×360) with a header bar and one group, **Editing**: "Screenshots are
+  saved and copied at once. The notification that says so can open them
+  in this app."
+  - **Edit With** (`AdwComboRow`): *None*, the installed apps that open
+    PNG images (by name, sorted, this app left out), *Custom Command*.
+    Choosing *None* or an app stores it at once: an empty string, or the
+    app's command line (`gimp-2.10 %U`).
+  - **Command** (`AdwEntryRow`, shown for *Custom Command*), stored when
+    applied (its apply button or Enter). Its tooltip: "%f is replaced by
+    the screenshot’s file; without it, the file is added at the end".
+- The window opens on what is stored: *None* for an empty value, the app
+  whose command line it is, else *Custom Command* with the command.
+- When the installed `org.helixdesktop.shell` lacks the key (an older
+  shell, or none), the rows are insensitive and the group says "The
+  desktop shell does not offer this setting. It needs a newer Helix
+  desktop."
+- `Ctrl+W` closes the window, `Ctrl+Q` quits.
 
 ### Process model
-- `NON_UNIQUE`: every invocation is its own process (a shortcut can take a
-  screenshot while a window is open; a background process keeping the
-  clipboard does not swallow later invocations).
+- `NON_UNIQUE`: every invocation is its own process; a capture never
+  starts GTK (only the error dialog and the preferences do). The shell
+  owns the clipboard's image (through the compositor), so the program
+  exits as soon as the capture is done.
+
+### Shortcuts (the shell's)
+Print opens the overlay, Shift+Print takes every screen, Alt+Print the
+focused window (GNOME's keys, GNOME's meanings); Helix adds Ctrl+Print
+(click a screen) and Ctrl+Alt+Print (click a window)
+(`contracts/gsettings/shell-keys.md`). For other bindings, a custom
+shortcut can run `helix-screenshot --mode …`.
 
 ## Decisions
-- Capture through the shell's `org.gnome.Shell.Screenshot` (as the GNOME
-  app does) rather than the Screenshot portal: the portal asks for
-  permission and offers no area selection of its own.
-- Temporary file in the runtime directory, deleted at once; the image
-  lives in memory until saved, so a closed window leaves no files.
+- Capture through the shell's Helix-private interface rather than the
+  Screenshot portal (which asks for permission and has no picker of its
+  own) or `org.gnome.Shell.Screenshot` (no freeze, no modes, no
+  overlay).
+- Always save and copy (Hyprshot's default); no setting.
+- No options window: the shell's overlay is the one UI, reachable from
+  the app grid, for touch and for screen readers.
+- Freeze on by default; `--no-freeze` to pick over live content.
+- A delay counts down before the freeze, so hover states and menus
+  opened meanwhile are in the image.
+- Editing in an external app ("Edit with"); the built-in annotator is
+  helixdesktop/apps#218.

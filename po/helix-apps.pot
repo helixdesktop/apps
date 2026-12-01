@@ -315,7 +315,6 @@ msgstr ""
 #: apps/image-viewer/src/ui.rs:339 apps/logs/src/ui.rs:308
 #: apps/logs/src/ui.rs:310 apps/maps/src/ui.rs:492 apps/maps/src/ui.rs:494
 #: apps/music/src/ui.rs:480 apps/music/src/ui.rs:482
-#: apps/screenshot/src/ui.rs:290 apps/screenshot/src/ui.rs:292
 #: apps/settings/src/ui/mod.rs:220 apps/settings/src/ui/mod.rs:222
 #: apps/system-monitor/src/ui.rs:260 apps/system-monitor/src/ui.rs:262
 #: apps/terminal/src/window.rs:301 apps/terminal/src/window.rs:305
@@ -1380,10 +1379,9 @@ msgid "Cancel"
 msgstr ""
 
 #: apps/calendar/src/editor.rs:467 apps/document-scanner/src/shortcuts.rs:21
-#: apps/document-scanner/src/ui.rs:323 apps/screenshot/src/shortcuts.rs:20
-#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:144
-#: apps/text-editor/src/window.rs:181 apps/text-editor/src/window.rs:183
-#: apps/web/src/tab.rs:196
+#: apps/document-scanner/src/ui.rs:323 apps/text-editor/src/shortcuts.rs:16
+#: apps/text-editor/src/window.rs:144 apps/text-editor/src/window.rs:181
+#: apps/text-editor/src/window.rs:183 apps/web/src/tab.rs:196
 msgid "Save"
 msgstr ""
 
@@ -5233,8 +5231,8 @@ msgstr ""
 
 #: apps/disks/src/ui.rs:1211 apps/document-scanner/src/ui.rs:895
 #: apps/document-scanner/src/ui.rs:1564 apps/files/src/ui/jobs.rs:260
-#: apps/screenshot/src/ui.rs:646 apps/screenshot/src/ui.rs:707
-#: apps/terminal/src/window.rs:486 crates/helix-app-common/src/errors.rs:353
+#: apps/screenshot/src/main.rs:101 apps/terminal/src/window.rs:486
+#: crates/helix-app-common/src/errors.rs:353
 msgid "_Close"
 msgstr ""
 
@@ -5755,7 +5753,7 @@ msgstr ""
 msgid "Could not keep the original of {file}: {e}"
 msgstr ""
 
-#: apps/document-scanner/src/postproc.rs:118
+#: apps/document-scanner/src/postproc.rs:118 apps/screenshot/src/main.rs:72
 msgid "Could not run {program}: {e}"
 msgstr ""
 
@@ -6075,8 +6073,8 @@ msgstr ""
 msgid "Documents that are not saved will be permanently lost."
 msgstr ""
 
-#: apps/document-scanner/src/ui.rs:1266 apps/screenshot/src/ui.rs:687
-#: apps/text-editor/src/window.rs:142 apps/text-editor/src/window.rs:982
+#: apps/document-scanner/src/ui.rs:1266 apps/text-editor/src/window.rs:142
+#: apps/text-editor/src/window.rs:982
 msgid "_Save"
 msgstr ""
 
@@ -6325,7 +6323,7 @@ msgstr ""
 msgid "Password protected"
 msgstr ""
 
-#: apps/document-viewer/src/dialogs.rs:82
+#: apps/document-viewer/src/dialogs.rs:82 apps/screenshot/src/prefs.rs:98
 #: apps/settings/src/ui/extensions.rs:368
 msgid "None"
 msgstr ""
@@ -6766,7 +6764,7 @@ msgid "manager"
 msgstr ""
 
 #: apps/files/src/archive.rs:184 apps/files/src/ops.rs:397
-#: apps/screenshot/src/shell.rs:79 apps/settings/src/agents.rs:1202
+#: apps/screenshot/src/shell.rs:44 apps/settings/src/agents.rs:1202
 #: apps/web/src/window.rs:2341
 msgid "Cancelled"
 msgstr ""
@@ -7595,7 +7593,8 @@ msgstr ""
 msgid "Show Item Menu"
 msgstr ""
 
-#: apps/files/src/ui/shortcuts.rs:67 apps/text-editor/src/shortcuts.rs:34
+#: apps/files/src/ui/shortcuts.rs:67 apps/screenshot/src/prefs.rs:93
+#: apps/text-editor/src/shortcuts.rs:34
 msgid "Editing"
 msgstr ""
 
@@ -10643,14 +10642,14 @@ msgid "More Controls"
 msgstr ""
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.desktop
-msgid "snapshot;capture;print;screenshot;area;window;"
+msgid "snapshot;capture;print;screenshot;area;region;window;screen;"
 msgstr ""
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
 msgid ""
-"Screenshot saves an image of the whole screen, a window or a selected area. "
-"Take the picture after a delay, include the pointer, then copy it or save it "
-"to a file."
+"Screenshot takes a picture of a region, a window or a screen, picked with "
+"the mouse over the frozen screen. Every screenshot is saved and copied at "
+"once, and a notification offers to open, show, copy, delete or edit it."
 msgstr ""
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
@@ -10669,218 +10668,172 @@ msgstr ""
 msgid "screenshot"
 msgstr ""
 
-#: apps/screenshot/src/args.rs:67
+#. Translators: a screenshot's file name; {stamp} is its date and time.
+#: apps/screenshot/src/args.rs:140
+msgid "Screenshot From {stamp}.png"
+msgstr ""
+
+#: apps/screenshot/src/args.rs:155
 msgid ""
 "invalid delay “{value}”: expected a number of seconds from 0 to {MAX_DELAY}"
 msgstr ""
 
-#: apps/screenshot/src/args.rs:89
+#: apps/screenshot/src/args.rs:170
+msgid "invalid notification timeout “{value}”: expected milliseconds"
+msgstr ""
+
+#: apps/screenshot/src/args.rs:195
+msgid "unknown mode “{mode}”: expected region, window, output or active"
+msgstr ""
+
+#: apps/screenshot/src/args.rs:217
+msgid "-- needs a command after it"
+msgstr ""
+
+#: apps/screenshot/src/args.rs:222
 msgid "unexpected argument “{arg}”"
 msgstr ""
 
-#: apps/screenshot/src/args.rs:104
+#: apps/screenshot/src/args.rs:233
 msgid "option --{what} needs a value"
 msgstr ""
 
-#: apps/screenshot/src/args.rs:108
+#: apps/screenshot/src/args.rs:240
 msgid "option --{name} takes no value"
 msgstr ""
 
-#: apps/screenshot/src/args.rs:122
+#: apps/screenshot/src/args.rs:286
 msgid "unknown option --{name}"
 msgstr ""
 
-#: apps/screenshot/src/args.rs:146
+#: apps/screenshot/src/args.rs:328
 msgid "option -{c} needs a value"
 msgstr ""
 
-#: apps/screenshot/src/args.rs:156
+#: apps/screenshot/src/args.rs:346
 msgid "unknown option -{c}"
 msgstr ""
 
-#: apps/screenshot/src/args.rs:161
-msgid "option --file needs a file name"
+#: apps/screenshot/src/args.rs:355
+msgid "option --filename needs a file name"
 msgstr ""
 
-#: apps/screenshot/src/main.rs:45 apps/screenshot/src/ui.rs:104
-msgid "Could not save {path}: {e}"
+#: apps/screenshot/src/args.rs:362
+msgid "option --output-folder needs a folder"
 msgstr ""
 
-#. Translators: the default file name of a screenshot; {when} is its date and time. ".png" is added after it.
-#: apps/screenshot/src/naming.rs:50
-msgid "Screenshot from {when}"
+#: apps/screenshot/src/args.rs:376
+msgid "active needs --mode=window or --mode=output"
 msgstr ""
 
-#: apps/screenshot/src/shell.rs:25
-msgid ""
-"The desktop shell does not offer screenshots. Screenshot needs Helix or "
-"GNOME Shell."
+#: apps/screenshot/src/args.rs:379
+msgid "-- COMMAND needs a saved file, not --clipboard-only"
 msgstr ""
 
-#: apps/screenshot/src/shell.rs:91
-msgid "Could not connect to the session bus: {e}"
+#: apps/screenshot/src/args.rs:382
+msgid "-- COMMAND needs a saved file, not --raw"
 msgstr ""
 
-#: apps/screenshot/src/shell.rs:107
-msgid "Another screenshot is already being taken."
+#: apps/screenshot/src/main.rs:64
+msgid "Could not write the image: {e}"
 msgstr ""
 
-#: apps/screenshot/src/shell.rs:111
-msgid "Could not register as a screenshot tool on the session bus: {e}"
+#: apps/screenshot/src/main.rs:79
+msgid "{program} failed ({status})"
 msgstr ""
 
-#: apps/screenshot/src/shell.rs:178
-msgid "The shell could not take the screenshot. Is a window focused?"
-msgstr ""
-
-#: apps/screenshot/src/shell.rs:180
-msgid "The shell could not take the screenshot."
-msgstr ""
-
-#: apps/screenshot/src/shell.rs:200
-msgid "Could not read the screenshot from {path}: {e}"
-msgstr ""
-
-#: apps/screenshot/src/shell.rs:207
-msgid "The shell wrote something other than a PNG image to {}."
-msgstr ""
-
-#: apps/screenshot/src/shell.rs:266
-msgid "The desktop shell does not support this kind of screenshot ({detail})."
-msgstr ""
-
-#: apps/screenshot/src/shell.rs:270
-msgid "The desktop shell refused the screenshot: {detail}"
-msgstr ""
-
-#: apps/screenshot/src/shell.rs:276
-msgid "The shell reported an error ({name})."
-msgstr ""
-
-#: apps/screenshot/src/shell.rs:280
-msgid "D-Bus error: {e}"
-msgstr ""
-
-#: apps/screenshot/src/shortcuts.rs:16 apps/screenshot/src/ui.rs:18
-#: apps/screenshot/src/ui.rs:367
-msgid "Screenshot"
-msgstr ""
-
-#: apps/screenshot/src/shortcuts.rs:18
-msgid "Retake"
-msgstr ""
-
-#: apps/screenshot/src/shortcuts.rs:19
-msgid "Copy to Clipboard"
-msgstr ""
-
-#: apps/screenshot/src/shortcuts.rs:21 apps/screenshot/src/ui.rs:363
-#: apps/screenshot/src/ui.rs:366
-msgid "New Screenshot"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:19
-msgid "Save images of your screen or individual windows"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:149
-msgid "Copying screenshot…"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:200
-msgid "Screenshot of the whole screen, {width} × {height}"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:205
-msgid "Screenshot of a window, {width} × {height}"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:210
-msgid "Screenshot of a selected area, {width} × {height}"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:283
-msgid "_About Screenshot"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:296
-msgid "_Screen"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:297
-msgid "_Window"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:298
-msgid "_Area"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:310 apps/screenshot/src/ui.rs:314
-msgid "Take"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:318
-msgid "_Delay in Seconds"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:322
-msgid "Show _Pointer"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:326
-msgid "Options"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:332
-msgid "_Take Screenshot"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:387
-msgid "_Retake"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:390
-msgid "Take the screenshot again"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:394
-msgid "_Copy to Clipboard"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:400
-msgid "_Save…"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:614
-msgid "The capture thread failed."
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:629
-msgid "Could not load the screenshot: {e}"
-msgstr ""
-
-#: apps/screenshot/src/ui.rs:645
+#: apps/screenshot/src/main.rs:100
 msgid "Could Not Take Screenshot"
 msgstr ""
 
-#: apps/screenshot/src/ui.rs:668
-msgid "Screenshot copied to clipboard"
+#: apps/screenshot/src/prefs.rs:14
+msgid "Screenshot"
 msgstr ""
 
-#: apps/screenshot/src/ui.rs:677
-msgid "PNG Images"
+#: apps/screenshot/src/prefs.rs:15
+msgid "Take screenshots of a region, a window or a screen"
 msgstr ""
 
-#: apps/screenshot/src/ui.rs:682
-msgid "Save Screenshot"
+#: apps/screenshot/src/prefs.rs:94
+msgid ""
+"Screenshots are saved and copied at once. The notification that says so can "
+"open them in this app."
 msgstr ""
 
-#: apps/screenshot/src/ui.rs:702
-msgid "Screenshot saved"
+#: apps/screenshot/src/prefs.rs:100
+msgid "Custom Command"
 msgstr ""
 
-#: apps/screenshot/src/ui.rs:706
-msgid "Could Not Save Screenshot"
+#: apps/screenshot/src/prefs.rs:103
+msgid "Edit With"
+msgstr ""
+
+#: apps/screenshot/src/prefs.rs:107
+msgid "Command"
+msgstr ""
+
+#: apps/screenshot/src/prefs.rs:110
+msgid ""
+"%f is replaced by the screenshot’s file; without it, the file is added at "
+"the end"
+msgstr ""
+
+#: apps/screenshot/src/prefs.rs:158
+msgid ""
+"The desktop shell does not offer this setting. It needs a newer Helix "
+"desktop."
+msgstr ""
+
+#: apps/screenshot/src/prefs.rs:174
+msgid "Screenshot Preferences"
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:29
+msgid ""
+"The desktop shell does not offer screenshots. Screenshot needs the Helix "
+"desktop."
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:30
+msgid ""
+"The desktop shell does not offer Helix screenshots "
+"(org.helixdesktop.Screenshot). Screenshot needs a newer Helix desktop."
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:93
+msgid "Could not connect to the session bus: {e}"
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:112
+msgid "Another screenshot is already being taken."
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:116
+msgid "Could not register as a screenshot tool on the session bus: {e}"
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:138
+msgid "Could not make a file for the image: {e}"
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:177
+msgid "Could not read the image: {e}"
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:181
+msgid "The shell did not write a PNG image."
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:215
+msgid "The desktop shell refused the screenshot: {detail}"
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:220
+msgid "The shell reported an error ({name})."
+msgstr ""
+
+#: apps/screenshot/src/shell.rs:226
+msgid "D-Bus error: {e}"
 msgstr ""
 
 #: apps/settings/data/org.helixdesktop.Settings.desktop

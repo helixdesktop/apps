@@ -1,11 +1,16 @@
 [Desktop Entry]
 Name=Screenshot
-Comment=Save images of your screen or individual windows
-Keywords=snapshot;capture;print;screenshot;area;window;
-Exec=helix-screenshot --interactive
+Comment=Take screenshots of a region, a window or a screen
+Keywords=snapshot;capture;print;screenshot;area;region;window;screen;
+Exec=helix-screenshot
 Icon=org.helixdesktop.Screenshot
 Terminal=false
 Type=Application
 Categories=GTK;Utility;
-StartupNotify=true
+StartupNotify=false
 DBusActivatable=false
+Actions=Preferences;
+
+[Desktop Action Preferences]
+Name=Preferences
+Exec=helix-screenshot --preferences

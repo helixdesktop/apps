@@ -1,74 +1,39 @@
-//! Captures through the shell's `org.gnome.Shell.Screenshot` D-Bus API.
+//! Captures through the shell's Helix-private `org.helixdesktop.Screenshot`
+//! (helixdesktop/spec `contracts/dbus/org.helixdesktop.Screenshot.md`).
 //!
 //! The shell answers only callers that own `org.gnome.Screenshot`, so each
 //! capture opens its own session-bus connection, claims that name, makes
-//! every call on that connection, and closes it afterwards. Everything here
-//! blocks; the UI runs it with `gio::spawn_blocking`.
+//! the call on that connection, and closes it afterwards. The shell does
+//! the rest: picking over the frozen screen, saving, copying and the
+//! notification. Everything here blocks.
 
-use serde::{Deserialize, Serialize};
-use std::path::Path;
-use std::time::Duration;
+use std::collections::HashMap;
+use std::io::{Read, Seek};
+use std::os::fd::AsFd;
+use std::path::PathBuf;
+
 use zbus::blocking::Connection;
+use zbus::zvariant::{OwnedValue, Value};
 
-use crate::naming;
+use crate::args::Args;
 use helix_app_common::i18n::{n_, tr};
 use helix_app_common::trf;
 
 const SHELL_NAME: &str = "org.gnome.Shell";
 const SHELL_PATH: &str = "/org/gnome/Shell/Screenshot";
-const SHELL_IFACE: &str = "org.gnome.Shell.Screenshot";
-const PICKER_IFACE: &str = "org.helixdesktop.ScreenshotWindowPicker";
+const SHELL_IFACE: &str = "org.helixdesktop.Screenshot";
 /// The name the shell requires its callers to own.
 pub const CALLER_NAME: &str = "org.gnome.Screenshot";
 
 const NO_SHELL: &str =
-    n_("The desktop shell does not offer screenshots. Screenshot needs Helix or GNOME Shell.");
-
-/// What to capture.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Mode {
-    #[default]
-    Screen,
-    Window,
-    Area,
-}
-
-/// One capture.
-#[derive(Debug, Clone)]
-pub struct Request {
-    pub mode: Mode,
-    pub delay: Duration,
-    /// Draw the pointer into the image (Screen and Window only).
-    pub pointer: bool,
-    /// Include the window frame (Window only).
-    pub frame: bool,
-    /// In Window mode, let the user click the window (when the shell offers
-    /// the Helix picker) instead of capturing the focused one.
-    pub pick_window: bool,
-    /// Pause after the app's window was hidden and after the selection,
-    /// so that neither shows in the image.
-    pub settle: Duration,
-}
-
-impl Request {
-    pub const SETTLE: Duration = Duration::from_millis(300);
-
-    pub fn new(mode: Mode, delay_secs: u32, pointer: bool) -> Self {
-        Request {
-            mode,
-            delay: Duration::from_secs(delay_secs.into()),
-            pointer,
-            frame: true,
-            pick_window: false,
-            settle: Self::SETTLE,
-        }
-    }
-}
+    n_("The desktop shell does not offer screenshots. Screenshot needs the Helix desktop.");
+const OLD_SHELL: &str = n_(
+    "The desktop shell does not offer Helix screenshots (org.helixdesktop.Screenshot). Screenshot needs a newer Helix desktop.",
+);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CaptureError {
-    /// The user cancelled the shell's selection; not an error to report.
+    /// The user cancelled; not an error to report.
     Cancelled,
     Failed(String),
 }
@@ -84,19 +49,56 @@ impl std::fmt::Display for CaptureError {
 
 type Result<T> = std::result::Result<T, CaptureError>;
 
-/// Takes a screenshot on a new session-bus connection and returns the PNG
-/// bytes.
-pub fn take(req: &Request) -> Result<Vec<u8>> {
+/// A screenshot taken.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Taken {
+    /// The file saved, if one was.
+    pub path: Option<PathBuf>,
+    /// The PNG image, with `--raw`.
+    pub raw: Option<Vec<u8>>,
+}
+
+/// `Capture`'s options for `args` (`cwd`: the working directory, for
+/// relative paths).
+pub fn options(args: &Args, cwd: &std::path::Path) -> HashMap<&'static str, Value<'static>> {
+    let mut o: HashMap<&'static str, Value<'static>> = HashMap::new();
+    o.insert("mode", Value::from(args.mode.dbus_name()));
+    if args.active {
+        o.insert("active", Value::from(true));
+    }
+    o.insert("freeze", Value::from(args.freeze));
+    o.insert("pointer", Value::from(args.pointer));
+    o.insert("frame", Value::from(args.frame));
+    o.insert("delay", Value::from(args.delay));
+    let save = !args.clipboard_only && !args.raw;
+    o.insert("save", Value::from(save));
+    if save {
+        if let Some(path) = args.save_path(cwd) {
+            o.insert("path", Value::from(path.to_string_lossy().into_owned()));
+            // gnome-screenshot's -f and Hyprshot's -f replace the file.
+            o.insert("overwrite", Value::from(args.file_name.is_some()));
+        }
+    }
+    o.insert("copy", Value::from(!args.raw));
+    o.insert("notify", Value::from(!args.silent && !args.raw));
+    if let Some(t) = args.notif_timeout {
+        o.insert("notify-timeout", Value::from(t));
+    }
+    o
+}
+
+/// Takes a screenshot on a new session-bus connection.
+pub fn take(args: &Args) -> Result<Taken> {
     let conn = Connection::session().map_err(|e| {
         CaptureError::Failed(trf!("Could not connect to the session bus: {e}", e = e))
     })?;
-    take_on(&conn, req)
+    take_on(&conn, args)
 }
 
 /// Takes a screenshot on `conn`, owning [`CALLER_NAME`] for the duration.
-pub fn take_on(conn: &Connection, req: &Request) -> Result<Vec<u8>> {
+pub fn take_on(conn: &Connection, args: &Args) -> Result<Taken> {
     // Never queue: a queued request does not own the name, and the shell
-    // would refuse every call.
+    // would refuse the call.
     let flags = zbus::fdo::RequestNameFlags::DoNotQueue.into();
     match conn.request_name_with_flags(CALLER_NAME, flags) {
         Ok(
@@ -114,136 +116,72 @@ pub fn take_on(conn: &Connection, req: &Request) -> Result<Vec<u8>> {
             )))
         }
     }
-    let result = capture(conn, req);
+    let result = capture(conn, args);
     let _ = conn.release_name(CALLER_NAME);
     result
 }
 
-fn capture(conn: &Connection, req: &Request) -> Result<Vec<u8>> {
-    std::thread::sleep(req.settle);
-    let area = if req.mode == Mode::Area {
-        let area = select_area(conn)?;
-        std::thread::sleep(req.settle);
-        Some(area)
-    } else {
-        None
-    };
-    std::thread::sleep(req.delay);
-
-    let target = naming::temp_capture_path();
-    let target_str = target.to_string_lossy().into_owned();
-    let flash = true;
-    let reply = match (req.mode, area) {
-        (Mode::Area, Some((x, y, w, h))) => call(
-            conn,
-            SHELL_IFACE,
-            "ScreenshotArea",
-            &(x, y, w, h, flash, &target_str),
-        ),
-        (Mode::Window, _) if req.pick_window && req.delay.is_zero() => {
-            match call(
-                conn,
-                PICKER_IFACE,
-                "PickWindow",
-                &(req.pointer, flash, &target_str),
-            ) {
-                Err(e) if is_unknown_method(&e) => call(
-                    conn,
-                    SHELL_IFACE,
-                    "ScreenshotWindow",
-                    &(req.frame, req.pointer, flash, &target_str),
-                ),
-                other => other,
-            }
-        }
-        (Mode::Window, _) => call(
-            conn,
-            SHELL_IFACE,
-            "ScreenshotWindow",
-            &(req.frame, req.pointer, flash, &target_str),
-        ),
-        _ => call(
-            conn,
-            SHELL_IFACE,
-            "Screenshot",
-            &(req.pointer, flash, &target_str),
-        ),
-    };
-    let (success, used): (bool, String) = reply
-        .and_then(|m| m.body().deserialize())
-        .map_err(describe)?;
-    if !success {
-        let _ = std::fs::remove_file(&target);
-        let reason = if req.mode == Mode::Window {
-            tr("The shell could not take the screenshot. Is a window focused?")
-        } else {
-            tr("The shell could not take the screenshot.")
-        }
-        .to_string();
-        return Err(CaptureError::Failed(reason));
-    }
-    let used = if used.is_empty() {
-        target.clone()
-    } else {
-        used.into()
-    };
-    let bytes = read_capture(&used);
-    let _ = std::fs::remove_file(&used);
-    if used != target {
-        let _ = std::fs::remove_file(&target);
-    }
-    bytes
+/// An unnamed file in the runtime directory for `--raw`, which the
+/// shell writes the image into.
+fn raw_file() -> Result<std::fs::File> {
+    let dir = gtk::glib::user_runtime_dir();
+    let path = dir.join(format!("helix-screenshot-raw-{}.png", std::process::id()));
+    let file = std::fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create_new(true)
+        .open(&path)
+        .map_err(|e| {
+            CaptureError::Failed(trf!("Could not make a file for the image: {e}", e = e))
+        })?;
+    let _ = std::fs::remove_file(&path);
+    Ok(file)
 }
 
-fn read_capture(path: &Path) -> Result<Vec<u8>> {
-    let bytes = std::fs::read(path).map_err(|e| {
-        CaptureError::Failed(trf!(
-            "Could not read the screenshot from {path}: {e}",
-            path = path.display(),
-            e = e
-        ))
-    })?;
-    if !is_png(&bytes) {
-        return Err(CaptureError::Failed(trf!(
-            "The shell wrote something other than a PNG image to {}.",
-            path.display()
-        )));
+fn capture(conn: &Connection, args: &Args) -> Result<Taken> {
+    let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("/"));
+    let mut options = options(args, &cwd);
+    let mut raw = if args.raw { Some(raw_file()?) } else { None };
+    if let Some(file) = &raw {
+        options.insert(
+            "raw-fd",
+            Value::from(zbus::zvariant::Fd::from(file.as_fd())),
+        );
     }
-    Ok(bytes)
+    let reply = conn
+        .call_method(
+            Some(SHELL_NAME),
+            SHELL_PATH,
+            Some(SHELL_IFACE),
+            "Capture",
+            &(options,),
+        )
+        .map_err(describe)?;
+    let result: HashMap<String, OwnedValue> = reply.body().deserialize().map_err(describe)?;
+    let path = result
+        .get("path")
+        .and_then(|v| String::try_from(v.try_clone().ok()?).ok())
+        .map(PathBuf::from);
+    let raw = match raw.as_mut() {
+        Some(file) => {
+            let mut bytes = Vec::new();
+            file.rewind()
+                .and_then(|_| file.read_to_end(&mut bytes))
+                .map_err(|e| CaptureError::Failed(trf!("Could not read the image: {e}", e = e)))?;
+            if !is_png(&bytes) {
+                return Err(CaptureError::Failed(
+                    tr("The shell did not write a PNG image.").into(),
+                ));
+            }
+            Some(bytes)
+        }
+        None => None,
+    };
+    Ok(Taken { path, raw })
 }
 
 pub fn is_png(bytes: &[u8]) -> bool {
     bytes.starts_with(b"\x89PNG\r\n\x1a\n")
-}
-
-fn call<B>(conn: &Connection, iface: &str, method: &str, body: &B) -> zbus::Result<zbus::Message>
-where
-    B: serde::Serialize + zbus::zvariant::DynamicType,
-{
-    conn.call_method(Some(SHELL_NAME), SHELL_PATH, Some(iface), method, body)
-}
-
-/// The user drags out a rectangle; `Cancelled` when they cancel.
-fn select_area(conn: &Connection) -> Result<(i32, i32, i32, i32)> {
-    let (x, y, w, h): (i32, i32, i32, i32) = call(conn, SHELL_IFACE, "SelectArea", &())
-        .and_then(|m| m.body().deserialize())
-        .map_err(describe)?;
-    if w <= 0 || h <= 0 {
-        return Err(CaptureError::Cancelled);
-    }
-    Ok((x, y, w, h))
-}
-
-fn is_unknown_method(e: &zbus::Error) -> bool {
-    match e {
-        zbus::Error::MethodError(name, _, _) => matches!(
-            name.as_str(),
-            "org.freedesktop.DBus.Error.UnknownMethod"
-                | "org.freedesktop.DBus.Error.UnknownInterface"
-                | "org.freedesktop.DBus.Error.UnknownObject"
-        ),
-        _ => false,
-    }
 }
 
 /// Turns a D-Bus failure into what the user is told.
@@ -263,10 +201,9 @@ fn describe(e: zbus::Error) -> CaptureError {
                 }
                 "org.freedesktop.DBus.Error.UnknownMethod"
                 | "org.freedesktop.DBus.Error.UnknownInterface"
-                | "org.freedesktop.DBus.Error.UnknownObject" => CaptureError::Failed(trf!(
-                    "The desktop shell does not support this kind of screenshot ({detail}).",
-                    detail = detail
-                )),
+                | "org.freedesktop.DBus.Error.UnknownObject" => {
+                    CaptureError::Failed(tr(OLD_SHELL).into())
+                }
                 "org.freedesktop.DBus.Error.AccessDenied" => CaptureError::Failed(trf!(
                     "The desktop shell refused the screenshot: {detail}",
                     detail = detail
@@ -286,6 +223,7 @@ fn describe(e: zbus::Error) -> CaptureError {
 #[cfg(test)]
 pub(crate) mod fake {
     use super::*;
+    use std::io::Write;
     use std::sync::{Arc, Mutex};
 
     /// A 1×1 PNG.
@@ -299,10 +237,11 @@ pub(crate) mod fake {
 
     #[derive(Default)]
     pub struct State {
-        pub calls: Vec<String>,
-        pub cancel_select: bool,
-        pub fail_capture: bool,
-        pub no_picker: bool,
+        /// The options of each call, as "key=value" sorted.
+        pub calls: Vec<Vec<String>>,
+        pub cancel: bool,
+        /// Where a saved screenshot goes when no path is given.
+        pub dir: PathBuf,
     }
 
     struct FakeShell(Arc<Mutex<State>>);
@@ -318,108 +257,57 @@ pub(crate) mod fake {
         matches!(proxy.get_name_owner(name).await, Ok(owner) if owner.as_str() == sender.as_str())
     }
 
+    #[zbus::interface(name = "org.helixdesktop.Screenshot")]
     impl FakeShell {
-        fn write(&self, kind: &str, filename: &str) -> (bool, String) {
-            let mut st = self.0.lock().unwrap();
-            st.calls.push(format!("{kind} {filename}"));
-            if st.fail_capture {
-                return (false, String::new());
-            }
-            std::fs::write(filename, PNG).unwrap();
-            (true, filename.to_string())
-        }
-    }
-
-    #[zbus::interface(name = "org.gnome.Shell.Screenshot")]
-    impl FakeShell {
-        async fn screenshot(
+        async fn capture(
             &self,
-            include_cursor: bool,
-            _flash: bool,
-            filename: String,
+            options: HashMap<String, OwnedValue>,
             #[zbus(header)] hdr: zbus::message::Header<'_>,
             #[zbus(connection)] conn: &zbus::Connection,
-        ) -> zbus::fdo::Result<(bool, String)> {
-            if !caller_allowed(conn, &hdr).await {
-                return Err(zbus::fdo::Error::AccessDenied("not allowed".into()));
-            }
-            Ok(self.write(&format!("Screenshot cursor={include_cursor}"), &filename))
-        }
-
-        async fn screenshot_window(
-            &self,
-            include_frame: bool,
-            include_cursor: bool,
-            _flash: bool,
-            filename: String,
-            #[zbus(header)] hdr: zbus::message::Header<'_>,
-            #[zbus(connection)] conn: &zbus::Connection,
-        ) -> zbus::fdo::Result<(bool, String)> {
-            if !caller_allowed(conn, &hdr).await {
-                return Err(zbus::fdo::Error::AccessDenied("not allowed".into()));
-            }
-            Ok(self.write(
-                &format!("ScreenshotWindow frame={include_frame} cursor={include_cursor}"),
-                &filename,
-            ))
-        }
-
-        #[allow(clippy::too_many_arguments)]
-        async fn screenshot_area(
-            &self,
-            x: i32,
-            y: i32,
-            width: i32,
-            height: i32,
-            _flash: bool,
-            filename: String,
-            #[zbus(header)] hdr: zbus::message::Header<'_>,
-            #[zbus(connection)] conn: &zbus::Connection,
-        ) -> zbus::fdo::Result<(bool, String)> {
-            if !caller_allowed(conn, &hdr).await {
-                return Err(zbus::fdo::Error::AccessDenied("not allowed".into()));
-            }
-            Ok(self.write(
-                &format!("ScreenshotArea {x},{y} {width}x{height}"),
-                &filename,
-            ))
-        }
-
-        async fn select_area(
-            &self,
-            #[zbus(header)] hdr: zbus::message::Header<'_>,
-            #[zbus(connection)] conn: &zbus::Connection,
-        ) -> zbus::fdo::Result<(i32, i32, i32, i32)> {
+        ) -> zbus::fdo::Result<HashMap<String, OwnedValue>> {
             if !caller_allowed(conn, &hdr).await {
                 return Err(zbus::fdo::Error::AccessDenied("not allowed".into()));
             }
             let mut st = self.0.lock().unwrap();
-            st.calls.push("SelectArea".into());
-            if st.cancel_select {
+            let mut seen: Vec<String> = options
+                .iter()
+                .filter(|(k, _)| k.as_str() != "raw-fd")
+                .map(|(k, v)| format!("{k}={}", **v))
+                .collect();
+            if options.contains_key("raw-fd") {
+                seen.push("raw-fd".into());
+            }
+            seen.sort();
+            st.calls.push(seen);
+            if st.cancel {
                 return Err(zbus::fdo::Error::Failed("Operation was cancelled".into()));
             }
-            Ok((10, 20, 30, 40))
-        }
-    }
-
-    struct FakePicker(Arc<Mutex<State>>);
-
-    #[zbus::interface(name = "org.helixdesktop.ScreenshotWindowPicker")]
-    impl FakePicker {
-        async fn pick_window(
-            &self,
-            include_cursor: bool,
-            _flash: bool,
-            filename: String,
-        ) -> zbus::fdo::Result<(bool, String)> {
-            let mut st = self.0.lock().unwrap();
-            if st.no_picker {
-                return Err(zbus::fdo::Error::UnknownMethod("no picker".into()));
+            if let Some(Value::Fd(fd)) = options.get("raw-fd").map(|v| &**v) {
+                let owned = fd.as_fd().try_clone_to_owned().unwrap();
+                std::fs::File::from(owned).write_all(PNG).unwrap();
             }
-            st.calls
-                .push(format!("PickWindow cursor={include_cursor} {filename}"));
-            std::fs::write(&filename, PNG).unwrap();
-            Ok((true, filename))
+            let mut out = HashMap::new();
+            let save = options
+                .get("save")
+                .and_then(|v| bool::try_from(v).ok())
+                .unwrap_or(true);
+            if save {
+                let path = options
+                    .get("path")
+                    .and_then(|v| <&str>::try_from(v).ok())
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|| st.dir.join("Screenshot From now.png"));
+                std::fs::write(&path, PNG).unwrap();
+                out.insert(
+                    "path".to_owned(),
+                    OwnedValue::try_from(Value::from(path.to_string_lossy().into_owned())).unwrap(),
+                );
+            }
+            out.insert(
+                "area".to_owned(),
+                OwnedValue::try_from(Value::from((0, 0, 1, 1))).unwrap(),
+            );
+            Ok(out)
         }
     }
 
@@ -444,17 +332,27 @@ pub(crate) mod fake {
             .unwrap()
             .serve_at(SHELL_PATH, FakeShell(state.clone()))
             .unwrap()
-            .serve_at(SHELL_PATH, FakePicker(state.clone()))
-            .unwrap()
             .build()
             .unwrap()
     }
 
-    pub fn quick(mode: Mode) -> Request {
-        Request {
-            settle: Duration::ZERO,
-            ..Request::new(mode, 0, false)
+    /// An older shell: only `org.gnome.Shell.Screenshot`.
+    pub fn serve_old(bus: &Bus) -> Connection {
+        struct Old;
+        #[zbus::interface(name = "org.gnome.Shell.Screenshot")]
+        impl Old {
+            async fn select_area(&self) -> (i32, i32, i32, i32) {
+                (0, 0, 1, 1)
+            }
         }
+        zbus::blocking::connection::Builder::address(bus.address())
+            .unwrap()
+            .name(SHELL_NAME)
+            .unwrap()
+            .serve_at(SHELL_PATH, Old)
+            .unwrap()
+            .build()
+            .unwrap()
     }
 }
 
@@ -462,107 +360,131 @@ pub(crate) mod fake {
 mod tests {
     use super::fake::*;
     use super::*;
+    use crate::args::{parse, Command};
     use std::sync::{Arc, Mutex};
+
+    fn args(argv: &[&str]) -> Args {
+        match parse(argv.iter().copied()) {
+            Ok(Command::Run(a)) => a,
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn options_for_the_shell() {
+        let cwd = std::path::Path::new("/work");
+        let o = options(&args(&[]), cwd);
+        assert_eq!(o["mode"], Value::from("overlay"));
+        assert_eq!(o["save"], Value::from(true));
+        assert_eq!(o["copy"], Value::from(true));
+        assert_eq!(o["notify"], Value::from(true));
+        assert_eq!(o["freeze"], Value::from(true));
+        assert!(!o.contains_key("path") && !o.contains_key("active"));
+
+        let o = options(&args(&["-w", "-B", "-p", "-s", "-t", "500"]), cwd);
+        assert_eq!(o["mode"], Value::from("window"));
+        assert_eq!(o["active"], Value::from(true));
+        assert_eq!(o["frame"], Value::from(false));
+        assert_eq!(o["pointer"], Value::from(true));
+        assert_eq!(o["notify"], Value::from(false));
+        assert_eq!(o["notify-timeout"], Value::from(500i32));
+
+        let o = options(&args(&["-f", "a.png"]), cwd);
+        assert_eq!(o["mode"], Value::from("screen"));
+        assert_eq!(o["path"], Value::from("/work/a.png"));
+        assert_eq!(o["overwrite"], Value::from(true));
+
+        let o = options(&args(&["-m", "region", "-o", "/shots"]), cwd);
+        assert_eq!(
+            o["overwrite"],
+            Value::from(false),
+            "a fresh name is never replaced"
+        );
+
+        let o = options(&args(&["-c", "-a", "--no-freeze", "-d", "4"]), cwd);
+        assert_eq!(o["mode"], Value::from("region"));
+        assert_eq!(o["save"], Value::from(false));
+        assert_eq!(o["copy"], Value::from(true));
+        assert_eq!(o["freeze"], Value::from(false));
+        assert_eq!(o["delay"], Value::from(4u32));
+
+        // --raw: the image only, nothing saved, copied or announced.
+        let o = options(&args(&["-m", "output", "--active", "--raw"]), cwd);
+        assert_eq!(
+            (&o["save"], &o["copy"], &o["notify"]),
+            (
+                &Value::from(false),
+                &Value::from(false),
+                &Value::from(false)
+            )
+        );
+    }
 
     #[test]
     fn captures_through_a_fake_shell() {
         let Some(bus) = private_bus() else { return };
-        let state = Arc::new(Mutex::new(State::default()));
+        let dir =
+            std::env::temp_dir().join(format!("helix-screenshot-fake-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let state = Arc::new(Mutex::new(State {
+            dir: dir.clone(),
+            ..State::default()
+        }));
         let _shell = serve(&bus, &state);
         let app = connect(&bus);
 
-        // Screen, with pointer.
-        let req = Request {
-            pointer: true,
-            ..quick(Mode::Screen)
-        };
-        assert_eq!(take_on(&app, &req).unwrap(), PNG);
-        // Window: the focused window, frame per request.
-        let req = Request {
-            frame: false,
-            ..quick(Mode::Window)
-        };
-        assert_eq!(take_on(&app, &req).unwrap(), PNG);
-        // Window with the picker.
-        let req = Request {
-            pick_window: true,
-            ..quick(Mode::Window)
-        };
-        assert_eq!(take_on(&app, &req).unwrap(), PNG);
-        // Area: select, then capture that rectangle.
-        assert_eq!(take_on(&app, &quick(Mode::Area)).unwrap(), PNG);
+        // The overlay: saved where the shell says.
+        let taken = take_on(&app, &args(&[])).unwrap();
+        assert_eq!(taken.path, Some(dir.join("Screenshot From now.png")));
+        assert_eq!(taken.raw, None);
 
-        let calls = std::mem::take(&mut state.lock().unwrap().calls);
-        let kinds: Vec<&str> = calls
-            .iter()
-            .map(|c| c.rsplit_once(' ').map_or(c.as_str(), |(k, _)| k))
-            .collect();
+        // --raw: the PNG image comes back through the file passed.
+        let taken = take_on(&app, &args(&["-m", "region", "-r"])).unwrap();
+        assert_eq!(taken.raw.as_deref(), Some(PNG));
+        assert_eq!(taken.path, None);
+
+        // A cancelled pick.
+        state.lock().unwrap().cancel = true;
         assert_eq!(
-            kinds,
-            [
-                "Screenshot cursor=true",
-                "ScreenshotWindow frame=false cursor=false",
-                "PickWindow cursor=false",
-                "SelectArea",
-                "ScreenshotArea 10,20 30x40",
-            ],
-            "{calls:?}"
-        );
-        // The temporary files are gone again.
-        for c in calls.iter().filter(|c| c.starts_with("Screenshot")) {
-            let path = c.rsplit_once(' ').unwrap().1;
-            assert!(path.contains("helix-screenshot-"), "{path}");
-            assert!(!Path::new(path).exists(), "{path} left behind");
-        }
-
-        // Without the picker, Window falls back to the focused window.
-        state.lock().unwrap().no_picker = true;
-        let req = Request {
-            pick_window: true,
-            ..quick(Mode::Window)
-        };
-        assert_eq!(take_on(&app, &req).unwrap(), PNG);
-        let calls = std::mem::take(&mut state.lock().unwrap().calls);
-        assert_eq!(calls.len(), 1);
-        assert!(
-            calls[0].starts_with("ScreenshotWindow frame=true"),
-            "{calls:?}"
-        );
-
-        // A cancelled selection is reported as such, without a capture.
-        state.lock().unwrap().cancel_select = true;
-        assert_eq!(
-            take_on(&app, &quick(Mode::Area)),
+            take_on(&app, &args(&["-m", "window"])),
             Err(CaptureError::Cancelled)
         );
-        assert_eq!(state.lock().unwrap().calls, ["SelectArea"]);
 
-        // success = false becomes an error with a reason.
-        state.lock().unwrap().fail_capture = true;
-        match take_on(&app, &quick(Mode::Window)) {
-            Err(CaptureError::Failed(reason)) => assert!(reason.contains("window"), "{reason}"),
-            other => panic!("{other:?}"),
-        }
+        let calls = std::mem::take(&mut state.lock().unwrap().calls);
+        assert_eq!(calls.len(), 3);
+        assert!(calls[1].contains(&"raw-fd".to_owned()), "{calls:?}");
+        assert!(calls[1].contains(&"save=false".to_owned()), "{calls:?}");
+        assert!(
+            calls[2].contains(&"mode=\"window\"".to_owned()),
+            "{calls:?}"
+        );
 
         // The name is released after each capture.
         let dbus = zbus::blocking::fdo::DBusProxy::new(&app).unwrap();
         let name = zbus::names::BusName::try_from(CALLER_NAME).unwrap();
         assert!(!dbus.name_has_owner(name).unwrap());
+        std::fs::remove_dir_all(&dir).ok();
     }
 
     #[test]
-    fn name_taken_and_no_shell() {
+    fn without_the_helix_shell() {
         let Some(bus) = private_bus() else { return };
         let app = connect(&bus);
         // No shell on the bus.
         assert_eq!(
-            take_on(&app, &quick(Mode::Screen)),
+            take_on(&app, &args(&[])),
             Err(CaptureError::Failed(NO_SHELL.into()))
+        );
+        // A shell without org.helixdesktop.Screenshot: a clear reason.
+        let _old = serve_old(&bus);
+        assert_eq!(
+            take_on(&app, &args(&["-a"])),
+            Err(CaptureError::Failed(OLD_SHELL.into()))
         );
         // Another tool owns the caller name.
         let other = connect(&bus);
         other.request_name(CALLER_NAME).unwrap();
-        match take_on(&app, &quick(Mode::Screen)) {
+        match take_on(&app, &args(&[])) {
             Err(CaptureError::Failed(reason)) => assert!(reason.contains("Another"), "{reason}"),
             r => panic!("{r:?}"),
         }

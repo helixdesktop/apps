@@ -1616,8 +1616,7 @@ dependencies = [
  "gtk4",
  "helix-app-common",
  "libadwaita",
- "serde",
- "serde_json",
+ "png",
  "zbus",
 ]
 

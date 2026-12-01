@@ -1,6 +1,6 @@
 [package]
 name = "helix-screenshot"
-description = "Take screenshots of the screen, a window or an area on the Helix desktop"
+description = "Take screenshots of a region, a window or a screen on the Helix desktop, the Hyprshot way"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -15,6 +15,7 @@ path = "src/main.rs"
 gtk.workspace = true
 adw.workspace = true
 helix-app-common.workspace = true
-serde.workspace = true
-serde_json.workspace = true
 zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+
+[dev-dependencies]
+png = "0.18"

@@ -94,8 +94,8 @@ APPS = {
         "Make playlists, mark your favourite songs and control playback from the desktop's media controls.",
     ], ["music", "song", "album", "playlist", "player"]),
     "screenshot": ("Take screenshots", [
-        "Screenshot saves an image of the whole screen, a window or a selected area.",
-        "Take the picture after a delay, include the pointer, then copy it or save it to a file.",
+        "Screenshot takes a picture of a region, a window or a screen, picked with the mouse over the frozen screen.",
+        "Every screenshot is saved and copied at once, and a notification offers to open, show, copy, delete or edit it.",
     ], ["screenshot", "capture", "screen"]),
     "settings": ("Configure the desktop and system", [
         "Settings brings the preferences of the Helix desktop together in one place.",
