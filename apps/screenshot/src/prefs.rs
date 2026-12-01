@@ -174,9 +174,10 @@ pub fn build_parts(app: &adw::Application) -> Prefs {
         .title(tr("Screenshot Preferences"))
         .default_width(520)
         .default_height(360)
+        .width_request(helix_app_common::MIN_WIDTH)
+        .height_request(helix_app_common::MIN_HEIGHT)
         .content(&view)
         .build();
-    helix_app_common::set_minimum_size(&window);
     Prefs {
         window,
         editor,
