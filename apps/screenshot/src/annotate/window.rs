@@ -1675,11 +1675,13 @@ impl Annotator {
         dialog.connect_response(None, move |_, response| {
             let Some(inner) = weak.upgrade() else { return };
             let a = Annotator(inner);
-            // Once the dialog has gone.
+            // Destroyed, not closed: while a dialog is up (closing),
+            // libadwaita 1.5 takes a close of the window for the dialog.
             let close = |a: &Annotator| {
                 a.0.closing.set(true);
+                a.finish();
                 let window = a.0.window.clone();
-                glib::idle_add_local_once(move || window.close());
+                glib::idle_add_local_once(move || window.destroy());
             };
             match response {
                 "discard" => close(&a),
