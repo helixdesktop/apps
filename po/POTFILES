@@ -134,6 +134,10 @@ apps/music/src/rows.rs
 apps/music/src/shortcuts.rs
 apps/music/src/tracker.rs
 apps/music/src/ui.rs
+apps/screenshot/src/annotate/doc.rs
+apps/screenshot/src/annotate/mod.rs
+apps/screenshot/src/annotate/shortcuts.rs
+apps/screenshot/src/annotate/window.rs
 apps/screenshot/src/args.rs
 apps/screenshot/src/main.rs
 apps/screenshot/src/prefs.rs
@@ -271,6 +275,7 @@ apps/maps/data/org.helixdesktop.Maps.desktop
 apps/maps/data/org.helixdesktop.Maps.metainfo.xml
 apps/music/data/org.helixdesktop.Music.desktop
 apps/music/data/org.helixdesktop.Music.metainfo.xml
+apps/screenshot/data/org.helixdesktop.Screenshot.Annotator.desktop
 apps/screenshot/data/org.helixdesktop.Screenshot.desktop
 apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
 apps/settings/data/org.helixdesktop.Settings.desktop

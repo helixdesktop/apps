@@ -323,14 +323,16 @@ msgstr "オーディオプレーヤーについて(_A)"
 #: apps/image-viewer/src/ui.rs:339 apps/logs/src/ui.rs:308
 #: apps/logs/src/ui.rs:310 apps/maps/src/ui.rs:492 apps/maps/src/ui.rs:494
 #: apps/music/src/ui.rs:480 apps/music/src/ui.rs:482
-#: apps/settings/src/ui/mod.rs:220 apps/settings/src/ui/mod.rs:222
-#: apps/system-monitor/src/ui.rs:260 apps/system-monitor/src/ui.rs:262
-#: apps/terminal/src/window.rs:301 apps/terminal/src/window.rs:305
-#: apps/text-editor/src/window.rs:149 apps/text-editor/src/window.rs:151
-#: apps/tour/src/ui.rs:330 apps/tour/src/ui.rs:332
-#: apps/video-player/src/ui.rs:321 apps/video-player/src/ui.rs:325
-#: apps/weather/src/ui.rs:302 apps/weather/src/ui.rs:304
-#: apps/web/src/window.rs:435 apps/web/src/window.rs:439
+#: apps/screenshot/src/annotate/window.rs:435
+#: apps/screenshot/src/annotate/window.rs:437 apps/settings/src/ui/mod.rs:220
+#: apps/settings/src/ui/mod.rs:222 apps/system-monitor/src/ui.rs:260
+#: apps/system-monitor/src/ui.rs:262 apps/terminal/src/window.rs:301
+#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:149
+#: apps/text-editor/src/window.rs:151 apps/tour/src/ui.rs:330
+#: apps/tour/src/ui.rs:332 apps/video-player/src/ui.rs:321
+#: apps/video-player/src/ui.rs:325 apps/weather/src/ui.rs:302
+#: apps/weather/src/ui.rs:304 apps/web/src/window.rs:435
+#: apps/web/src/window.rs:439
 msgid "Main Menu"
 msgstr "メインメニュー"
 
@@ -1137,7 +1139,8 @@ msgstr "計算(_A)"
 #: apps/files/src/ui/dialogs.rs:199 apps/files/src/ui/dialogs.rs:330
 #: apps/files/src/ui/sidebar.rs:684 apps/help/src/ui.rs:196
 #: apps/music/src/pages.rs:2129 apps/music/src/pages.rs:2232
-#: apps/music/src/pages.rs:2317 apps/settings/src/ui/agent_access.rs:280
+#: apps/music/src/pages.rs:2317 apps/screenshot/src/annotate/window.rs:1666
+#: apps/settings/src/ui/agent_access.rs:280
 #: apps/settings/src/ui/agent_access.rs:996 apps/settings/src/ui/apps.rs:553
 #: apps/settings/src/ui/bluetooth.rs:647 apps/settings/src/ui/netedit.rs:389
 #: apps/settings/src/ui/printers.rs:606 apps/settings/src/ui/users.rs:642
@@ -1395,9 +1398,11 @@ msgid "Cancel"
 msgstr "キャンセル"
 
 #: apps/calendar/src/editor.rs:467 apps/document-scanner/src/shortcuts.rs:21
-#: apps/document-scanner/src/ui.rs:323 apps/text-editor/src/shortcuts.rs:16
-#: apps/text-editor/src/window.rs:144 apps/text-editor/src/window.rs:181
-#: apps/text-editor/src/window.rs:183 apps/web/src/tab.rs:196
+#: apps/document-scanner/src/ui.rs:323
+#: apps/screenshot/src/annotate/shortcuts.rs:63
+#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:144
+#: apps/text-editor/src/window.rs:181 apps/text-editor/src/window.rs:183
+#: apps/web/src/tab.rs:196
 msgid "Save"
 msgstr "保存"
 
@@ -1911,20 +1916,20 @@ msgstr "時刻カーソルの位置に新しい予定"
 #: apps/calendar/src/shortcuts.rs:45 apps/document-viewer/src/shortcuts.rs:41
 #: apps/document-viewer/src/ui.rs:354 apps/files/src/ui/shortcuts.rs:44
 #: apps/image-viewer/src/shortcuts.rs:42 apps/image-viewer/src/ui.rs:443
-#: apps/maps/src/shortcuts.rs:24 apps/terminal/src/shortcuts.rs:51
-#: apps/terminal/src/window.rs:195 apps/text-editor/src/shortcuts.rs:59
-#: apps/text-editor/src/window.rs:161 apps/web/src/shortcuts.rs:62
-#: apps/web/src/window.rs:417
+#: apps/maps/src/shortcuts.rs:24 apps/screenshot/src/annotate/shortcuts.rs:67
+#: apps/terminal/src/shortcuts.rs:51 apps/terminal/src/window.rs:195
+#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:161
+#: apps/web/src/shortcuts.rs:62 apps/web/src/window.rs:417
 msgid "Zoom In"
 msgstr "拡大"
 
 #: apps/calendar/src/shortcuts.rs:46 apps/document-viewer/src/shortcuts.rs:44
 #: apps/document-viewer/src/ui.rs:353 apps/files/src/ui/shortcuts.rs:47
 #: apps/image-viewer/src/shortcuts.rs:45 apps/image-viewer/src/ui.rs:425
-#: apps/maps/src/shortcuts.rs:28 apps/terminal/src/shortcuts.rs:54
-#: apps/terminal/src/window.rs:193 apps/text-editor/src/shortcuts.rs:62
-#: apps/text-editor/src/window.rs:152 apps/web/src/shortcuts.rs:66
-#: apps/web/src/window.rs:416
+#: apps/maps/src/shortcuts.rs:28 apps/screenshot/src/annotate/shortcuts.rs:70
+#: apps/terminal/src/shortcuts.rs:54 apps/terminal/src/window.rs:193
+#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:152
+#: apps/web/src/shortcuts.rs:66 apps/web/src/window.rs:416
 msgid "Zoom Out"
 msgstr "縮小"
 
@@ -2052,6 +2057,9 @@ msgstr "「{}」を削除しました"
 
 #: apps/calendar/src/ui.rs:1043 apps/contacts/src/ui.rs:1597
 #: apps/contacts/src/ui.rs:1639 apps/files/src/ui/shortcuts.rs:74
+#: apps/screenshot/src/annotate/shortcuts.rs:47
+#: apps/screenshot/src/annotate/window.rs:403
+#: apps/screenshot/src/annotate/window.rs:405
 #: apps/settings/src/ui/agent_access.rs:1098
 #: apps/text-editor/src/shortcuts.rs:36
 msgid "Undo"
@@ -2332,7 +2340,10 @@ msgstr "カメラについて(_A)"
 
 #: apps/camera/src/ui.rs:274 apps/camera/src/ui.rs:278
 #: apps/contacts/src/ui.rs:1423 apps/files/src/ui/shortcuts.rs:72
-#: apps/image-viewer/src/shortcuts.rs:17 apps/terminal/src/shortcuts.rs:29
+#: apps/image-viewer/src/shortcuts.rs:17
+#: apps/screenshot/src/annotate/shortcuts.rs:65
+#: apps/screenshot/src/annotate/window.rs:449
+#: apps/screenshot/src/annotate/window.rs:451 apps/terminal/src/shortcuts.rs:29
 msgid "Copy"
 msgstr "コピー"
 
@@ -3816,8 +3827,9 @@ msgid "Changes to this contact have not been saved."
 msgstr "この連絡先への変更は保存されていません。"
 
 #: apps/contacts/src/ui.rs:1511 apps/document-scanner/src/ui.rs:1265
-#: apps/document-scanner/src/ui.rs:1379 apps/settings/src/ui/greeter.rs:143
-#: apps/text-editor/src/window.rs:979
+#: apps/document-scanner/src/ui.rs:1379
+#: apps/screenshot/src/annotate/window.rs:1667
+#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:979
 msgid "_Discard"
 msgstr "破棄(_D)"
 
@@ -5250,8 +5262,8 @@ msgstr "ロック解除…"
 
 #: apps/disks/src/ui.rs:1211 apps/document-scanner/src/ui.rs:895
 #: apps/document-scanner/src/ui.rs:1564 apps/files/src/ui/jobs.rs:260
-#: apps/screenshot/src/main.rs:101 apps/terminal/src/window.rs:486
-#: crates/helix-app-common/src/errors.rs:353
+#: apps/screenshot/src/annotate/mod.rs:60 apps/screenshot/src/main.rs:102
+#: apps/terminal/src/window.rs:486 crates/helix-app-common/src/errors.rs:353
 msgid "_Close"
 msgstr "閉じる(_C)"
 
@@ -5792,7 +5804,7 @@ msgstr "無効な後処理引数: {e}"
 msgid "Could not keep the original of {file}: {e}"
 msgstr "{file} の元のファイルを保持できませんでした: {e}"
 
-#: apps/document-scanner/src/postproc.rs:118 apps/screenshot/src/main.rs:72
+#: apps/document-scanner/src/postproc.rs:118 apps/screenshot/src/main.rs:73
 msgid "Could not run {program}: {e}"
 msgstr "{program} を実行できませんでした: {e}"
 
@@ -6075,6 +6087,8 @@ msgid "Rotate Right"
 msgstr "右に回転"
 
 #: apps/document-scanner/src/ui.rs:457 apps/document-scanner/src/ui.rs:461
+#: apps/screenshot/src/annotate/shortcuts.rs:40
+#: apps/screenshot/src/annotate/window.rs:92
 msgid "Crop"
 msgstr "トリミング"
 
@@ -6114,8 +6128,10 @@ msgstr "現在のドキュメントを保存しますか?"
 msgid "Documents that are not saved will be permanently lost."
 msgstr "保存されていないドキュメントは完全に失われます。"
 
-#: apps/document-scanner/src/ui.rs:1266 apps/text-editor/src/window.rs:142
-#: apps/text-editor/src/window.rs:982
+#: apps/document-scanner/src/ui.rs:1266
+#: apps/screenshot/src/annotate/window.rs:440
+#: apps/screenshot/src/annotate/window.rs:1668
+#: apps/text-editor/src/window.rs:142 apps/text-editor/src/window.rs:982
 msgid "_Save"
 msgstr "保存(_S)"
 
@@ -6687,9 +6703,10 @@ msgstr "ズーム (%)"
 msgid "Zoom Level"
 msgstr "ズームレベル"
 
-#: apps/document-viewer/src/ui.rs:364 apps/settings/src/ui/access.rs:100
-#: apps/settings/src/ui/access.rs:450 apps/terminal/src/shortcuts.rs:56
-#: apps/text-editor/src/shortcuts.rs:64
+#: apps/document-viewer/src/ui.rs:364
+#: apps/screenshot/src/annotate/shortcuts.rs:72
+#: apps/settings/src/ui/access.rs:100 apps/settings/src/ui/access.rs:450
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
 msgid "Zoom"
 msgstr "ズーム"
 
@@ -7842,10 +7859,11 @@ msgid "Sort"
 msgstr "並べ替え"
 
 #: apps/files/src/ui/window.rs:255 apps/image-viewer/src/ui.rs:310
+#: apps/screenshot/src/annotate/window.rs:420
 msgid "Zoom _In"
 msgstr "拡大(_I)"
 
-#: apps/files/src/ui/window.rs:256
+#: apps/files/src/ui/window.rs:256 apps/screenshot/src/annotate/window.rs:421
 msgid "Zoom _Out"
 msgstr "縮小(_O)"
 
@@ -8766,6 +8784,7 @@ msgid "Last Image"
 msgstr "最後の画像"
 
 #: apps/image-viewer/src/shortcuts.rs:46 apps/image-viewer/src/ui.rs:429
+#: apps/screenshot/src/annotate/shortcuts.rs:71
 msgid "Best Fit"
 msgstr "ウィンドウに合わせる"
 
@@ -8870,7 +8889,7 @@ msgstr "画像を読み込めませんでした"
 msgid "Images in Folder"
 msgstr "フォルダー内の画像"
 
-#: apps/image-viewer/src/ui.rs:575
+#: apps/image-viewer/src/ui.rs:575 apps/screenshot/src/annotate/shortcuts.rs:61
 msgid "Image"
 msgstr "画像"
 
@@ -10661,6 +10680,8 @@ msgid "_About Music"
 msgstr "ミュージックについて(_A)"
 
 #: apps/music/src/ui.rs:495 apps/music/src/ui.rs:498
+#: apps/screenshot/src/annotate/shortcuts.rs:29
+#: apps/screenshot/src/annotate/window.rs:81
 msgid "Select"
 msgstr "選択"
 
@@ -10746,16 +10767,31 @@ msgstr "再生中の曲を表示"
 msgid "More Controls"
 msgstr "その他のコントロール"
 
+#: apps/screenshot/data/org.helixdesktop.Screenshot.Annotator.desktop
+msgid "Image Annotator"
+msgstr "画像注釈ツール"
+
+#: apps/screenshot/data/org.helixdesktop.Screenshot.Annotator.desktop
+msgid "screenshot;annotate;draw;markup;arrow;highlight;redact;blur;pixelate;crop;"
+msgstr ""
+"スクリーンショット;注釈;描画;マークアップ;矢印;ハイライト;墨消し;ぼかし;モザ"
+"イク;切り抜き;"
+
 #: apps/screenshot/data/org.helixdesktop.Screenshot.desktop
 msgid "snapshot;capture;print;screenshot;area;region;window;screen;"
-msgstr "snapshot;capture;print;screenshot;スナップショット;キャプチャ;印刷;スクリーンショット;範囲;ウィンドウ;画面;"
+msgstr ""
+"snapshot;capture;print;screenshot;スナップショット;キャプチャ;印刷;スクリーン"
+"ショット;範囲;ウィンドウ;画面;"
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
 msgid ""
 "Screenshot takes a picture of a region, a window or a screen, picked with "
 "the mouse over the frozen screen. Every screenshot is saved and copied at "
 "once, and a notification offers to open, show, copy, delete or edit it."
-msgstr "スクリーンショットは、固定した画面の上でマウスで選んだ範囲、ウィンドウ、画面を撮影します。撮影したスクリーンショットはすぐに保存・コピーされ、通知から開く、表示、コピー、削除、編集ができます。"
+msgstr ""
+"スクリーンショットは、固定した画面の上でマウスで選んだ範囲、ウィンドウ、画面"
+"を撮影します。撮影したスクリーンショットはすぐに保存・コピーされ、通知から開"
+"く、表示、コピー、削除、編集ができます。"
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
 msgid "Take screenshots"
@@ -10773,81 +10809,368 @@ msgstr "画面"
 msgid "screenshot"
 msgstr "スクリーンショット"
 
+#: apps/screenshot/src/annotate/doc.rs:170
+msgid "Pen stroke"
+msgstr "ペンの線"
+
+#: apps/screenshot/src/annotate/doc.rs:171
+msgid "Highlight"
+msgstr "ハイライト"
+
+#: apps/screenshot/src/annotate/doc.rs:172
+#: apps/screenshot/src/annotate/shortcuts.rs:32
+#: apps/screenshot/src/annotate/window.rs:84
+msgid "Line"
+msgstr "直線"
+
+#: apps/screenshot/src/annotate/doc.rs:173
+#: apps/screenshot/src/annotate/shortcuts.rs:33
+#: apps/screenshot/src/annotate/window.rs:85
+msgid "Arrow"
+msgstr "矢印"
+
+#: apps/screenshot/src/annotate/doc.rs:174
+#: apps/screenshot/src/annotate/shortcuts.rs:34
+#: apps/screenshot/src/annotate/window.rs:86
+msgid "Rectangle"
+msgstr "四角形"
+
+#: apps/screenshot/src/annotate/doc.rs:175
+#: apps/screenshot/src/annotate/shortcuts.rs:35
+#: apps/screenshot/src/annotate/window.rs:87
+msgid "Ellipse"
+msgstr "楕円"
+
+#: apps/screenshot/src/annotate/doc.rs:176
+msgid "Text “{text}”"
+msgstr "テキスト「{text}」"
+
+#: apps/screenshot/src/annotate/doc.rs:177
+msgid "Marker {number}"
+msgstr "マーカー {number}"
+
+#: apps/screenshot/src/annotate/doc.rs:178
+msgid "Blurred area"
+msgstr "ぼかした領域"
+
+#: apps/screenshot/src/annotate/doc.rs:179
+msgid "Pixelated area"
+msgstr "モザイクをかけた領域"
+
+#: apps/screenshot/src/annotate/mod.rs:28
+msgid "Annotate"
+msgstr "注釈"
+
+#: apps/screenshot/src/annotate/mod.rs:29
+msgid "Draw on, mark up and redact screenshots"
+msgstr "スクリーンショットに描画、マークアップ、墨消しを行います"
+
+#: apps/screenshot/src/annotate/mod.rs:53
+msgid "Could Not Open Image"
+msgstr "画像を開けませんでした"
+
+#: apps/screenshot/src/annotate/mod.rs:54
+msgid "{name}: {why}"
+msgstr "{name}: {why}"
+
+#: apps/screenshot/src/annotate/mod.rs:71
+#: apps/screenshot/src/annotate/window.rs:1586
+msgid "PNG Images"
+msgstr "PNG 画像"
+
+#: apps/screenshot/src/annotate/mod.rs:76
+msgid "Open Image to Annotate"
+msgstr "注釈を付ける画像を開く"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:27
+#: apps/screenshot/src/annotate/window.rs:456
+msgid "Tools"
+msgstr "ツール"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:30
+#: apps/screenshot/src/annotate/window.rs:82
+msgid "Pen"
+msgstr "ペン"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:31
+#: apps/screenshot/src/annotate/window.rs:83
+msgid "Highlighter"
+msgstr "蛍光ペン"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:36
+#: apps/screenshot/src/annotate/window.rs:88
+#: apps/screenshot/src/annotate/window.rs:269
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:37
+#: apps/screenshot/src/annotate/window.rs:89
+msgid "Numbered Marker"
+msgstr "番号付きマーカー"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:38
+#: apps/screenshot/src/annotate/window.rs:90
+msgid "Blur"
+msgstr "ぼかし"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:39
+#: apps/screenshot/src/annotate/window.rs:91
+msgid "Pixelate"
+msgstr "モザイク"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:41
+#: apps/screenshot/src/annotate/window.rs:492
+msgid "Fill Shapes"
+msgstr "図形を塗りつぶす"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:45
+msgid "Marks"
+msgstr "マーク"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:48
+#: apps/screenshot/src/annotate/window.rs:409
+#: apps/screenshot/src/annotate/window.rs:411
+#: apps/text-editor/src/shortcuts.rs:37
+msgid "Redo"
+msgstr "やり直す"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:49
+msgid "Select the Next or Previous Mark"
+msgstr "次または前のマークを選択"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:50
+msgid "Move the Selected Mark"
+msgstr "選択したマークを移動"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:52
+msgid "Move the Selected Mark Further"
+msgstr "選択したマークを大きく移動"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:55
+msgid "Delete the Selected Mark"
+msgstr "選択したマークを削除"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:56
+msgid "Edit the Selected Text"
+msgstr "選択したテキストを編集"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:57
+msgid "Finish the Mark, Deselect or Close"
+msgstr "マークを確定、選択解除、または閉じる"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:64
+#: apps/screenshot/src/annotate/window.rs:1591
+#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
+msgid "Save As"
+msgstr "名前を付けて保存"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:72
+msgid "Ctrl+scroll or pinch"
+msgstr "Ctrl+スクロールまたはピンチ"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:74
+msgid "Move Around a Zoomed Image"
+msgstr "拡大した画像内を移動"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:75
+msgid "Scroll or drag with the middle button"
+msgstr "スクロール、または中ボタンでドラッグ"
+
+#: apps/screenshot/src/annotate/window.rs:135 apps/settings/src/values.rs:151
+msgid "Red"
+msgstr "赤"
+
+#: apps/screenshot/src/annotate/window.rs:136 apps/settings/src/values.rs:150
+msgid "Orange"
+msgstr "オレンジ"
+
+#: apps/screenshot/src/annotate/window.rs:137 apps/settings/src/values.rs:149
+msgid "Yellow"
+msgstr "黄"
+
+#: apps/screenshot/src/annotate/window.rs:138 apps/settings/src/values.rs:148
+msgid "Green"
+msgstr "緑"
+
+#: apps/screenshot/src/annotate/window.rs:139 apps/settings/src/values.rs:146
+msgid "Blue"
+msgstr "青"
+
+#: apps/screenshot/src/annotate/window.rs:140 apps/settings/src/values.rs:153
+msgid "Purple"
+msgstr "紫"
+
+#: apps/screenshot/src/annotate/window.rs:141
+msgid "Black"
+msgstr "黒"
+
+#: apps/screenshot/src/annotate/window.rs:142
+msgid "White"
+msgstr "白"
+
+#: apps/screenshot/src/annotate/window.rs:265
+msgid "Image being annotated"
+msgstr "注釈を付けている画像"
+
+#: apps/screenshot/src/annotate/window.rs:284
+#: apps/screenshot/src/annotate/window.rs:288
+#: apps/screenshot/src/annotate/window.rs:289
+msgid "Custom Colour"
+msgstr "カスタム色"
+
+#: apps/screenshot/src/annotate/window.rs:292
+#: apps/screenshot/src/annotate/window.rs:293
+msgid "Stroke Width"
+msgstr "線の太さ"
+
+#: apps/screenshot/src/annotate/window.rs:297
+#: apps/screenshot/src/annotate/window.rs:298
+msgid "Font Size"
+msgstr "フォントサイズ"
+
+#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:49
+msgid "Save _As…"
+msgstr "名前を付けて保存(_A)…"
+
+#: apps/screenshot/src/annotate/window.rs:417
+msgid "_Keep Originals"
+msgstr "オリジナルを残す(_K)"
+
+#: apps/screenshot/src/annotate/window.rs:422
+msgid "Best _Fit"
+msgstr "ウィンドウに合わせる(_F)"
+
+#: apps/screenshot/src/annotate/window.rs:429
+msgid "_About Annotate"
+msgstr "注釈について(_A)"
+
+#: apps/screenshot/src/annotate/window.rs:458
+msgid "{tool} ({key})"
+msgstr "{tool} ({key})"
+
+#: apps/screenshot/src/annotate/window.rs:479
+msgid "Options"
+msgstr "オプション"
+
+#: apps/screenshot/src/annotate/window.rs:488
+msgid "Fill Shapes (F)"
+msgstr "図形を塗りつぶす (F)"
+
+#: apps/screenshot/src/annotate/window.rs:949
+msgid "{mark} selected, {n} of {count}"
+msgstr "{mark} を選択中 ({n}/{count})"
+
+#: apps/screenshot/src/annotate/window.rs:956
+msgid "{n} mark"
+msgid_plural "{n} marks"
+msgstr[0] "{n} 個のマーク"
+
+#: apps/screenshot/src/annotate/window.rs:1544
+#: apps/screenshot/src/annotate/window.rs:1618
+msgid "Could not save {name}: {e}"
+msgstr "{name} を保存できませんでした: {e}"
+
+#: apps/screenshot/src/annotate/window.rs:1552
+#: apps/screenshot/src/annotate/window.rs:1613 apps/settings/src/ui/wifi.rs:474
+msgid "Saved"
+msgstr "保存済み"
+
+#: apps/screenshot/src/annotate/window.rs:1584
+msgid "Annotated Screenshot.png"
+msgstr "注釈付きスクリーンショット.png"
+
+#: apps/screenshot/src/annotate/window.rs:1635
+msgid "Copied to the clipboard"
+msgstr "クリップボードにコピーしました"
+
+#: apps/screenshot/src/annotate/window.rs:1660
+#: apps/text-editor/src/window.rs:963
+msgid "Save Changes?"
+msgstr "変更を保存しますか?"
+
+#: apps/screenshot/src/annotate/window.rs:1661
+msgid "The marks drawn on this image will be lost if they are not saved."
+msgstr "この画像に描いたマークは、保存しないと失われます。"
+
 #. Translators: a screenshot's file name; {stamp} is its date and time.
-#: apps/screenshot/src/args.rs:140
+#: apps/screenshot/src/args.rs:141
 msgid "Screenshot From {stamp}.png"
 msgstr "スクリーンショット {stamp}.png"
 
-#: apps/screenshot/src/args.rs:155
+#: apps/screenshot/src/args.rs:158
 msgid ""
 "invalid delay “{value}”: expected a number of seconds from 0 to {MAX_DELAY}"
 msgstr "無効な遅延「{value}」: 0 から {MAX_DELAY} までの秒数を指定してください"
 
-#: apps/screenshot/src/args.rs:170
+#: apps/screenshot/src/args.rs:173
 msgid "invalid notification timeout “{value}”: expected milliseconds"
 msgstr "通知時間「{value}」が無効です: ミリ秒を指定してください"
 
-#: apps/screenshot/src/args.rs:195
+#: apps/screenshot/src/args.rs:198
 msgid "unknown mode “{mode}”: expected region, window, output or active"
-msgstr "不明なモード「{mode}」: region、window、output、active のいずれかを指定してください"
+msgstr ""
+"不明なモード「{mode}」: region、window、output、active のいずれかを指定してく"
+"ださい"
 
-#: apps/screenshot/src/args.rs:217
-msgid "-- needs a command after it"
-msgstr "-- の後にはコマンドが必要です"
-
-#: apps/screenshot/src/args.rs:222
+#: apps/screenshot/src/args.rs:223 apps/screenshot/src/args.rs:241
 msgid "unexpected argument “{arg}”"
 msgstr "予期しない引数「{arg}」"
 
-#: apps/screenshot/src/args.rs:233
+#: apps/screenshot/src/args.rs:236
+msgid "-- needs a command after it"
+msgstr "-- の後にはコマンドが必要です"
+
+#: apps/screenshot/src/args.rs:252
 msgid "option --{what} needs a value"
 msgstr "オプション --{what} には値が必要です"
 
-#: apps/screenshot/src/args.rs:240
+#: apps/screenshot/src/args.rs:259
 msgid "option --{name} takes no value"
 msgstr "オプション --{name} は値を取りません"
 
-#: apps/screenshot/src/args.rs:286
+#: apps/screenshot/src/args.rs:305
 msgid "unknown option --{name}"
 msgstr "不明なオプション --{name}"
 
-#: apps/screenshot/src/args.rs:328
+#: apps/screenshot/src/args.rs:347
 msgid "option -{c} needs a value"
 msgstr "オプション -{c} には値が必要です"
 
-#: apps/screenshot/src/args.rs:346
+#: apps/screenshot/src/args.rs:365
 msgid "unknown option -{c}"
 msgstr "不明なオプション -{c}"
 
-#: apps/screenshot/src/args.rs:355
+#: apps/screenshot/src/args.rs:374
 msgid "option --filename needs a file name"
 msgstr "--filename オプションにはファイル名が必要です"
 
-#: apps/screenshot/src/args.rs:362
+#: apps/screenshot/src/args.rs:381
 msgid "option --output-folder needs a folder"
 msgstr "--output-folder オプションにはフォルダーが必要です"
 
-#: apps/screenshot/src/args.rs:376
+#: apps/screenshot/src/args.rs:395
 msgid "active needs --mode=window or --mode=output"
 msgstr "active には --mode=window または --mode=output が必要です"
 
-#: apps/screenshot/src/args.rs:379
+#: apps/screenshot/src/args.rs:398
 msgid "-- COMMAND needs a saved file, not --clipboard-only"
-msgstr "-- コマンドには保存されたファイルが必要です（--clipboard-only では使えません）"
+msgstr ""
+"-- コマンドには保存されたファイルが必要です（--clipboard-only では使えませ"
+"ん）"
 
-#: apps/screenshot/src/args.rs:382
+#: apps/screenshot/src/args.rs:401
 msgid "-- COMMAND needs a saved file, not --raw"
 msgstr "-- コマンドには保存されたファイルが必要です（--raw では使えません）"
 
-#: apps/screenshot/src/main.rs:64
+#: apps/screenshot/src/main.rs:65
 msgid "Could not write the image: {e}"
 msgstr "画像を書き込めませんでした: {e}"
 
-#: apps/screenshot/src/main.rs:79
+#: apps/screenshot/src/main.rs:80
 msgid "{program} failed ({status})"
 msgstr "{program} が失敗しました ({status})"
 
-#: apps/screenshot/src/main.rs:100
+#: apps/screenshot/src/main.rs:101
 msgid "Could Not Take Screenshot"
 msgstr "スクリーンショットを撮影できませんでした"
 
@@ -10863,7 +11186,9 @@ msgstr "範囲、ウィンドウ、画面のスクリーンショットを撮り
 msgid ""
 "Screenshots are saved and copied at once. The notification that says so can "
 "open them in this app."
-msgstr "スクリーンショットはすぐに保存・コピーされます。そのことを知らせる通知から、このアプリで開けます。"
+msgstr ""
+"スクリーンショットはすぐに保存・コピーされます。そのことを知らせる通知から、"
+"このアプリで開けます。"
 
 #: apps/screenshot/src/prefs.rs:100
 msgid "Custom Command"
@@ -10881,13 +11206,17 @@ msgstr "コマンド"
 msgid ""
 "%f is replaced by the screenshot’s file; without it, the file is added at "
 "the end"
-msgstr "%f はスクリーンショットのファイルに置き換えられます。ない場合はファイルが末尾に追加されます"
+msgstr ""
+"%f はスクリーンショットのファイルに置き換えられます。ない場合はファイルが末尾"
+"に追加されます"
 
 #: apps/screenshot/src/prefs.rs:158
 msgid ""
 "The desktop shell does not offer this setting. It needs a newer Helix "
 "desktop."
-msgstr "デスクトップシェルはこの設定に対応していません。新しい Helix デスクトップが必要です。"
+msgstr ""
+"デスクトップシェルはこの設定に対応していません。新しい Helix デスクトップが必"
+"要です。"
 
 #: apps/screenshot/src/prefs.rs:174
 msgid "Screenshot Preferences"
@@ -10897,48 +11226,53 @@ msgstr "スクリーンショットの設定"
 msgid ""
 "The desktop shell does not offer screenshots. Screenshot needs the Helix "
 "desktop."
-msgstr "デスクトップシェルはスクリーンショットに対応していません。スクリーンショットには Helix デスクトップが必要です。"
+msgstr ""
+"デスクトップシェルはスクリーンショットに対応していません。スクリーンショット"
+"には Helix デスクトップが必要です。"
 
 #: apps/screenshot/src/shell.rs:30
 msgid ""
 "The desktop shell does not offer Helix screenshots "
 "(org.helixdesktop.Screenshot). Screenshot needs a newer Helix desktop."
-msgstr "デスクトップシェルは Helix のスクリーンショット (org.helixdesktop.Screenshot) に対応していません。スクリーンショットには新しい Helix デスクトップが必要です。"
+msgstr ""
+"デスクトップシェルは Helix のスクリーンショット "
+"(org.helixdesktop.Screenshot) に対応していません。スクリーンショットには新し"
+"い Helix デスクトップが必要です。"
 
 #: apps/screenshot/src/shell.rs:93
 msgid "Could not connect to the session bus: {e}"
 msgstr "セッションバスに接続できませんでした: {e}"
 
-#: apps/screenshot/src/shell.rs:112
+#: apps/screenshot/src/shell.rs:109
 msgid "Another screenshot is already being taken."
 msgstr "別のスクリーンショットを撮影中です。"
 
-#: apps/screenshot/src/shell.rs:116
+#: apps/screenshot/src/shell.rs:113
 msgid "Could not register as a screenshot tool on the session bus: {e}"
 msgstr ""
 "セッションバスにスクリーンショットツールとして登録できませんでした: {e}"
 
-#: apps/screenshot/src/shell.rs:138
+#: apps/screenshot/src/shell.rs:135
 msgid "Could not make a file for the image: {e}"
 msgstr "画像用のファイルを作成できませんでした: {e}"
 
-#: apps/screenshot/src/shell.rs:177
+#: apps/screenshot/src/shell.rs:170
 msgid "Could not read the image: {e}"
 msgstr "画像を読み込めませんでした: {e}"
 
-#: apps/screenshot/src/shell.rs:181
+#: apps/screenshot/src/shell.rs:173
 msgid "The shell did not write a PNG image."
 msgstr "シェルが PNG 画像を書き込みませんでした。"
 
-#: apps/screenshot/src/shell.rs:215
+#: apps/screenshot/src/shell.rs:207
 msgid "The desktop shell refused the screenshot: {detail}"
 msgstr "デスクトップシェルがスクリーンショットを拒否しました: {detail}"
 
-#: apps/screenshot/src/shell.rs:220
+#: apps/screenshot/src/shell.rs:213
 msgid "The shell reported an error ({name})."
 msgstr "シェルがエラーを報告しました ({name})。"
 
-#: apps/screenshot/src/shell.rs:226
+#: apps/screenshot/src/shell.rs:217
 msgid "D-Bus error: {e}"
 msgstr "D-Bus エラー: {e}"
 
@@ -15975,10 +16309,6 @@ msgstr "周囲のネットワークを表示するには Wi-Fi をオンにし�
 msgid "No networks found."
 msgstr "ネットワークが見つかりません。"
 
-#: apps/settings/src/ui/wifi.rs:474
-msgid "Saved"
-msgstr "保存済み"
-
 #: apps/settings/src/ui/wifi.rs:491
 msgid "Secured"
 msgstr "保護あり"
@@ -16098,37 +16428,13 @@ msgstr "機内モードを変更できませんでした"
 msgid "Screen Turns Off"
 msgstr "画面がオフになる"
 
-#: apps/settings/src/values.rs:146
-msgid "Blue"
-msgstr "青"
-
 #: apps/settings/src/values.rs:147
 msgid "Teal"
 msgstr "ティール"
 
-#: apps/settings/src/values.rs:148
-msgid "Green"
-msgstr "緑"
-
-#: apps/settings/src/values.rs:149
-msgid "Yellow"
-msgstr "黄"
-
-#: apps/settings/src/values.rs:150
-msgid "Orange"
-msgstr "オレンジ"
-
-#: apps/settings/src/values.rs:151
-msgid "Red"
-msgstr "赤"
-
 #: apps/settings/src/values.rs:152
 msgid "Pink"
 msgstr "ピンク"
-
-#: apps/settings/src/values.rs:153
-msgid "Purple"
-msgstr "紫"
 
 #: apps/settings/src/values.rs:154
 msgid "Slate"
@@ -17272,17 +17578,9 @@ msgstr ""
 "org.gnome.TextEditor の設定スキーマがインストールされていません。変更はエディ"
 "ターを終了するまでしか保持されません。"
 
-#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
-msgid "Save As"
-msgstr "名前を付けて保存"
-
 #: apps/text-editor/src/shortcuts.rs:24
 msgid "Tabs"
 msgstr "タブ"
-
-#: apps/text-editor/src/shortcuts.rs:37
-msgid "Redo"
-msgstr "やり直す"
 
 #: apps/text-editor/src/shortcuts.rs:38
 msgid "Indent"
@@ -17316,10 +17614,6 @@ msgstr "保存されていない変更"
 #: apps/text-editor/src/window.rs:42
 msgid "Enter a line number, or line:column"
 msgstr "行番号または 行:列 を入力してください"
-
-#: apps/text-editor/src/window.rs:49
-msgid "Save _As…"
-msgstr "名前を付けて保存(_A)…"
 
 #: apps/text-editor/src/window.rs:53
 msgid "Find and _Replace…"
@@ -17419,10 +17713,6 @@ msgstr "「{}」への変更を保存しますか?"
 #: apps/text-editor/src/window.rs:958
 msgid "Unsaved changes will be permanently lost."
 msgstr "保存されていない変更は完全に失われます。"
-
-#: apps/text-editor/src/window.rs:963
-msgid "Save Changes?"
-msgstr "変更を保存しますか?"
 
 #: apps/text-editor/src/window.rs:964
 msgid ""
@@ -19733,9 +20023,6 @@ msgstr "その他"
 #~ msgid "Screenshot of a selected area, {width} × {height}"
 #~ msgstr "選択した範囲のスクリーンショット、{width} × {height}"
 
-#~ msgid "_About Screenshot"
-#~ msgstr "スクリーンショットについて(_A)"
-
 #~ msgid "_Screen"
 #~ msgstr "画面(_S)"
 
@@ -19753,9 +20040,6 @@ msgstr "その他"
 
 #~ msgid "Show _Pointer"
 #~ msgstr "ポインターを表示(_P)"
-
-#~ msgid "Options"
-#~ msgstr "オプション"
 
 #~ msgid "_Take Screenshot"
 #~ msgstr "スクリーンショットを撮影(_T)"
@@ -19780,9 +20064,6 @@ msgstr "その他"
 
 #~ msgid "Screenshot copied to clipboard"
 #~ msgstr "スクリーンショットをクリップボードにコピーしました"
-
-#~ msgid "PNG Images"
-#~ msgstr "PNG 画像"
 
 #~ msgid "Save Screenshot"
 #~ msgstr "スクリーンショットを保存"

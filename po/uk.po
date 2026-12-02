@@ -324,14 +324,16 @@ msgstr "_Про програму"
 #: apps/image-viewer/src/ui.rs:339 apps/logs/src/ui.rs:308
 #: apps/logs/src/ui.rs:310 apps/maps/src/ui.rs:492 apps/maps/src/ui.rs:494
 #: apps/music/src/ui.rs:480 apps/music/src/ui.rs:482
-#: apps/settings/src/ui/mod.rs:220 apps/settings/src/ui/mod.rs:222
-#: apps/system-monitor/src/ui.rs:260 apps/system-monitor/src/ui.rs:262
-#: apps/terminal/src/window.rs:301 apps/terminal/src/window.rs:305
-#: apps/text-editor/src/window.rs:149 apps/text-editor/src/window.rs:151
-#: apps/tour/src/ui.rs:330 apps/tour/src/ui.rs:332
-#: apps/video-player/src/ui.rs:321 apps/video-player/src/ui.rs:325
-#: apps/weather/src/ui.rs:302 apps/weather/src/ui.rs:304
-#: apps/web/src/window.rs:435 apps/web/src/window.rs:439
+#: apps/screenshot/src/annotate/window.rs:435
+#: apps/screenshot/src/annotate/window.rs:437 apps/settings/src/ui/mod.rs:220
+#: apps/settings/src/ui/mod.rs:222 apps/system-monitor/src/ui.rs:260
+#: apps/system-monitor/src/ui.rs:262 apps/terminal/src/window.rs:301
+#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:149
+#: apps/text-editor/src/window.rs:151 apps/tour/src/ui.rs:330
+#: apps/tour/src/ui.rs:332 apps/video-player/src/ui.rs:321
+#: apps/video-player/src/ui.rs:325 apps/weather/src/ui.rs:302
+#: apps/weather/src/ui.rs:304 apps/web/src/window.rs:435
+#: apps/web/src/window.rs:439
 msgid "Main Menu"
 msgstr "Головне меню"
 
@@ -1143,7 +1145,8 @@ msgstr "_Обчислити"
 #: apps/files/src/ui/dialogs.rs:199 apps/files/src/ui/dialogs.rs:330
 #: apps/files/src/ui/sidebar.rs:684 apps/help/src/ui.rs:196
 #: apps/music/src/pages.rs:2129 apps/music/src/pages.rs:2232
-#: apps/music/src/pages.rs:2317 apps/settings/src/ui/agent_access.rs:280
+#: apps/music/src/pages.rs:2317 apps/screenshot/src/annotate/window.rs:1666
+#: apps/settings/src/ui/agent_access.rs:280
 #: apps/settings/src/ui/agent_access.rs:996 apps/settings/src/ui/apps.rs:553
 #: apps/settings/src/ui/bluetooth.rs:647 apps/settings/src/ui/netedit.rs:389
 #: apps/settings/src/ui/printers.rs:606 apps/settings/src/ui/users.rs:642
@@ -1402,9 +1405,11 @@ msgid "Cancel"
 msgstr "Скасувати"
 
 #: apps/calendar/src/editor.rs:467 apps/document-scanner/src/shortcuts.rs:21
-#: apps/document-scanner/src/ui.rs:323 apps/text-editor/src/shortcuts.rs:16
-#: apps/text-editor/src/window.rs:144 apps/text-editor/src/window.rs:181
-#: apps/text-editor/src/window.rs:183 apps/web/src/tab.rs:196
+#: apps/document-scanner/src/ui.rs:323
+#: apps/screenshot/src/annotate/shortcuts.rs:63
+#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:144
+#: apps/text-editor/src/window.rs:181 apps/text-editor/src/window.rs:183
+#: apps/web/src/tab.rs:196
 msgid "Save"
 msgstr "Зберегти"
 
@@ -1928,20 +1933,20 @@ msgstr "Нова подія в позиції курсора часу"
 #: apps/calendar/src/shortcuts.rs:45 apps/document-viewer/src/shortcuts.rs:41
 #: apps/document-viewer/src/ui.rs:354 apps/files/src/ui/shortcuts.rs:44
 #: apps/image-viewer/src/shortcuts.rs:42 apps/image-viewer/src/ui.rs:443
-#: apps/maps/src/shortcuts.rs:24 apps/terminal/src/shortcuts.rs:51
-#: apps/terminal/src/window.rs:195 apps/text-editor/src/shortcuts.rs:59
-#: apps/text-editor/src/window.rs:161 apps/web/src/shortcuts.rs:62
-#: apps/web/src/window.rs:417
+#: apps/maps/src/shortcuts.rs:24 apps/screenshot/src/annotate/shortcuts.rs:67
+#: apps/terminal/src/shortcuts.rs:51 apps/terminal/src/window.rs:195
+#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:161
+#: apps/web/src/shortcuts.rs:62 apps/web/src/window.rs:417
 msgid "Zoom In"
 msgstr "Збільшити"
 
 #: apps/calendar/src/shortcuts.rs:46 apps/document-viewer/src/shortcuts.rs:44
 #: apps/document-viewer/src/ui.rs:353 apps/files/src/ui/shortcuts.rs:47
 #: apps/image-viewer/src/shortcuts.rs:45 apps/image-viewer/src/ui.rs:425
-#: apps/maps/src/shortcuts.rs:28 apps/terminal/src/shortcuts.rs:54
-#: apps/terminal/src/window.rs:193 apps/text-editor/src/shortcuts.rs:62
-#: apps/text-editor/src/window.rs:152 apps/web/src/shortcuts.rs:66
-#: apps/web/src/window.rs:416
+#: apps/maps/src/shortcuts.rs:28 apps/screenshot/src/annotate/shortcuts.rs:70
+#: apps/terminal/src/shortcuts.rs:54 apps/terminal/src/window.rs:193
+#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:152
+#: apps/web/src/shortcuts.rs:66 apps/web/src/window.rs:416
 msgid "Zoom Out"
 msgstr "Зменшити"
 
@@ -2069,6 +2074,9 @@ msgstr "«{}» вилучено"
 
 #: apps/calendar/src/ui.rs:1043 apps/contacts/src/ui.rs:1597
 #: apps/contacts/src/ui.rs:1639 apps/files/src/ui/shortcuts.rs:74
+#: apps/screenshot/src/annotate/shortcuts.rs:47
+#: apps/screenshot/src/annotate/window.rs:403
+#: apps/screenshot/src/annotate/window.rs:405
 #: apps/settings/src/ui/agent_access.rs:1098
 #: apps/text-editor/src/shortcuts.rs:36
 msgid "Undo"
@@ -2358,7 +2366,10 @@ msgstr "_Про програму"
 
 #: apps/camera/src/ui.rs:274 apps/camera/src/ui.rs:278
 #: apps/contacts/src/ui.rs:1423 apps/files/src/ui/shortcuts.rs:72
-#: apps/image-viewer/src/shortcuts.rs:17 apps/terminal/src/shortcuts.rs:29
+#: apps/image-viewer/src/shortcuts.rs:17
+#: apps/screenshot/src/annotate/shortcuts.rs:65
+#: apps/screenshot/src/annotate/window.rs:449
+#: apps/screenshot/src/annotate/window.rs:451 apps/terminal/src/shortcuts.rs:29
 msgid "Copy"
 msgstr "Копіювати"
 
@@ -3865,8 +3876,9 @@ msgid "Changes to this contact have not been saved."
 msgstr "Зміни цього контакту не збережено."
 
 #: apps/contacts/src/ui.rs:1511 apps/document-scanner/src/ui.rs:1265
-#: apps/document-scanner/src/ui.rs:1379 apps/settings/src/ui/greeter.rs:143
-#: apps/text-editor/src/window.rs:979
+#: apps/document-scanner/src/ui.rs:1379
+#: apps/screenshot/src/annotate/window.rs:1667
+#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:979
 msgid "_Discard"
 msgstr "_Відкинути"
 
@@ -5323,8 +5335,8 @@ msgstr "Розблокувати…"
 
 #: apps/disks/src/ui.rs:1211 apps/document-scanner/src/ui.rs:895
 #: apps/document-scanner/src/ui.rs:1564 apps/files/src/ui/jobs.rs:260
-#: apps/screenshot/src/main.rs:101 apps/terminal/src/window.rs:486
-#: crates/helix-app-common/src/errors.rs:353
+#: apps/screenshot/src/annotate/mod.rs:60 apps/screenshot/src/main.rs:102
+#: apps/terminal/src/window.rs:486 crates/helix-app-common/src/errors.rs:353
 msgid "_Close"
 msgstr "_Закрити"
 
@@ -5861,7 +5873,7 @@ msgstr "Неправильні аргументи постобробки: {e}"
 msgid "Could not keep the original of {file}: {e}"
 msgstr "Не вдалося зберегти оригінал {file}: {e}"
 
-#: apps/document-scanner/src/postproc.rs:118 apps/screenshot/src/main.rs:72
+#: apps/document-scanner/src/postproc.rs:118 apps/screenshot/src/main.rs:73
 msgid "Could not run {program}: {e}"
 msgstr "Не вдалося запустити {program}: {e}"
 
@@ -6144,6 +6156,8 @@ msgid "Rotate Right"
 msgstr "Повернути праворуч"
 
 #: apps/document-scanner/src/ui.rs:457 apps/document-scanner/src/ui.rs:461
+#: apps/screenshot/src/annotate/shortcuts.rs:40
+#: apps/screenshot/src/annotate/window.rs:92
 msgid "Crop"
 msgstr "Обрізання"
 
@@ -6183,8 +6197,10 @@ msgstr "Зберегти поточний документ?"
 msgid "Documents that are not saved will be permanently lost."
 msgstr "Незбережені документи буде остаточно втрачено."
 
-#: apps/document-scanner/src/ui.rs:1266 apps/text-editor/src/window.rs:142
-#: apps/text-editor/src/window.rs:982
+#: apps/document-scanner/src/ui.rs:1266
+#: apps/screenshot/src/annotate/window.rs:440
+#: apps/screenshot/src/annotate/window.rs:1668
+#: apps/text-editor/src/window.rs:142 apps/text-editor/src/window.rs:982
 msgid "_Save"
 msgstr "З_берегти"
 
@@ -6758,9 +6774,10 @@ msgstr "Масштаб (%)"
 msgid "Zoom Level"
 msgstr "Рівень масштабу"
 
-#: apps/document-viewer/src/ui.rs:364 apps/settings/src/ui/access.rs:100
-#: apps/settings/src/ui/access.rs:450 apps/terminal/src/shortcuts.rs:56
-#: apps/text-editor/src/shortcuts.rs:64
+#: apps/document-viewer/src/ui.rs:364
+#: apps/screenshot/src/annotate/shortcuts.rs:72
+#: apps/settings/src/ui/access.rs:100 apps/settings/src/ui/access.rs:450
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
 msgid "Zoom"
 msgstr "Масштаб"
 
@@ -7951,10 +7968,11 @@ msgid "Sort"
 msgstr "Упорядкування"
 
 #: apps/files/src/ui/window.rs:255 apps/image-viewer/src/ui.rs:310
+#: apps/screenshot/src/annotate/window.rs:420
 msgid "Zoom _In"
 msgstr "З_більшити"
 
-#: apps/files/src/ui/window.rs:256
+#: apps/files/src/ui/window.rs:256 apps/screenshot/src/annotate/window.rs:421
 msgid "Zoom _Out"
 msgstr "З_меншити"
 
@@ -8882,6 +8900,7 @@ msgid "Last Image"
 msgstr "Останнє зображення"
 
 #: apps/image-viewer/src/shortcuts.rs:46 apps/image-viewer/src/ui.rs:429
+#: apps/screenshot/src/annotate/shortcuts.rs:71
 msgid "Best Fit"
 msgstr "Найкраще припасування"
 
@@ -8986,7 +9005,7 @@ msgstr "Не вдалося завантажити зображення"
 msgid "Images in Folder"
 msgstr "Зображення в теці"
 
-#: apps/image-viewer/src/ui.rs:575
+#: apps/image-viewer/src/ui.rs:575 apps/screenshot/src/annotate/shortcuts.rs:61
 msgid "Image"
 msgstr "Зображення"
 
@@ -10793,6 +10812,8 @@ msgid "_About Music"
 msgstr "_Про програму"
 
 #: apps/music/src/ui.rs:495 apps/music/src/ui.rs:498
+#: apps/screenshot/src/annotate/shortcuts.rs:29
+#: apps/screenshot/src/annotate/window.rs:81
 msgid "Select"
 msgstr "Вибрати"
 
@@ -10882,6 +10903,16 @@ msgstr "Показати поточне відтворення"
 msgid "More Controls"
 msgstr "Інші елементи керування"
 
+#: apps/screenshot/data/org.helixdesktop.Screenshot.Annotator.desktop
+msgid "Image Annotator"
+msgstr "Анотатор зображень"
+
+#: apps/screenshot/data/org.helixdesktop.Screenshot.Annotator.desktop
+msgid "screenshot;annotate;draw;markup;arrow;highlight;redact;blur;pixelate;crop;"
+msgstr ""
+"знімок "
+"екрана;анотація;малювати;розмітка;стрілка;виділення;приховати;розмиття;пікселізація;обрізання;"
+
 #: apps/screenshot/data/org.helixdesktop.Screenshot.desktop
 msgid "snapshot;capture;print;screenshot;area;region;window;screen;"
 msgstr "знімок;захоплення;друк;знімок екрана;область;регіон;вікно;екран;"
@@ -10891,7 +10922,11 @@ msgid ""
 "Screenshot takes a picture of a region, a window or a screen, picked with "
 "the mouse over the frozen screen. Every screenshot is saved and copied at "
 "once, and a notification offers to open, show, copy, delete or edit it."
-msgstr "Знімок екрана знімає область, вікно або екран, вибрані мишею поверх замороженого екрана. Кожен знімок одразу зберігається та копіюється, а сповіщення пропонує відкрити, показати, скопіювати, видалити або змінити його."
+msgstr ""
+"Знімок екрана знімає область, вікно або екран, вибрані мишею поверх "
+"замороженого екрана. Кожен знімок одразу зберігається та копіюється, а "
+"сповіщення пропонує відкрити, показати, скопіювати, видалити або змінити "
+"його."
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
 msgid "Take screenshots"
@@ -10909,83 +10944,370 @@ msgstr "екран"
 msgid "screenshot"
 msgstr "знімок екрана"
 
+#: apps/screenshot/src/annotate/doc.rs:170
+msgid "Pen stroke"
+msgstr "Лінія пера"
+
+#: apps/screenshot/src/annotate/doc.rs:171
+msgid "Highlight"
+msgstr "Виділення"
+
+#: apps/screenshot/src/annotate/doc.rs:172
+#: apps/screenshot/src/annotate/shortcuts.rs:32
+#: apps/screenshot/src/annotate/window.rs:84
+msgid "Line"
+msgstr "Лінія"
+
+#: apps/screenshot/src/annotate/doc.rs:173
+#: apps/screenshot/src/annotate/shortcuts.rs:33
+#: apps/screenshot/src/annotate/window.rs:85
+msgid "Arrow"
+msgstr "Стрілка"
+
+#: apps/screenshot/src/annotate/doc.rs:174
+#: apps/screenshot/src/annotate/shortcuts.rs:34
+#: apps/screenshot/src/annotate/window.rs:86
+msgid "Rectangle"
+msgstr "Прямокутник"
+
+#: apps/screenshot/src/annotate/doc.rs:175
+#: apps/screenshot/src/annotate/shortcuts.rs:35
+#: apps/screenshot/src/annotate/window.rs:87
+msgid "Ellipse"
+msgstr "Еліпс"
+
+#: apps/screenshot/src/annotate/doc.rs:176
+msgid "Text “{text}”"
+msgstr "Текст «{text}»"
+
+#: apps/screenshot/src/annotate/doc.rs:177
+msgid "Marker {number}"
+msgstr "Мітка {number}"
+
+#: apps/screenshot/src/annotate/doc.rs:178
+msgid "Blurred area"
+msgstr "Розмита ділянка"
+
+#: apps/screenshot/src/annotate/doc.rs:179
+msgid "Pixelated area"
+msgstr "Пікселізована ділянка"
+
+#: apps/screenshot/src/annotate/mod.rs:28
+msgid "Annotate"
+msgstr "Анотувати"
+
+#: apps/screenshot/src/annotate/mod.rs:29
+msgid "Draw on, mark up and redact screenshots"
+msgstr "Малюйте на знімках екрана, розмічайте та приховуйте дані"
+
+#: apps/screenshot/src/annotate/mod.rs:53
+msgid "Could Not Open Image"
+msgstr "Не вдалося відкрити зображення"
+
+#: apps/screenshot/src/annotate/mod.rs:54
+msgid "{name}: {why}"
+msgstr "{name}: {why}"
+
+#: apps/screenshot/src/annotate/mod.rs:71
+#: apps/screenshot/src/annotate/window.rs:1586
+msgid "PNG Images"
+msgstr "Зображення PNG"
+
+#: apps/screenshot/src/annotate/mod.rs:76
+msgid "Open Image to Annotate"
+msgstr "Відкрити зображення для анотування"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:27
+#: apps/screenshot/src/annotate/window.rs:456
+msgid "Tools"
+msgstr "Інструменти"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:30
+#: apps/screenshot/src/annotate/window.rs:82
+msgid "Pen"
+msgstr "Перо"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:31
+#: apps/screenshot/src/annotate/window.rs:83
+msgid "Highlighter"
+msgstr "Маркер"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:36
+#: apps/screenshot/src/annotate/window.rs:88
+#: apps/screenshot/src/annotate/window.rs:269
+msgid "Text"
+msgstr "Текст"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:37
+#: apps/screenshot/src/annotate/window.rs:89
+msgid "Numbered Marker"
+msgstr "Нумерована мітка"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:38
+#: apps/screenshot/src/annotate/window.rs:90
+msgid "Blur"
+msgstr "Розмиття"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:39
+#: apps/screenshot/src/annotate/window.rs:91
+msgid "Pixelate"
+msgstr "Пікселізація"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:41
+#: apps/screenshot/src/annotate/window.rs:492
+msgid "Fill Shapes"
+msgstr "Заливка фігур"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:45
+msgid "Marks"
+msgstr "Позначки"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:48
+#: apps/screenshot/src/annotate/window.rs:409
+#: apps/screenshot/src/annotate/window.rs:411
+#: apps/text-editor/src/shortcuts.rs:37
+msgid "Redo"
+msgstr "Повторити"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:49
+msgid "Select the Next or Previous Mark"
+msgstr "Вибрати наступну або попередню позначку"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:50
+msgid "Move the Selected Mark"
+msgstr "Перемістити вибрану позначку"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:52
+msgid "Move the Selected Mark Further"
+msgstr "Перемістити вибрану позначку далі"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:55
+msgid "Delete the Selected Mark"
+msgstr "Видалити вибрану позначку"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:56
+msgid "Edit the Selected Text"
+msgstr "Змінити вибраний текст"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:57
+msgid "Finish the Mark, Deselect or Close"
+msgstr "Завершити позначку, зняти вибір або закрити"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:64
+#: apps/screenshot/src/annotate/window.rs:1591
+#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
+msgid "Save As"
+msgstr "Зберегти як"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:72
+msgid "Ctrl+scroll or pinch"
+msgstr "Ctrl+прокручування або щипок"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:74
+msgid "Move Around a Zoomed Image"
+msgstr "Переміщення збільшеним зображенням"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:75
+msgid "Scroll or drag with the middle button"
+msgstr "Прокручування або перетягування середньою кнопкою"
+
+#: apps/screenshot/src/annotate/window.rs:135 apps/settings/src/values.rs:151
+msgid "Red"
+msgstr "Червоний"
+
+#: apps/screenshot/src/annotate/window.rs:136 apps/settings/src/values.rs:150
+msgid "Orange"
+msgstr "Помаранчевий"
+
+#: apps/screenshot/src/annotate/window.rs:137 apps/settings/src/values.rs:149
+msgid "Yellow"
+msgstr "Жовтий"
+
+#: apps/screenshot/src/annotate/window.rs:138 apps/settings/src/values.rs:148
+msgid "Green"
+msgstr "Зелений"
+
+#: apps/screenshot/src/annotate/window.rs:139 apps/settings/src/values.rs:146
+msgid "Blue"
+msgstr "Синій"
+
+#: apps/screenshot/src/annotate/window.rs:140 apps/settings/src/values.rs:153
+msgid "Purple"
+msgstr "Фіолетовий"
+
+#: apps/screenshot/src/annotate/window.rs:141
+msgid "Black"
+msgstr "Чорний"
+
+#: apps/screenshot/src/annotate/window.rs:142
+msgid "White"
+msgstr "Білий"
+
+#: apps/screenshot/src/annotate/window.rs:265
+msgid "Image being annotated"
+msgstr "Зображення, що анотується"
+
+#: apps/screenshot/src/annotate/window.rs:284
+#: apps/screenshot/src/annotate/window.rs:288
+#: apps/screenshot/src/annotate/window.rs:289
+msgid "Custom Colour"
+msgstr "Власний колір"
+
+#: apps/screenshot/src/annotate/window.rs:292
+#: apps/screenshot/src/annotate/window.rs:293
+msgid "Stroke Width"
+msgstr "Товщина лінії"
+
+#: apps/screenshot/src/annotate/window.rs:297
+#: apps/screenshot/src/annotate/window.rs:298
+msgid "Font Size"
+msgstr "Розмір шрифту"
+
+#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:49
+msgid "Save _As…"
+msgstr "Зберегти _як…"
+
+#: apps/screenshot/src/annotate/window.rs:417
+msgid "_Keep Originals"
+msgstr "_Зберігати оригінали"
+
+#: apps/screenshot/src/annotate/window.rs:422
+msgid "Best _Fit"
+msgstr "_Вписати"
+
+#: apps/screenshot/src/annotate/window.rs:429
+msgid "_About Annotate"
+msgstr "_Про програму «Анотувати»"
+
+#: apps/screenshot/src/annotate/window.rs:458
+msgid "{tool} ({key})"
+msgstr "{tool} ({key})"
+
+#: apps/screenshot/src/annotate/window.rs:479
+msgid "Options"
+msgstr "Параметри"
+
+#: apps/screenshot/src/annotate/window.rs:488
+msgid "Fill Shapes (F)"
+msgstr "Заливка фігур (F)"
+
+#: apps/screenshot/src/annotate/window.rs:949
+msgid "{mark} selected, {n} of {count}"
+msgstr "Вибрано: {mark}, {n} з {count}"
+
+#: apps/screenshot/src/annotate/window.rs:956
+msgid "{n} mark"
+msgid_plural "{n} marks"
+msgstr[0] "{n} позначка"
+msgstr[1] "{n} позначки"
+msgstr[2] "{n} позначок"
+
+#: apps/screenshot/src/annotate/window.rs:1544
+#: apps/screenshot/src/annotate/window.rs:1618
+msgid "Could not save {name}: {e}"
+msgstr "Не вдалося зберегти {name}: {e}"
+
+#: apps/screenshot/src/annotate/window.rs:1552
+#: apps/screenshot/src/annotate/window.rs:1613 apps/settings/src/ui/wifi.rs:474
+msgid "Saved"
+msgstr "Збережено"
+
+#: apps/screenshot/src/annotate/window.rs:1584
+msgid "Annotated Screenshot.png"
+msgstr "Знімок екрана з анотаціями.png"
+
+#: apps/screenshot/src/annotate/window.rs:1635
+msgid "Copied to the clipboard"
+msgstr "Скопійовано до буфера обміну"
+
+#: apps/screenshot/src/annotate/window.rs:1660
+#: apps/text-editor/src/window.rs:963
+msgid "Save Changes?"
+msgstr "Зберегти зміни?"
+
+#: apps/screenshot/src/annotate/window.rs:1661
+msgid "The marks drawn on this image will be lost if they are not saved."
+msgstr ""
+"Позначки, намальовані на цьому зображенні, буде втрачено, якщо їх не "
+"зберегти."
+
 #. Translators: a screenshot's file name; {stamp} is its date and time.
-#: apps/screenshot/src/args.rs:140
+#: apps/screenshot/src/args.rs:141
 msgid "Screenshot From {stamp}.png"
 msgstr "Знімок екрана від {stamp}.png"
 
-#: apps/screenshot/src/args.rs:155
+#: apps/screenshot/src/args.rs:158
 msgid ""
 "invalid delay “{value}”: expected a number of seconds from 0 to {MAX_DELAY}"
 msgstr ""
 "некоректна затримка «{value}»: очікувалася кількість секунд від 0 до "
 "{MAX_DELAY}"
 
-#: apps/screenshot/src/args.rs:170
+#: apps/screenshot/src/args.rs:173
 msgid "invalid notification timeout “{value}”: expected milliseconds"
 msgstr "неприпустимий час сповіщення «{value}»: очікуються мілісекунди"
 
-#: apps/screenshot/src/args.rs:195
+#: apps/screenshot/src/args.rs:198
 msgid "unknown mode “{mode}”: expected region, window, output or active"
 msgstr "невідомий режим «{mode}»: очікується region, window, output або active"
 
-#: apps/screenshot/src/args.rs:217
-msgid "-- needs a command after it"
-msgstr "після -- потрібна команда"
-
-#: apps/screenshot/src/args.rs:222
+#: apps/screenshot/src/args.rs:223 apps/screenshot/src/args.rs:241
 msgid "unexpected argument “{arg}”"
 msgstr "неочікуваний аргумент «{arg}»"
 
-#: apps/screenshot/src/args.rs:233
+#: apps/screenshot/src/args.rs:236
+msgid "-- needs a command after it"
+msgstr "після -- потрібна команда"
+
+#: apps/screenshot/src/args.rs:252
 msgid "option --{what} needs a value"
 msgstr "параметр --{what} потребує значення"
 
-#: apps/screenshot/src/args.rs:240
+#: apps/screenshot/src/args.rs:259
 msgid "option --{name} takes no value"
 msgstr "параметр --{name} не приймає значення"
 
-#: apps/screenshot/src/args.rs:286
+#: apps/screenshot/src/args.rs:305
 msgid "unknown option --{name}"
 msgstr "невідомий параметр --{name}"
 
-#: apps/screenshot/src/args.rs:328
+#: apps/screenshot/src/args.rs:347
 msgid "option -{c} needs a value"
 msgstr "параметр -{c} потребує значення"
 
-#: apps/screenshot/src/args.rs:346
+#: apps/screenshot/src/args.rs:365
 msgid "unknown option -{c}"
 msgstr "невідомий параметр -{c}"
 
-#: apps/screenshot/src/args.rs:355
+#: apps/screenshot/src/args.rs:374
 msgid "option --filename needs a file name"
 msgstr "параметру --filename потрібна назва файлу"
 
-#: apps/screenshot/src/args.rs:362
+#: apps/screenshot/src/args.rs:381
 msgid "option --output-folder needs a folder"
 msgstr "параметру --output-folder потрібна тека"
 
-#: apps/screenshot/src/args.rs:376
+#: apps/screenshot/src/args.rs:395
 msgid "active needs --mode=window or --mode=output"
 msgstr "active потребує --mode=window або --mode=output"
 
-#: apps/screenshot/src/args.rs:379
+#: apps/screenshot/src/args.rs:398
 msgid "-- COMMAND needs a saved file, not --clipboard-only"
 msgstr "-- КОМАНДІ потрібен збережений файл, а не --clipboard-only"
 
-#: apps/screenshot/src/args.rs:382
+#: apps/screenshot/src/args.rs:401
 msgid "-- COMMAND needs a saved file, not --raw"
 msgstr "-- КОМАНДІ потрібен збережений файл, а не --raw"
 
-#: apps/screenshot/src/main.rs:64
+#: apps/screenshot/src/main.rs:65
 msgid "Could not write the image: {e}"
 msgstr "Не вдалося записати зображення: {e}"
 
-#: apps/screenshot/src/main.rs:79
+#: apps/screenshot/src/main.rs:80
 msgid "{program} failed ({status})"
 msgstr "{program}: помилка ({status})"
 
-#: apps/screenshot/src/main.rs:100
+#: apps/screenshot/src/main.rs:101
 msgid "Could Not Take Screenshot"
 msgstr "Не вдалося зробити знімок екрана"
 
@@ -11001,7 +11323,9 @@ msgstr "Знімки області, вікна або екрана"
 msgid ""
 "Screenshots are saved and copied at once. The notification that says so can "
 "open them in this app."
-msgstr "Знімки одразу зберігаються та копіюються. Сповіщення про це може відкрити їх у цій програмі."
+msgstr ""
+"Знімки одразу зберігаються та копіюються. Сповіщення про це може відкрити їх "
+"у цій програмі."
 
 #: apps/screenshot/src/prefs.rs:100
 msgid "Custom Command"
@@ -11025,7 +11349,9 @@ msgstr "%f замінюється файлом знімка; без нього �
 msgid ""
 "The desktop shell does not offer this setting. It needs a newer Helix "
 "desktop."
-msgstr "Оболонка стільниці не підтримує цей параметр. Потрібна новіша стільниця Helix."
+msgstr ""
+"Оболонка стільниці не підтримує цей параметр. Потрібна новіша стільниця "
+"Helix."
 
 #: apps/screenshot/src/prefs.rs:174
 msgid "Screenshot Preferences"
@@ -11035,48 +11361,52 @@ msgstr "Параметри знімків екрана"
 msgid ""
 "The desktop shell does not offer screenshots. Screenshot needs the Helix "
 "desktop."
-msgstr "Оболонка стільниці не підтримує знімки екрана. Для знімків екрана потрібна стільниця Helix."
+msgstr ""
+"Оболонка стільниці не підтримує знімки екрана. Для знімків екрана потрібна "
+"стільниця Helix."
 
 #: apps/screenshot/src/shell.rs:30
 msgid ""
 "The desktop shell does not offer Helix screenshots "
 "(org.helixdesktop.Screenshot). Screenshot needs a newer Helix desktop."
-msgstr "Оболонка стільниці не підтримує знімки Helix (org.helixdesktop.Screenshot). Для знімків екрана потрібна новіша стільниця Helix."
+msgstr ""
+"Оболонка стільниці не підтримує знімки Helix (org.helixdesktop.Screenshot). "
+"Для знімків екрана потрібна новіша стільниця Helix."
 
 #: apps/screenshot/src/shell.rs:93
 msgid "Could not connect to the session bus: {e}"
 msgstr "Не вдалося з'єднатися з сеансовою шиною: {e}"
 
-#: apps/screenshot/src/shell.rs:112
+#: apps/screenshot/src/shell.rs:109
 msgid "Another screenshot is already being taken."
 msgstr "Інший знімок екрана вже створюється."
 
-#: apps/screenshot/src/shell.rs:116
+#: apps/screenshot/src/shell.rs:113
 msgid "Could not register as a screenshot tool on the session bus: {e}"
 msgstr ""
 "Не вдалося зареєструватися як засіб знімків екрана на сеансовій шині: {e}"
 
-#: apps/screenshot/src/shell.rs:138
+#: apps/screenshot/src/shell.rs:135
 msgid "Could not make a file for the image: {e}"
 msgstr "Не вдалося створити файл для зображення: {e}"
 
-#: apps/screenshot/src/shell.rs:177
+#: apps/screenshot/src/shell.rs:170
 msgid "Could not read the image: {e}"
 msgstr "Не вдалося прочитати зображення: {e}"
 
-#: apps/screenshot/src/shell.rs:181
+#: apps/screenshot/src/shell.rs:173
 msgid "The shell did not write a PNG image."
 msgstr "Оболонка не записала зображення PNG."
 
-#: apps/screenshot/src/shell.rs:215
+#: apps/screenshot/src/shell.rs:207
 msgid "The desktop shell refused the screenshot: {detail}"
 msgstr "Оболонка стільниці відхилила знімок екрана: {detail}"
 
-#: apps/screenshot/src/shell.rs:220
+#: apps/screenshot/src/shell.rs:213
 msgid "The shell reported an error ({name})."
 msgstr "Оболонка повідомила про помилку ({name})."
 
-#: apps/screenshot/src/shell.rs:226
+#: apps/screenshot/src/shell.rs:217
 msgid "D-Bus error: {e}"
 msgstr "Помилка D-Bus: {e}"
 
@@ -16150,10 +16480,6 @@ msgstr "Увімкніть Wi-Fi, щоб побачити мережі навк�
 msgid "No networks found."
 msgstr "Мереж не знайдено."
 
-#: apps/settings/src/ui/wifi.rs:474
-msgid "Saved"
-msgstr "Збережено"
-
 #: apps/settings/src/ui/wifi.rs:491
 msgid "Secured"
 msgstr "Захищена"
@@ -16273,37 +16599,13 @@ msgstr "Не вдалося змінити режим польоту"
 msgid "Screen Turns Off"
 msgstr "Вимкнення екрана"
 
-#: apps/settings/src/values.rs:146
-msgid "Blue"
-msgstr "Синій"
-
 #: apps/settings/src/values.rs:147
 msgid "Teal"
 msgstr "Бірюзовий"
 
-#: apps/settings/src/values.rs:148
-msgid "Green"
-msgstr "Зелений"
-
-#: apps/settings/src/values.rs:149
-msgid "Yellow"
-msgstr "Жовтий"
-
-#: apps/settings/src/values.rs:150
-msgid "Orange"
-msgstr "Помаранчевий"
-
-#: apps/settings/src/values.rs:151
-msgid "Red"
-msgstr "Червоний"
-
 #: apps/settings/src/values.rs:152
 msgid "Pink"
 msgstr "Рожевий"
-
-#: apps/settings/src/values.rs:153
-msgid "Purple"
-msgstr "Фіолетовий"
 
 #: apps/settings/src/values.rs:154
 msgid "Slate"
@@ -17445,17 +17747,9 @@ msgstr ""
 "Схему параметрів org.gnome.TextEditor не встановлено; зміни діятимуть, доки "
 "редактор не буде закрито."
 
-#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
-msgid "Save As"
-msgstr "Зберегти як"
-
 #: apps/text-editor/src/shortcuts.rs:24
 msgid "Tabs"
 msgstr "Вкладки"
-
-#: apps/text-editor/src/shortcuts.rs:37
-msgid "Redo"
-msgstr "Повторити"
 
 #: apps/text-editor/src/shortcuts.rs:38
 msgid "Indent"
@@ -17489,10 +17783,6 @@ msgstr "Незбережені зміни"
 #: apps/text-editor/src/window.rs:42
 msgid "Enter a line number, or line:column"
 msgstr "Введіть номер рядка або рядок:стовпчик"
-
-#: apps/text-editor/src/window.rs:49
-msgid "Save _As…"
-msgstr "Зберегти _як…"
 
 #: apps/text-editor/src/window.rs:53
 msgid "Find and _Replace…"
@@ -17593,10 +17883,6 @@ msgstr "Зберегти зміни в «{}»?"
 #: apps/text-editor/src/window.rs:958
 msgid "Unsaved changes will be permanently lost."
 msgstr "Незбережені зміни буде остаточно втрачено."
-
-#: apps/text-editor/src/window.rs:963
-msgid "Save Changes?"
-msgstr "Зберегти зміни?"
 
 #: apps/text-editor/src/window.rs:964
 msgid ""
@@ -19910,9 +20196,6 @@ msgstr "Інша"
 #~ msgid "Screenshot of a selected area, {width} × {height}"
 #~ msgstr "Знімок вибраної області, {width} × {height}"
 
-#~ msgid "_About Screenshot"
-#~ msgstr "_Про програму"
-
 #~ msgid "_Screen"
 #~ msgstr "_Екран"
 
@@ -19930,9 +20213,6 @@ msgstr "Інша"
 
 #~ msgid "Show _Pointer"
 #~ msgstr "Показувати _вказівник"
-
-#~ msgid "Options"
-#~ msgstr "Параметри"
 
 #~ msgid "_Take Screenshot"
 #~ msgstr "_Зробити знімок екрана"
@@ -19957,9 +20237,6 @@ msgstr "Інша"
 
 #~ msgid "Screenshot copied to clipboard"
 #~ msgstr "Знімок екрана скопійовано до буфера обміну"
-
-#~ msgid "PNG Images"
-#~ msgstr "Зображення PNG"
 
 #~ msgid "Save Screenshot"
 #~ msgstr "Зберегти знімок екрана"

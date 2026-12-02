@@ -165,11 +165,14 @@ mod tests {
                 continue;
             }
             let data = dir.join("data");
+            // The app's own desktop file: the shortest name (others,
+            // such as Screenshot's annotator, have IDs under it).
             let desktop = std::fs::read_dir(&data)
                 .unwrap()
                 .filter_map(|e| e.ok())
                 .map(|e| e.file_name().to_string_lossy().to_string())
-                .find(|n| n.ends_with(".desktop") && !n.ends_with("-autostart.desktop"))
+                .filter(|n| n.ends_with(".desktop") && !n.ends_with("-autostart.desktop"))
+                .min_by_key(|n| (n.len(), n.clone()))
                 .unwrap_or_else(|| panic!("{} has no .desktop file", dir.display()));
             let id = desktop.trim_end_matches(".desktop");
             let metainfo = std::fs::read_to_string(data.join(format!("{id}.metainfo.xml")))

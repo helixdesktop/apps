@@ -26,6 +26,7 @@ fn main() -> glib::ExitCode {
     let args = match args::parse(argv) {
         Ok(Command::Run(args)) => args,
         Ok(Command::Preferences) => return prefs::run(),
+        Ok(Command::Annotate(path)) => return helix_screenshot::annotate::run(path),
         Ok(Command::Help) => {
             println!("{}", args::USAGE);
             return glib::ExitCode::SUCCESS;

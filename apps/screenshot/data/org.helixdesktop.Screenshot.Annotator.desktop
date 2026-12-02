@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Annotate
+GenericName=Image Annotator
+Comment=Draw on, mark up and redact screenshots
+Keywords=screenshot;annotate;draw;markup;arrow;highlight;redact;blur;pixelate;crop;
+Exec=helix-screenshot --annotate %f
+Icon=org.helixdesktop.Screenshot
+Terminal=false
+Type=Application
+Categories=GTK;Graphics;
+MimeType=image/png;
+StartupNotify=true
+DBusActivatable=false
