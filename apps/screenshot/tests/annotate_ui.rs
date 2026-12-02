@@ -114,6 +114,9 @@ fn annotator_window() {
     };
     adw::init().unwrap();
     helix_app_common::register_icons();
+    if let Some(settings) = gtk::Settings::default() {
+        settings.set_gtk_enable_animations(false);
+    }
     let app = adw::Application::builder()
         .application_id("org.helixdesktop.Screenshot.Annotator.Test")
         .flags(gio::ApplicationFlags::NON_UNIQUE)
@@ -319,9 +322,11 @@ fn annotator_window() {
     settle(50);
     assert!(a.window().is_visible(), "still open while it asks");
     respond(&a, "cancel");
-    settle(50);
+    // libadwaita 1.5 lets the dialog go once its closing animation ends.
+    wait_for("the dialog to close", || {
+        a.window().visible_dialog().is_none()
+    });
     assert!(a.window().is_visible());
-    assert!(a.window().visible_dialog().is_none());
     a.window().close();
     settle(50);
     respond(&a, "discard");
