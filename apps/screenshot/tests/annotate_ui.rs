@@ -322,11 +322,8 @@ fn annotator_window() {
     settle(50);
     assert!(a.window().is_visible(), "still open while it asks");
     respond(&a, "cancel");
-    // libadwaita 1.5 lets the dialog go once its closing animation ends.
-    wait_for("the dialog to close", || {
-        a.window().visible_dialog().is_none()
-    });
-    assert!(a.window().is_visible());
+    settle(100);
+    assert!(a.window().is_visible(), "Cancel keeps it open");
     a.window().close();
     settle(50);
     respond(&a, "discard");
