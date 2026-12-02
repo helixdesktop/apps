@@ -45,6 +45,7 @@ gnome-screenshot's options also work:
   Given alone, -c, -f, -d, -p, -b or -B take every screen at once, as
   gnome-screenshot did.
 
+      --annotate [FILE]   Draw on FILE (a PNG image), or on one chosen
       --preferences       Choose the app that edits screenshots
   -h, --help              Show this help
       --version           Show the version";
@@ -144,6 +145,8 @@ pub fn default_name() -> String {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Command {
     Run(Args),
+    /// `--annotate [FILE]`: the annotator, on FILE or a file chosen.
+    Annotate(Option<PathBuf>),
     Preferences,
     Help,
     Version,
@@ -209,7 +212,23 @@ where
 {
     let mut out = Args::default();
     let mut seen = Seen::default();
-    let mut iter = args.into_iter().map(Into::into);
+    let mut iter = args.into_iter().map(Into::into).peekable();
+    // `--annotate [FILE]` (or `--annotate=FILE`) stands alone.
+    if let Some(first) = iter.peek() {
+        if first == "--annotate" || first.starts_with("--annotate=") {
+            let first = iter.next().unwrap_or_default();
+            let mut file = first.strip_prefix("--annotate=").map(PathBuf::from);
+            for arg in iter {
+                if file.is_some() {
+                    return Err(trf!("unexpected argument “{arg}”", arg = arg));
+                }
+                file = Some(PathBuf::from(arg));
+            }
+            return Ok(Command::Annotate(
+                file.filter(|f| !f.as_os_str().is_empty()),
+            ));
+        }
+    }
     while let Some(arg) = iter.next() {
         if arg == "--" {
             out.command = iter.by_ref().collect();
@@ -394,6 +413,22 @@ mod tests {
             Ok(Command::Run(a)) => a,
             other => panic!("{args:?} gave {other:?}"),
         }
+    }
+
+    #[test]
+    fn annotate() {
+        let parse = |a: &[&str]| parse(a.iter().copied());
+        assert_eq!(
+            parse(&["--annotate", "/tmp/a b.png"]),
+            Ok(Command::Annotate(Some("/tmp/a b.png".into())))
+        );
+        assert_eq!(
+            parse(&["--annotate=shot.png"]),
+            Ok(Command::Annotate(Some("shot.png".into())))
+        );
+        assert_eq!(parse(&["--annotate"]), Ok(Command::Annotate(None)));
+        assert!(parse(&["--annotate", "a.png", "b.png"]).is_err());
+        assert!(parse(&["-m", "region", "--annotate"]).is_err());
     }
 
     #[test]

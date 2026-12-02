@@ -317,14 +317,16 @@ msgstr "오디오 플레이어 정보(_A)"
 #: apps/image-viewer/src/ui.rs:339 apps/logs/src/ui.rs:308
 #: apps/logs/src/ui.rs:310 apps/maps/src/ui.rs:492 apps/maps/src/ui.rs:494
 #: apps/music/src/ui.rs:480 apps/music/src/ui.rs:482
-#: apps/settings/src/ui/mod.rs:220 apps/settings/src/ui/mod.rs:222
-#: apps/system-monitor/src/ui.rs:260 apps/system-monitor/src/ui.rs:262
-#: apps/terminal/src/window.rs:301 apps/terminal/src/window.rs:305
-#: apps/text-editor/src/window.rs:149 apps/text-editor/src/window.rs:151
-#: apps/tour/src/ui.rs:330 apps/tour/src/ui.rs:332
-#: apps/video-player/src/ui.rs:321 apps/video-player/src/ui.rs:325
-#: apps/weather/src/ui.rs:302 apps/weather/src/ui.rs:304
-#: apps/web/src/window.rs:435 apps/web/src/window.rs:439
+#: apps/screenshot/src/annotate/window.rs:435
+#: apps/screenshot/src/annotate/window.rs:437 apps/settings/src/ui/mod.rs:220
+#: apps/settings/src/ui/mod.rs:222 apps/system-monitor/src/ui.rs:260
+#: apps/system-monitor/src/ui.rs:262 apps/terminal/src/window.rs:301
+#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:149
+#: apps/text-editor/src/window.rs:151 apps/tour/src/ui.rs:330
+#: apps/tour/src/ui.rs:332 apps/video-player/src/ui.rs:321
+#: apps/video-player/src/ui.rs:325 apps/weather/src/ui.rs:302
+#: apps/weather/src/ui.rs:304 apps/web/src/window.rs:435
+#: apps/web/src/window.rs:439
 msgid "Main Menu"
 msgstr "주 메뉴"
 
@@ -1132,7 +1134,8 @@ msgstr "계산(_A)"
 #: apps/files/src/ui/dialogs.rs:199 apps/files/src/ui/dialogs.rs:330
 #: apps/files/src/ui/sidebar.rs:684 apps/help/src/ui.rs:196
 #: apps/music/src/pages.rs:2129 apps/music/src/pages.rs:2232
-#: apps/music/src/pages.rs:2317 apps/settings/src/ui/agent_access.rs:280
+#: apps/music/src/pages.rs:2317 apps/screenshot/src/annotate/window.rs:1666
+#: apps/settings/src/ui/agent_access.rs:280
 #: apps/settings/src/ui/agent_access.rs:996 apps/settings/src/ui/apps.rs:553
 #: apps/settings/src/ui/bluetooth.rs:647 apps/settings/src/ui/netedit.rs:389
 #: apps/settings/src/ui/printers.rs:606 apps/settings/src/ui/users.rs:642
@@ -1388,9 +1391,11 @@ msgid "Cancel"
 msgstr "취소"
 
 #: apps/calendar/src/editor.rs:467 apps/document-scanner/src/shortcuts.rs:21
-#: apps/document-scanner/src/ui.rs:323 apps/text-editor/src/shortcuts.rs:16
-#: apps/text-editor/src/window.rs:144 apps/text-editor/src/window.rs:181
-#: apps/text-editor/src/window.rs:183 apps/web/src/tab.rs:196
+#: apps/document-scanner/src/ui.rs:323
+#: apps/screenshot/src/annotate/shortcuts.rs:63
+#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:144
+#: apps/text-editor/src/window.rs:181 apps/text-editor/src/window.rs:183
+#: apps/web/src/tab.rs:196
 msgid "Save"
 msgstr "저장"
 
@@ -1903,20 +1908,20 @@ msgstr "시간 커서 위치에 새 일정"
 #: apps/calendar/src/shortcuts.rs:45 apps/document-viewer/src/shortcuts.rs:41
 #: apps/document-viewer/src/ui.rs:354 apps/files/src/ui/shortcuts.rs:44
 #: apps/image-viewer/src/shortcuts.rs:42 apps/image-viewer/src/ui.rs:443
-#: apps/maps/src/shortcuts.rs:24 apps/terminal/src/shortcuts.rs:51
-#: apps/terminal/src/window.rs:195 apps/text-editor/src/shortcuts.rs:59
-#: apps/text-editor/src/window.rs:161 apps/web/src/shortcuts.rs:62
-#: apps/web/src/window.rs:417
+#: apps/maps/src/shortcuts.rs:24 apps/screenshot/src/annotate/shortcuts.rs:67
+#: apps/terminal/src/shortcuts.rs:51 apps/terminal/src/window.rs:195
+#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:161
+#: apps/web/src/shortcuts.rs:62 apps/web/src/window.rs:417
 msgid "Zoom In"
 msgstr "확대"
 
 #: apps/calendar/src/shortcuts.rs:46 apps/document-viewer/src/shortcuts.rs:44
 #: apps/document-viewer/src/ui.rs:353 apps/files/src/ui/shortcuts.rs:47
 #: apps/image-viewer/src/shortcuts.rs:45 apps/image-viewer/src/ui.rs:425
-#: apps/maps/src/shortcuts.rs:28 apps/terminal/src/shortcuts.rs:54
-#: apps/terminal/src/window.rs:193 apps/text-editor/src/shortcuts.rs:62
-#: apps/text-editor/src/window.rs:152 apps/web/src/shortcuts.rs:66
-#: apps/web/src/window.rs:416
+#: apps/maps/src/shortcuts.rs:28 apps/screenshot/src/annotate/shortcuts.rs:70
+#: apps/terminal/src/shortcuts.rs:54 apps/terminal/src/window.rs:193
+#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:152
+#: apps/web/src/shortcuts.rs:66 apps/web/src/window.rs:416
 msgid "Zoom Out"
 msgstr "축소"
 
@@ -2044,6 +2049,9 @@ msgstr "“{}”을(를) 삭제했습니다"
 
 #: apps/calendar/src/ui.rs:1043 apps/contacts/src/ui.rs:1597
 #: apps/contacts/src/ui.rs:1639 apps/files/src/ui/shortcuts.rs:74
+#: apps/screenshot/src/annotate/shortcuts.rs:47
+#: apps/screenshot/src/annotate/window.rs:403
+#: apps/screenshot/src/annotate/window.rs:405
 #: apps/settings/src/ui/agent_access.rs:1098
 #: apps/text-editor/src/shortcuts.rs:36
 msgid "Undo"
@@ -2322,7 +2330,10 @@ msgstr "카메라 정보(_A)"
 
 #: apps/camera/src/ui.rs:274 apps/camera/src/ui.rs:278
 #: apps/contacts/src/ui.rs:1423 apps/files/src/ui/shortcuts.rs:72
-#: apps/image-viewer/src/shortcuts.rs:17 apps/terminal/src/shortcuts.rs:29
+#: apps/image-viewer/src/shortcuts.rs:17
+#: apps/screenshot/src/annotate/shortcuts.rs:65
+#: apps/screenshot/src/annotate/window.rs:449
+#: apps/screenshot/src/annotate/window.rs:451 apps/terminal/src/shortcuts.rs:29
 msgid "Copy"
 msgstr "복사"
 
@@ -3804,8 +3815,9 @@ msgid "Changes to this contact have not been saved."
 msgstr "이 연락처의 바뀐 사항을 저장하지 않았습니다."
 
 #: apps/contacts/src/ui.rs:1511 apps/document-scanner/src/ui.rs:1265
-#: apps/document-scanner/src/ui.rs:1379 apps/settings/src/ui/greeter.rs:143
-#: apps/text-editor/src/window.rs:979
+#: apps/document-scanner/src/ui.rs:1379
+#: apps/screenshot/src/annotate/window.rs:1667
+#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:979
 msgid "_Discard"
 msgstr "버리기(_D)"
 
@@ -5234,8 +5246,8 @@ msgstr "잠금 해제…"
 
 #: apps/disks/src/ui.rs:1211 apps/document-scanner/src/ui.rs:895
 #: apps/document-scanner/src/ui.rs:1564 apps/files/src/ui/jobs.rs:260
-#: apps/screenshot/src/main.rs:101 apps/terminal/src/window.rs:486
-#: crates/helix-app-common/src/errors.rs:353
+#: apps/screenshot/src/annotate/mod.rs:60 apps/screenshot/src/main.rs:102
+#: apps/terminal/src/window.rs:486 crates/helix-app-common/src/errors.rs:353
 msgid "_Close"
 msgstr "닫기(_C)"
 
@@ -5771,7 +5783,7 @@ msgstr "잘못된 후처리 인수: {e}"
 msgid "Could not keep the original of {file}: {e}"
 msgstr "{file}의 원본을 보관할 수 없습니다: {e}"
 
-#: apps/document-scanner/src/postproc.rs:118 apps/screenshot/src/main.rs:72
+#: apps/document-scanner/src/postproc.rs:118 apps/screenshot/src/main.rs:73
 msgid "Could not run {program}: {e}"
 msgstr "{program}을(를) 실행할 수 없습니다: {e}"
 
@@ -6054,6 +6066,8 @@ msgid "Rotate Right"
 msgstr "오른쪽으로 회전"
 
 #: apps/document-scanner/src/ui.rs:457 apps/document-scanner/src/ui.rs:461
+#: apps/screenshot/src/annotate/shortcuts.rs:40
+#: apps/screenshot/src/annotate/window.rs:92
 msgid "Crop"
 msgstr "자르기"
 
@@ -6093,8 +6107,10 @@ msgstr "현재 문서를 저장하시겠습니까?"
 msgid "Documents that are not saved will be permanently lost."
 msgstr "저장하지 않은 문서는 영구히 사라집니다."
 
-#: apps/document-scanner/src/ui.rs:1266 apps/text-editor/src/window.rs:142
-#: apps/text-editor/src/window.rs:982
+#: apps/document-scanner/src/ui.rs:1266
+#: apps/screenshot/src/annotate/window.rs:440
+#: apps/screenshot/src/annotate/window.rs:1668
+#: apps/text-editor/src/window.rs:142 apps/text-editor/src/window.rs:982
 msgid "_Save"
 msgstr "저장(_S)"
 
@@ -6661,9 +6677,10 @@ msgstr "확대/축소(%)"
 msgid "Zoom Level"
 msgstr "확대/축소 비율"
 
-#: apps/document-viewer/src/ui.rs:364 apps/settings/src/ui/access.rs:100
-#: apps/settings/src/ui/access.rs:450 apps/terminal/src/shortcuts.rs:56
-#: apps/text-editor/src/shortcuts.rs:64
+#: apps/document-viewer/src/ui.rs:364
+#: apps/screenshot/src/annotate/shortcuts.rs:72
+#: apps/settings/src/ui/access.rs:100 apps/settings/src/ui/access.rs:450
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
 msgid "Zoom"
 msgstr "확대/축소"
 
@@ -7810,10 +7827,11 @@ msgid "Sort"
 msgstr "정렬"
 
 #: apps/files/src/ui/window.rs:255 apps/image-viewer/src/ui.rs:310
+#: apps/screenshot/src/annotate/window.rs:420
 msgid "Zoom _In"
 msgstr "확대(_I)"
 
-#: apps/files/src/ui/window.rs:256
+#: apps/files/src/ui/window.rs:256 apps/screenshot/src/annotate/window.rs:421
 msgid "Zoom _Out"
 msgstr "축소(_O)"
 
@@ -8723,6 +8741,7 @@ msgid "Last Image"
 msgstr "마지막 이미지"
 
 #: apps/image-viewer/src/shortcuts.rs:46 apps/image-viewer/src/ui.rs:429
+#: apps/screenshot/src/annotate/shortcuts.rs:71
 msgid "Best Fit"
 msgstr "최적 크기"
 
@@ -8827,7 +8846,7 @@ msgstr "이미지를 불러올 수 없습니다"
 msgid "Images in Folder"
 msgstr "폴더의 이미지"
 
-#: apps/image-viewer/src/ui.rs:575
+#: apps/image-viewer/src/ui.rs:575 apps/screenshot/src/annotate/shortcuts.rs:61
 msgid "Image"
 msgstr "이미지"
 
@@ -10615,6 +10634,8 @@ msgid "_About Music"
 msgstr "음악 정보(_A)"
 
 #: apps/music/src/ui.rs:495 apps/music/src/ui.rs:498
+#: apps/screenshot/src/annotate/shortcuts.rs:29
+#: apps/screenshot/src/annotate/window.rs:81
 msgid "Select"
 msgstr "선택"
 
@@ -10700,16 +10721,28 @@ msgstr "지금 재생 중 표시"
 msgid "More Controls"
 msgstr "추가 컨트롤"
 
+#: apps/screenshot/data/org.helixdesktop.Screenshot.Annotator.desktop
+msgid "Image Annotator"
+msgstr "이미지 주석 도구"
+
+#: apps/screenshot/data/org.helixdesktop.Screenshot.Annotator.desktop
+msgid "screenshot;annotate;draw;markup;arrow;highlight;redact;blur;pixelate;crop;"
+msgstr "스크린샷;주석;그리기;표시;화살표;강조;가리기;흐림;모자이크;자르기;"
+
 #: apps/screenshot/data/org.helixdesktop.Screenshot.desktop
 msgid "snapshot;capture;print;screenshot;area;region;window;screen;"
-msgstr "snapshot;capture;print;screenshot;스냅샷;캡처;인쇄;스크린샷;범위;창;화면;"
+msgstr ""
+"snapshot;capture;print;screenshot;스냅샷;캡처;인쇄;스크린샷;범위;창;화면;"
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
 msgid ""
 "Screenshot takes a picture of a region, a window or a screen, picked with "
 "the mouse over the frozen screen. Every screenshot is saved and copied at "
 "once, and a notification offers to open, show, copy, delete or edit it."
-msgstr "스크린샷은 고정된 화면 위에서 마우스로 고른 범위, 창 또는 화면을 찍습니다. 모든 스크린샷은 바로 저장되고 복사되며, 알림에서 열기, 표시, 복사, 삭제, 편집을 할 수 있습니다."
+msgstr ""
+"스크린샷은 고정된 화면 위에서 마우스로 고른 범위, 창 또는 화면을 찍습니다. 모"
+"든 스크린샷은 바로 저장되고 복사되며, 알림에서 열기, 표시, 복사, 삭제, 편집"
+"을 할 수 있습니다."
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
 msgid "Take screenshots"
@@ -10727,82 +10760,367 @@ msgstr "화면"
 msgid "screenshot"
 msgstr "스크린샷"
 
+#: apps/screenshot/src/annotate/doc.rs:170
+msgid "Pen stroke"
+msgstr "펜 선"
+
+#: apps/screenshot/src/annotate/doc.rs:171
+msgid "Highlight"
+msgstr "강조 표시"
+
+#: apps/screenshot/src/annotate/doc.rs:172
+#: apps/screenshot/src/annotate/shortcuts.rs:32
+#: apps/screenshot/src/annotate/window.rs:84
+msgid "Line"
+msgstr "선"
+
+#: apps/screenshot/src/annotate/doc.rs:173
+#: apps/screenshot/src/annotate/shortcuts.rs:33
+#: apps/screenshot/src/annotate/window.rs:85
+msgid "Arrow"
+msgstr "화살표"
+
+#: apps/screenshot/src/annotate/doc.rs:174
+#: apps/screenshot/src/annotate/shortcuts.rs:34
+#: apps/screenshot/src/annotate/window.rs:86
+msgid "Rectangle"
+msgstr "사각형"
+
+#: apps/screenshot/src/annotate/doc.rs:175
+#: apps/screenshot/src/annotate/shortcuts.rs:35
+#: apps/screenshot/src/annotate/window.rs:87
+msgid "Ellipse"
+msgstr "타원"
+
+#: apps/screenshot/src/annotate/doc.rs:176
+msgid "Text “{text}”"
+msgstr "텍스트 “{text}”"
+
+#: apps/screenshot/src/annotate/doc.rs:177
+msgid "Marker {number}"
+msgstr "표시 {number}"
+
+#: apps/screenshot/src/annotate/doc.rs:178
+msgid "Blurred area"
+msgstr "흐리게 한 영역"
+
+#: apps/screenshot/src/annotate/doc.rs:179
+msgid "Pixelated area"
+msgstr "모자이크 처리한 영역"
+
+#: apps/screenshot/src/annotate/mod.rs:28
+msgid "Annotate"
+msgstr "주석 달기"
+
+#: apps/screenshot/src/annotate/mod.rs:29
+msgid "Draw on, mark up and redact screenshots"
+msgstr "스크린샷에 그리기, 표시하기, 가리기"
+
+#: apps/screenshot/src/annotate/mod.rs:53
+msgid "Could Not Open Image"
+msgstr "이미지를 열 수 없습니다"
+
+#: apps/screenshot/src/annotate/mod.rs:54
+msgid "{name}: {why}"
+msgstr "{name}: {why}"
+
+#: apps/screenshot/src/annotate/mod.rs:71
+#: apps/screenshot/src/annotate/window.rs:1586
+msgid "PNG Images"
+msgstr "PNG 이미지"
+
+#: apps/screenshot/src/annotate/mod.rs:76
+msgid "Open Image to Annotate"
+msgstr "주석을 달 이미지 열기"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:27
+#: apps/screenshot/src/annotate/window.rs:456
+msgid "Tools"
+msgstr "도구"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:30
+#: apps/screenshot/src/annotate/window.rs:82
+msgid "Pen"
+msgstr "펜"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:31
+#: apps/screenshot/src/annotate/window.rs:83
+msgid "Highlighter"
+msgstr "형광펜"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:36
+#: apps/screenshot/src/annotate/window.rs:88
+#: apps/screenshot/src/annotate/window.rs:269
+msgid "Text"
+msgstr "텍스트"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:37
+#: apps/screenshot/src/annotate/window.rs:89
+msgid "Numbered Marker"
+msgstr "번호 표시"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:38
+#: apps/screenshot/src/annotate/window.rs:90
+msgid "Blur"
+msgstr "흐리게"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:39
+#: apps/screenshot/src/annotate/window.rs:91
+msgid "Pixelate"
+msgstr "모자이크"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:41
+#: apps/screenshot/src/annotate/window.rs:492
+msgid "Fill Shapes"
+msgstr "도형 채우기"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:45
+msgid "Marks"
+msgstr "표시"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:48
+#: apps/screenshot/src/annotate/window.rs:409
+#: apps/screenshot/src/annotate/window.rs:411
+#: apps/text-editor/src/shortcuts.rs:37
+msgid "Redo"
+msgstr "다시 실행"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:49
+msgid "Select the Next or Previous Mark"
+msgstr "다음 또는 이전 표시 선택"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:50
+msgid "Move the Selected Mark"
+msgstr "선택한 표시 이동"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:52
+msgid "Move the Selected Mark Further"
+msgstr "선택한 표시를 더 멀리 이동"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:55
+msgid "Delete the Selected Mark"
+msgstr "선택한 표시 삭제"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:56
+msgid "Edit the Selected Text"
+msgstr "선택한 텍스트 편집"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:57
+msgid "Finish the Mark, Deselect or Close"
+msgstr "표시 완료, 선택 해제 또는 닫기"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:64
+#: apps/screenshot/src/annotate/window.rs:1591
+#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
+msgid "Save As"
+msgstr "다른 이름으로 저장"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:72
+msgid "Ctrl+scroll or pinch"
+msgstr "Ctrl+스크롤 또는 핀치"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:74
+msgid "Move Around a Zoomed Image"
+msgstr "확대한 이미지에서 이동"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:75
+msgid "Scroll or drag with the middle button"
+msgstr "스크롤하거나 가운데 버튼으로 끌기"
+
+#: apps/screenshot/src/annotate/window.rs:135 apps/settings/src/values.rs:151
+msgid "Red"
+msgstr "빨강"
+
+#: apps/screenshot/src/annotate/window.rs:136 apps/settings/src/values.rs:150
+msgid "Orange"
+msgstr "주황"
+
+#: apps/screenshot/src/annotate/window.rs:137 apps/settings/src/values.rs:149
+msgid "Yellow"
+msgstr "노랑"
+
+#: apps/screenshot/src/annotate/window.rs:138 apps/settings/src/values.rs:148
+msgid "Green"
+msgstr "초록"
+
+#: apps/screenshot/src/annotate/window.rs:139 apps/settings/src/values.rs:146
+msgid "Blue"
+msgstr "파랑"
+
+#: apps/screenshot/src/annotate/window.rs:140 apps/settings/src/values.rs:153
+msgid "Purple"
+msgstr "보라"
+
+#: apps/screenshot/src/annotate/window.rs:141
+msgid "Black"
+msgstr "검정"
+
+#: apps/screenshot/src/annotate/window.rs:142
+msgid "White"
+msgstr "흰색"
+
+#: apps/screenshot/src/annotate/window.rs:265
+msgid "Image being annotated"
+msgstr "주석을 다는 중인 이미지"
+
+#: apps/screenshot/src/annotate/window.rs:284
+#: apps/screenshot/src/annotate/window.rs:288
+#: apps/screenshot/src/annotate/window.rs:289
+msgid "Custom Colour"
+msgstr "사용자 지정 색"
+
+#: apps/screenshot/src/annotate/window.rs:292
+#: apps/screenshot/src/annotate/window.rs:293
+msgid "Stroke Width"
+msgstr "선 굵기"
+
+#: apps/screenshot/src/annotate/window.rs:297
+#: apps/screenshot/src/annotate/window.rs:298
+msgid "Font Size"
+msgstr "글꼴 크기"
+
+#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:49
+msgid "Save _As…"
+msgstr "다른 이름으로 저장(_A)…"
+
+#: apps/screenshot/src/annotate/window.rs:417
+msgid "_Keep Originals"
+msgstr "원본 보관(_K)"
+
+#: apps/screenshot/src/annotate/window.rs:422
+msgid "Best _Fit"
+msgstr "창에 맞추기(_F)"
+
+#: apps/screenshot/src/annotate/window.rs:429
+msgid "_About Annotate"
+msgstr "주석 달기 정보(_A)"
+
+#: apps/screenshot/src/annotate/window.rs:458
+msgid "{tool} ({key})"
+msgstr "{tool} ({key})"
+
+#: apps/screenshot/src/annotate/window.rs:479
+msgid "Options"
+msgstr "옵션"
+
+#: apps/screenshot/src/annotate/window.rs:488
+msgid "Fill Shapes (F)"
+msgstr "도형 채우기 (F)"
+
+#: apps/screenshot/src/annotate/window.rs:949
+msgid "{mark} selected, {n} of {count}"
+msgstr "{mark} 선택됨, {count}개 중 {n}번째"
+
+#: apps/screenshot/src/annotate/window.rs:956
+msgid "{n} mark"
+msgid_plural "{n} marks"
+msgstr[0] "표시 {n}개"
+
+#: apps/screenshot/src/annotate/window.rs:1544
+#: apps/screenshot/src/annotate/window.rs:1618
+msgid "Could not save {name}: {e}"
+msgstr "{name}을(를) 저장할 수 없습니다: {e}"
+
+#: apps/screenshot/src/annotate/window.rs:1552
+#: apps/screenshot/src/annotate/window.rs:1613 apps/settings/src/ui/wifi.rs:474
+msgid "Saved"
+msgstr "저장됨"
+
+#: apps/screenshot/src/annotate/window.rs:1584
+msgid "Annotated Screenshot.png"
+msgstr "주석 단 스크린샷.png"
+
+#: apps/screenshot/src/annotate/window.rs:1635
+msgid "Copied to the clipboard"
+msgstr "클립보드에 복사했습니다"
+
+#: apps/screenshot/src/annotate/window.rs:1660
+#: apps/text-editor/src/window.rs:963
+msgid "Save Changes?"
+msgstr "변경 사항을 저장하시겠습니까?"
+
+#: apps/screenshot/src/annotate/window.rs:1661
+msgid "The marks drawn on this image will be lost if they are not saved."
+msgstr "이 이미지에 그린 표시는 저장하지 않으면 사라집니다."
+
 #. Translators: a screenshot's file name; {stamp} is its date and time.
-#: apps/screenshot/src/args.rs:140
+#: apps/screenshot/src/args.rs:141
 msgid "Screenshot From {stamp}.png"
 msgstr "스크린샷 {stamp}.png"
 
-#: apps/screenshot/src/args.rs:155
+#: apps/screenshot/src/args.rs:158
 msgid ""
 "invalid delay “{value}”: expected a number of seconds from 0 to {MAX_DELAY}"
 msgstr ""
 "잘못된 지연 시간 “{value}”: 0부터 {MAX_DELAY}까지의 초 단위 숫자가 필요합니다"
 
-#: apps/screenshot/src/args.rs:170
+#: apps/screenshot/src/args.rs:173
 msgid "invalid notification timeout “{value}”: expected milliseconds"
 msgstr "알림 시간 “{value}”이(가) 잘못되었습니다: 밀리초를 입력하세요"
 
-#: apps/screenshot/src/args.rs:195
+#: apps/screenshot/src/args.rs:198
 msgid "unknown mode “{mode}”: expected region, window, output or active"
-msgstr "알 수 없는 모드 “{mode}”: region, window, output 또는 active가 필요합니다"
+msgstr ""
+"알 수 없는 모드 “{mode}”: region, window, output 또는 active가 필요합니다"
 
-#: apps/screenshot/src/args.rs:217
-msgid "-- needs a command after it"
-msgstr "-- 뒤에 명령이 필요합니다"
-
-#: apps/screenshot/src/args.rs:222
+#: apps/screenshot/src/args.rs:223 apps/screenshot/src/args.rs:241
 msgid "unexpected argument “{arg}”"
 msgstr "예상하지 못한 인수 “{arg}”"
 
-#: apps/screenshot/src/args.rs:233
+#: apps/screenshot/src/args.rs:236
+msgid "-- needs a command after it"
+msgstr "-- 뒤에 명령이 필요합니다"
+
+#: apps/screenshot/src/args.rs:252
 msgid "option --{what} needs a value"
 msgstr "--{what} 옵션에 값이 필요합니다"
 
-#: apps/screenshot/src/args.rs:240
+#: apps/screenshot/src/args.rs:259
 msgid "option --{name} takes no value"
 msgstr "--{name} 옵션은 값을 받지 않습니다"
 
-#: apps/screenshot/src/args.rs:286
+#: apps/screenshot/src/args.rs:305
 msgid "unknown option --{name}"
 msgstr "알 수 없는 옵션 --{name}"
 
-#: apps/screenshot/src/args.rs:328
+#: apps/screenshot/src/args.rs:347
 msgid "option -{c} needs a value"
 msgstr "-{c} 옵션에 값이 필요합니다"
 
-#: apps/screenshot/src/args.rs:346
+#: apps/screenshot/src/args.rs:365
 msgid "unknown option -{c}"
 msgstr "알 수 없는 옵션 -{c}"
 
-#: apps/screenshot/src/args.rs:355
+#: apps/screenshot/src/args.rs:374
 msgid "option --filename needs a file name"
 msgstr "--filename 옵션에는 파일 이름이 필요합니다"
 
-#: apps/screenshot/src/args.rs:362
+#: apps/screenshot/src/args.rs:381
 msgid "option --output-folder needs a folder"
 msgstr "--output-folder 옵션에는 폴더가 필요합니다"
 
-#: apps/screenshot/src/args.rs:376
+#: apps/screenshot/src/args.rs:395
 msgid "active needs --mode=window or --mode=output"
 msgstr "active에는 --mode=window 또는 --mode=output이 필요합니다"
 
-#: apps/screenshot/src/args.rs:379
+#: apps/screenshot/src/args.rs:398
 msgid "-- COMMAND needs a saved file, not --clipboard-only"
-msgstr "-- 명령에는 저장된 파일이 필요합니다(--clipboard-only와 함께 쓸 수 없음)"
+msgstr ""
+"-- 명령에는 저장된 파일이 필요합니다(--clipboard-only와 함께 쓸 수 없음)"
 
-#: apps/screenshot/src/args.rs:382
+#: apps/screenshot/src/args.rs:401
 msgid "-- COMMAND needs a saved file, not --raw"
 msgstr "-- 명령에는 저장된 파일이 필요합니다(--raw와 함께 쓸 수 없음)"
 
-#: apps/screenshot/src/main.rs:64
+#: apps/screenshot/src/main.rs:65
 msgid "Could not write the image: {e}"
 msgstr "이미지를 쓸 수 없습니다: {e}"
 
-#: apps/screenshot/src/main.rs:79
+#: apps/screenshot/src/main.rs:80
 msgid "{program} failed ({status})"
 msgstr "{program} 실패({status})"
 
-#: apps/screenshot/src/main.rs:100
+#: apps/screenshot/src/main.rs:101
 msgid "Could Not Take Screenshot"
 msgstr "스크린샷을 찍을 수 없습니다"
 
@@ -10818,7 +11136,9 @@ msgstr "범위, 창 또는 화면의 스크린샷을 찍습니다"
 msgid ""
 "Screenshots are saved and copied at once. The notification that says so can "
 "open them in this app."
-msgstr "스크린샷은 바로 저장되고 복사됩니다. 이를 알리는 알림에서 이 앱으로 열 수 있습니다."
+msgstr ""
+"스크린샷은 바로 저장되고 복사됩니다. 이를 알리는 알림에서 이 앱으로 열 수 있"
+"습니다."
 
 #: apps/screenshot/src/prefs.rs:100
 msgid "Custom Command"
@@ -10842,7 +11162,9 @@ msgstr "%f는 스크린샷 파일로 바뀝니다. 없으면 파일이 끝에 �
 msgid ""
 "The desktop shell does not offer this setting. It needs a newer Helix "
 "desktop."
-msgstr "데스크톱 셸이 이 설정을 지원하지 않습니다. 더 새로운 Helix 데스크톱이 필요합니다."
+msgstr ""
+"데스크톱 셸이 이 설정을 지원하지 않습니다. 더 새로운 Helix 데스크톱이 필요합"
+"니다."
 
 #: apps/screenshot/src/prefs.rs:174
 msgid "Screenshot Preferences"
@@ -10852,47 +11174,51 @@ msgstr "스크린샷 기본 설정"
 msgid ""
 "The desktop shell does not offer screenshots. Screenshot needs the Helix "
 "desktop."
-msgstr "데스크톱 셸이 스크린샷을 지원하지 않습니다. 스크린샷에는 Helix 데스크톱이 필요합니다."
+msgstr ""
+"데스크톱 셸이 스크린샷을 지원하지 않습니다. 스크린샷에는 Helix 데스크톱이 필"
+"요합니다."
 
 #: apps/screenshot/src/shell.rs:30
 msgid ""
 "The desktop shell does not offer Helix screenshots "
 "(org.helixdesktop.Screenshot). Screenshot needs a newer Helix desktop."
-msgstr "데스크톱 셸이 Helix 스크린샷(org.helixdesktop.Screenshot)을 지원하지 않습니다. 스크린샷에는 더 새로운 Helix 데스크톱이 필요합니다."
+msgstr ""
+"데스크톱 셸이 Helix 스크린샷(org.helixdesktop.Screenshot)을 지원하지 않습니"
+"다. 스크린샷에는 더 새로운 Helix 데스크톱이 필요합니다."
 
 #: apps/screenshot/src/shell.rs:93
 msgid "Could not connect to the session bus: {e}"
 msgstr "세션 버스에 연결할 수 없습니다: {e}"
 
-#: apps/screenshot/src/shell.rs:112
+#: apps/screenshot/src/shell.rs:109
 msgid "Another screenshot is already being taken."
 msgstr "이미 다른 스크린샷을 찍는 중입니다."
 
-#: apps/screenshot/src/shell.rs:116
+#: apps/screenshot/src/shell.rs:113
 msgid "Could not register as a screenshot tool on the session bus: {e}"
 msgstr "세션 버스에 스크린샷 도구로 등록할 수 없습니다: {e}"
 
-#: apps/screenshot/src/shell.rs:138
+#: apps/screenshot/src/shell.rs:135
 msgid "Could not make a file for the image: {e}"
 msgstr "이미지 파일을 만들 수 없습니다: {e}"
 
-#: apps/screenshot/src/shell.rs:177
+#: apps/screenshot/src/shell.rs:170
 msgid "Could not read the image: {e}"
 msgstr "이미지를 읽을 수 없습니다: {e}"
 
-#: apps/screenshot/src/shell.rs:181
+#: apps/screenshot/src/shell.rs:173
 msgid "The shell did not write a PNG image."
 msgstr "셸이 PNG 이미지를 쓰지 않았습니다."
 
-#: apps/screenshot/src/shell.rs:215
+#: apps/screenshot/src/shell.rs:207
 msgid "The desktop shell refused the screenshot: {detail}"
 msgstr "데스크톱 셸이 스크린샷을 거부했습니다: {detail}"
 
-#: apps/screenshot/src/shell.rs:220
+#: apps/screenshot/src/shell.rs:213
 msgid "The shell reported an error ({name})."
 msgstr "셸이 오류를 보고했습니다({name})."
 
-#: apps/screenshot/src/shell.rs:226
+#: apps/screenshot/src/shell.rs:217
 msgid "D-Bus error: {e}"
 msgstr "D-Bus 오류: {e}"
 
@@ -15900,10 +16226,6 @@ msgstr "주변 네트워크를 보려면 Wi-Fi를 켜십시오."
 msgid "No networks found."
 msgstr "네트워크를 찾지 못했습니다."
 
-#: apps/settings/src/ui/wifi.rs:474
-msgid "Saved"
-msgstr "저장됨"
-
 #: apps/settings/src/ui/wifi.rs:491
 msgid "Secured"
 msgstr "보안됨"
@@ -16023,37 +16345,13 @@ msgstr "비행기 모드를 바꿀 수 없습니다"
 msgid "Screen Turns Off"
 msgstr "화면이 꺼질 때"
 
-#: apps/settings/src/values.rs:146
-msgid "Blue"
-msgstr "파랑"
-
 #: apps/settings/src/values.rs:147
 msgid "Teal"
 msgstr "청록"
 
-#: apps/settings/src/values.rs:148
-msgid "Green"
-msgstr "초록"
-
-#: apps/settings/src/values.rs:149
-msgid "Yellow"
-msgstr "노랑"
-
-#: apps/settings/src/values.rs:150
-msgid "Orange"
-msgstr "주황"
-
-#: apps/settings/src/values.rs:151
-msgid "Red"
-msgstr "빨강"
-
 #: apps/settings/src/values.rs:152
 msgid "Pink"
 msgstr "분홍"
-
-#: apps/settings/src/values.rs:153
-msgid "Purple"
-msgstr "보라"
 
 #: apps/settings/src/values.rs:154
 msgid "Slate"
@@ -17193,17 +17491,9 @@ msgstr ""
 "org.gnome.TextEditor 설정 스키마가 설치되어 있지 않습니다. 변경 사항은 편집기"
 "를 끝낼 때까지만 유지됩니다."
 
-#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
-msgid "Save As"
-msgstr "다른 이름으로 저장"
-
 #: apps/text-editor/src/shortcuts.rs:24
 msgid "Tabs"
 msgstr "탭"
-
-#: apps/text-editor/src/shortcuts.rs:37
-msgid "Redo"
-msgstr "다시 실행"
 
 #: apps/text-editor/src/shortcuts.rs:38
 msgid "Indent"
@@ -17237,10 +17527,6 @@ msgstr "저장하지 않은 변경 사항"
 #: apps/text-editor/src/window.rs:42
 msgid "Enter a line number, or line:column"
 msgstr "줄 번호나 줄:열을 입력하십시오"
-
-#: apps/text-editor/src/window.rs:49
-msgid "Save _As…"
-msgstr "다른 이름으로 저장(_A)…"
 
 #: apps/text-editor/src/window.rs:53
 msgid "Find and _Replace…"
@@ -17339,10 +17625,6 @@ msgstr "“{}”의 변경 사항을 저장하시겠습니까?"
 #: apps/text-editor/src/window.rs:958
 msgid "Unsaved changes will be permanently lost."
 msgstr "저장하지 않은 변경 사항은 영구히 사라집니다."
-
-#: apps/text-editor/src/window.rs:963
-msgid "Save Changes?"
-msgstr "변경 사항을 저장하시겠습니까?"
 
 #: apps/text-editor/src/window.rs:964
 msgid ""
@@ -19635,9 +19917,6 @@ msgstr "기타"
 #~ msgid "Screenshot of a selected area, {width} × {height}"
 #~ msgstr "선택 영역 스크린샷, {width} × {height}"
 
-#~ msgid "_About Screenshot"
-#~ msgstr "스크린샷 정보(_A)"
-
 #~ msgid "_Screen"
 #~ msgstr "화면(_S)"
 
@@ -19655,9 +19934,6 @@ msgstr "기타"
 
 #~ msgid "Show _Pointer"
 #~ msgstr "포인터 표시(_P)"
-
-#~ msgid "Options"
-#~ msgstr "옵션"
 
 #~ msgid "_Take Screenshot"
 #~ msgstr "스크린샷 찍기(_T)"
@@ -19682,9 +19958,6 @@ msgstr "기타"
 
 #~ msgid "Screenshot copied to clipboard"
 #~ msgstr "스크린샷을 클립보드에 복사했습니다"
-
-#~ msgid "PNG Images"
-#~ msgstr "PNG 이미지"
 
 #~ msgid "Save Screenshot"
 #~ msgstr "스크린샷 저장"

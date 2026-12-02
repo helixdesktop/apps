@@ -323,14 +323,16 @@ msgstr "_Info zu Audio-Wiedergabe"
 #: apps/image-viewer/src/ui.rs:339 apps/logs/src/ui.rs:308
 #: apps/logs/src/ui.rs:310 apps/maps/src/ui.rs:492 apps/maps/src/ui.rs:494
 #: apps/music/src/ui.rs:480 apps/music/src/ui.rs:482
-#: apps/settings/src/ui/mod.rs:220 apps/settings/src/ui/mod.rs:222
-#: apps/system-monitor/src/ui.rs:260 apps/system-monitor/src/ui.rs:262
-#: apps/terminal/src/window.rs:301 apps/terminal/src/window.rs:305
-#: apps/text-editor/src/window.rs:149 apps/text-editor/src/window.rs:151
-#: apps/tour/src/ui.rs:330 apps/tour/src/ui.rs:332
-#: apps/video-player/src/ui.rs:321 apps/video-player/src/ui.rs:325
-#: apps/weather/src/ui.rs:302 apps/weather/src/ui.rs:304
-#: apps/web/src/window.rs:435 apps/web/src/window.rs:439
+#: apps/screenshot/src/annotate/window.rs:435
+#: apps/screenshot/src/annotate/window.rs:437 apps/settings/src/ui/mod.rs:220
+#: apps/settings/src/ui/mod.rs:222 apps/system-monitor/src/ui.rs:260
+#: apps/system-monitor/src/ui.rs:262 apps/terminal/src/window.rs:301
+#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:149
+#: apps/text-editor/src/window.rs:151 apps/tour/src/ui.rs:330
+#: apps/tour/src/ui.rs:332 apps/video-player/src/ui.rs:321
+#: apps/video-player/src/ui.rs:325 apps/weather/src/ui.rs:302
+#: apps/weather/src/ui.rs:304 apps/web/src/window.rs:435
+#: apps/web/src/window.rs:439
 msgid "Main Menu"
 msgstr "Hauptmenü"
 
@@ -1147,7 +1149,8 @@ msgstr "_Berechnen"
 #: apps/files/src/ui/dialogs.rs:199 apps/files/src/ui/dialogs.rs:330
 #: apps/files/src/ui/sidebar.rs:684 apps/help/src/ui.rs:196
 #: apps/music/src/pages.rs:2129 apps/music/src/pages.rs:2232
-#: apps/music/src/pages.rs:2317 apps/settings/src/ui/agent_access.rs:280
+#: apps/music/src/pages.rs:2317 apps/screenshot/src/annotate/window.rs:1666
+#: apps/settings/src/ui/agent_access.rs:280
 #: apps/settings/src/ui/agent_access.rs:996 apps/settings/src/ui/apps.rs:553
 #: apps/settings/src/ui/bluetooth.rs:647 apps/settings/src/ui/netedit.rs:389
 #: apps/settings/src/ui/printers.rs:606 apps/settings/src/ui/users.rs:642
@@ -1405,9 +1408,11 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 #: apps/calendar/src/editor.rs:467 apps/document-scanner/src/shortcuts.rs:21
-#: apps/document-scanner/src/ui.rs:323 apps/text-editor/src/shortcuts.rs:16
-#: apps/text-editor/src/window.rs:144 apps/text-editor/src/window.rs:181
-#: apps/text-editor/src/window.rs:183 apps/web/src/tab.rs:196
+#: apps/document-scanner/src/ui.rs:323
+#: apps/screenshot/src/annotate/shortcuts.rs:63
+#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:144
+#: apps/text-editor/src/window.rs:181 apps/text-editor/src/window.rs:183
+#: apps/web/src/tab.rs:196
 msgid "Save"
 msgstr "Speichern"
 
@@ -1928,20 +1933,20 @@ msgstr "Neuer Termin am Zeitcursor"
 #: apps/calendar/src/shortcuts.rs:45 apps/document-viewer/src/shortcuts.rs:41
 #: apps/document-viewer/src/ui.rs:354 apps/files/src/ui/shortcuts.rs:44
 #: apps/image-viewer/src/shortcuts.rs:42 apps/image-viewer/src/ui.rs:443
-#: apps/maps/src/shortcuts.rs:24 apps/terminal/src/shortcuts.rs:51
-#: apps/terminal/src/window.rs:195 apps/text-editor/src/shortcuts.rs:59
-#: apps/text-editor/src/window.rs:161 apps/web/src/shortcuts.rs:62
-#: apps/web/src/window.rs:417
+#: apps/maps/src/shortcuts.rs:24 apps/screenshot/src/annotate/shortcuts.rs:67
+#: apps/terminal/src/shortcuts.rs:51 apps/terminal/src/window.rs:195
+#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:161
+#: apps/web/src/shortcuts.rs:62 apps/web/src/window.rs:417
 msgid "Zoom In"
 msgstr "Vergrößern"
 
 #: apps/calendar/src/shortcuts.rs:46 apps/document-viewer/src/shortcuts.rs:44
 #: apps/document-viewer/src/ui.rs:353 apps/files/src/ui/shortcuts.rs:47
 #: apps/image-viewer/src/shortcuts.rs:45 apps/image-viewer/src/ui.rs:425
-#: apps/maps/src/shortcuts.rs:28 apps/terminal/src/shortcuts.rs:54
-#: apps/terminal/src/window.rs:193 apps/text-editor/src/shortcuts.rs:62
-#: apps/text-editor/src/window.rs:152 apps/web/src/shortcuts.rs:66
-#: apps/web/src/window.rs:416
+#: apps/maps/src/shortcuts.rs:28 apps/screenshot/src/annotate/shortcuts.rs:70
+#: apps/terminal/src/shortcuts.rs:54 apps/terminal/src/window.rs:193
+#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:152
+#: apps/web/src/shortcuts.rs:66 apps/web/src/window.rs:416
 msgid "Zoom Out"
 msgstr "Verkleinern"
 
@@ -2071,6 +2076,9 @@ msgstr "„{}“ gelöscht"
 
 #: apps/calendar/src/ui.rs:1043 apps/contacts/src/ui.rs:1597
 #: apps/contacts/src/ui.rs:1639 apps/files/src/ui/shortcuts.rs:74
+#: apps/screenshot/src/annotate/shortcuts.rs:47
+#: apps/screenshot/src/annotate/window.rs:403
+#: apps/screenshot/src/annotate/window.rs:405
 #: apps/settings/src/ui/agent_access.rs:1098
 #: apps/text-editor/src/shortcuts.rs:36
 msgid "Undo"
@@ -2355,7 +2363,10 @@ msgstr "_Info zu Kamera"
 
 #: apps/camera/src/ui.rs:274 apps/camera/src/ui.rs:278
 #: apps/contacts/src/ui.rs:1423 apps/files/src/ui/shortcuts.rs:72
-#: apps/image-viewer/src/shortcuts.rs:17 apps/terminal/src/shortcuts.rs:29
+#: apps/image-viewer/src/shortcuts.rs:17
+#: apps/screenshot/src/annotate/shortcuts.rs:65
+#: apps/screenshot/src/annotate/window.rs:449
+#: apps/screenshot/src/annotate/window.rs:451 apps/terminal/src/shortcuts.rs:29
 msgid "Copy"
 msgstr "Kopieren"
 
@@ -3850,8 +3861,9 @@ msgid "Changes to this contact have not been saved."
 msgstr "Änderungen an diesem Kontakt wurden nicht gespeichert."
 
 #: apps/contacts/src/ui.rs:1511 apps/document-scanner/src/ui.rs:1265
-#: apps/document-scanner/src/ui.rs:1379 apps/settings/src/ui/greeter.rs:143
-#: apps/text-editor/src/window.rs:979
+#: apps/document-scanner/src/ui.rs:1379
+#: apps/screenshot/src/annotate/window.rs:1667
+#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:979
 msgid "_Discard"
 msgstr "_Verwerfen"
 
@@ -5304,8 +5316,8 @@ msgstr "Entsperren…"
 
 #: apps/disks/src/ui.rs:1211 apps/document-scanner/src/ui.rs:895
 #: apps/document-scanner/src/ui.rs:1564 apps/files/src/ui/jobs.rs:260
-#: apps/screenshot/src/main.rs:101 apps/terminal/src/window.rs:486
-#: crates/helix-app-common/src/errors.rs:353
+#: apps/screenshot/src/annotate/mod.rs:60 apps/screenshot/src/main.rs:102
+#: apps/terminal/src/window.rs:486 crates/helix-app-common/src/errors.rs:353
 msgid "_Close"
 msgstr "_Schließen"
 
@@ -5848,7 +5860,7 @@ msgstr "Ungültige Argumente für die Nachbearbeitung: {e}"
 msgid "Could not keep the original of {file}: {e}"
 msgstr "Das Original von {file} konnte nicht behalten werden: {e}"
 
-#: apps/document-scanner/src/postproc.rs:118 apps/screenshot/src/main.rs:72
+#: apps/document-scanner/src/postproc.rs:118 apps/screenshot/src/main.rs:73
 msgid "Could not run {program}: {e}"
 msgstr "{program} konnte nicht ausgeführt werden: {e}"
 
@@ -6132,6 +6144,8 @@ msgid "Rotate Right"
 msgstr "Nach rechts drehen"
 
 #: apps/document-scanner/src/ui.rs:457 apps/document-scanner/src/ui.rs:461
+#: apps/screenshot/src/annotate/shortcuts.rs:40
+#: apps/screenshot/src/annotate/window.rs:92
 msgid "Crop"
 msgstr "Zuschneiden"
 
@@ -6171,8 +6185,10 @@ msgstr "Aktuelles Dokument speichern?"
 msgid "Documents that are not saved will be permanently lost."
 msgstr "Nicht gespeicherte Dokumente gehen endgültig verloren."
 
-#: apps/document-scanner/src/ui.rs:1266 apps/text-editor/src/window.rs:142
-#: apps/text-editor/src/window.rs:982
+#: apps/document-scanner/src/ui.rs:1266
+#: apps/screenshot/src/annotate/window.rs:440
+#: apps/screenshot/src/annotate/window.rs:1668
+#: apps/text-editor/src/window.rs:142 apps/text-editor/src/window.rs:982
 msgid "_Save"
 msgstr "_Speichern"
 
@@ -6747,9 +6763,10 @@ msgstr "Zoom (%)"
 msgid "Zoom Level"
 msgstr "Zoomstufe"
 
-#: apps/document-viewer/src/ui.rs:364 apps/settings/src/ui/access.rs:100
-#: apps/settings/src/ui/access.rs:450 apps/terminal/src/shortcuts.rs:56
-#: apps/text-editor/src/shortcuts.rs:64
+#: apps/document-viewer/src/ui.rs:364
+#: apps/screenshot/src/annotate/shortcuts.rs:72
+#: apps/settings/src/ui/access.rs:100 apps/settings/src/ui/access.rs:450
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
 msgid "Zoom"
 msgstr "Zoom"
 
@@ -7926,10 +7943,11 @@ msgid "Sort"
 msgstr "Sortieren"
 
 #: apps/files/src/ui/window.rs:255 apps/image-viewer/src/ui.rs:310
+#: apps/screenshot/src/annotate/window.rs:420
 msgid "Zoom _In"
 msgstr "_Vergrößern"
 
-#: apps/files/src/ui/window.rs:256
+#: apps/files/src/ui/window.rs:256 apps/screenshot/src/annotate/window.rs:421
 msgid "Zoom _Out"
 msgstr "_Verkleinern"
 
@@ -8854,6 +8872,7 @@ msgid "Last Image"
 msgstr "Letztes Bild"
 
 #: apps/image-viewer/src/shortcuts.rs:46 apps/image-viewer/src/ui.rs:429
+#: apps/screenshot/src/annotate/shortcuts.rs:71
 msgid "Best Fit"
 msgstr "Beste Anpassung"
 
@@ -8958,7 +8977,7 @@ msgstr "Bild konnte nicht geladen werden"
 msgid "Images in Folder"
 msgstr "Bilder im Ordner"
 
-#: apps/image-viewer/src/ui.rs:575
+#: apps/image-viewer/src/ui.rs:575 apps/screenshot/src/annotate/shortcuts.rs:61
 msgid "Image"
 msgstr "Bild"
 
@@ -10762,6 +10781,8 @@ msgid "_About Music"
 msgstr "_Info zu Musik"
 
 #: apps/music/src/ui.rs:495 apps/music/src/ui.rs:498
+#: apps/screenshot/src/annotate/shortcuts.rs:29
+#: apps/screenshot/src/annotate/window.rs:81
 msgid "Select"
 msgstr "Auswählen"
 
@@ -10850,6 +10871,14 @@ msgstr "Aktuelle Wiedergabe anzeigen"
 msgid "More Controls"
 msgstr "Weitere Bedienelemente"
 
+#: apps/screenshot/data/org.helixdesktop.Screenshot.Annotator.desktop
+msgid "Image Annotator"
+msgstr "Bildannotation"
+
+#: apps/screenshot/data/org.helixdesktop.Screenshot.Annotator.desktop
+msgid "screenshot;annotate;draw;markup;arrow;highlight;redact;blur;pixelate;crop;"
+msgstr "Bildschirmfoto;annotieren;zeichnen;markieren;Pfeil;hervorheben;schwärzen;weichzeichnen;verpixeln;zuschneiden;"
+
 #: apps/screenshot/data/org.helixdesktop.Screenshot.desktop
 msgid "snapshot;capture;print;screenshot;area;region;window;screen;"
 msgstr "Schnappschuss;Aufnahme;Drucken;Bildschirmfoto;Bereich;Region;Fenster;Bildschirm;"
@@ -10859,7 +10888,12 @@ msgid ""
 "Screenshot takes a picture of a region, a window or a screen, picked with "
 "the mouse over the frozen screen. Every screenshot is saved and copied at "
 "once, and a notification offers to open, show, copy, delete or edit it."
-msgstr "Bildschirmfoto nimmt einen Bereich, ein Fenster oder einen Bildschirm auf, ausgewählt mit der Maus über dem eingefrorenen Bildschirm. Jedes Bildschirmfoto wird sofort gespeichert und kopiert, und eine Benachrichtigung bietet an, es zu öffnen, anzuzeigen, zu kopieren, zu löschen oder zu bearbeiten."
+msgstr ""
+"Bildschirmfoto nimmt einen Bereich, ein Fenster oder einen Bildschirm auf, "
+"ausgewählt mit der Maus über dem eingefrorenen Bildschirm. Jedes "
+"Bildschirmfoto wird sofort gespeichert und kopiert, und eine "
+"Benachrichtigung bietet an, es zu öffnen, anzuzeigen, zu kopieren, zu "
+"löschen oder zu bearbeiten."
 
 #: apps/screenshot/data/org.helixdesktop.Screenshot.metainfo.xml
 msgid "Take screenshots"
@@ -10877,83 +10911,370 @@ msgstr "Bildschirm"
 msgid "screenshot"
 msgstr "Bildschirmfoto"
 
+#: apps/screenshot/src/annotate/doc.rs:170
+msgid "Pen stroke"
+msgstr "Stiftstrich"
+
+#: apps/screenshot/src/annotate/doc.rs:171
+msgid "Highlight"
+msgstr "Hervorhebung"
+
+#: apps/screenshot/src/annotate/doc.rs:172
+#: apps/screenshot/src/annotate/shortcuts.rs:32
+#: apps/screenshot/src/annotate/window.rs:84
+msgid "Line"
+msgstr "Linie"
+
+#: apps/screenshot/src/annotate/doc.rs:173
+#: apps/screenshot/src/annotate/shortcuts.rs:33
+#: apps/screenshot/src/annotate/window.rs:85
+msgid "Arrow"
+msgstr "Pfeil"
+
+#: apps/screenshot/src/annotate/doc.rs:174
+#: apps/screenshot/src/annotate/shortcuts.rs:34
+#: apps/screenshot/src/annotate/window.rs:86
+msgid "Rectangle"
+msgstr "Rechteck"
+
+#: apps/screenshot/src/annotate/doc.rs:175
+#: apps/screenshot/src/annotate/shortcuts.rs:35
+#: apps/screenshot/src/annotate/window.rs:87
+msgid "Ellipse"
+msgstr "Ellipse"
+
+#: apps/screenshot/src/annotate/doc.rs:176
+msgid "Text “{text}”"
+msgstr "Text „{text}“"
+
+#: apps/screenshot/src/annotate/doc.rs:177
+msgid "Marker {number}"
+msgstr "Markierung {number}"
+
+#: apps/screenshot/src/annotate/doc.rs:178
+msgid "Blurred area"
+msgstr "Weichgezeichneter Bereich"
+
+#: apps/screenshot/src/annotate/doc.rs:179
+msgid "Pixelated area"
+msgstr "Verpixelter Bereich"
+
+#: apps/screenshot/src/annotate/mod.rs:28
+msgid "Annotate"
+msgstr "Annotieren"
+
+#: apps/screenshot/src/annotate/mod.rs:29
+msgid "Draw on, mark up and redact screenshots"
+msgstr "Auf Bildschirmfotos zeichnen, sie markieren und schwärzen"
+
+#: apps/screenshot/src/annotate/mod.rs:53
+msgid "Could Not Open Image"
+msgstr "Bild konnte nicht geöffnet werden"
+
+#: apps/screenshot/src/annotate/mod.rs:54
+msgid "{name}: {why}"
+msgstr "{name}: {why}"
+
+#: apps/screenshot/src/annotate/mod.rs:71
+#: apps/screenshot/src/annotate/window.rs:1586
+msgid "PNG Images"
+msgstr "PNG-Bilder"
+
+#: apps/screenshot/src/annotate/mod.rs:76
+msgid "Open Image to Annotate"
+msgstr "Bild zum Annotieren öffnen"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:27
+#: apps/screenshot/src/annotate/window.rs:456
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:30
+#: apps/screenshot/src/annotate/window.rs:82
+msgid "Pen"
+msgstr "Stift"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:31
+#: apps/screenshot/src/annotate/window.rs:83
+msgid "Highlighter"
+msgstr "Textmarker"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:36
+#: apps/screenshot/src/annotate/window.rs:88
+#: apps/screenshot/src/annotate/window.rs:269
+msgid "Text"
+msgstr "Text"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:37
+#: apps/screenshot/src/annotate/window.rs:89
+msgid "Numbered Marker"
+msgstr "Nummerierte Markierung"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:38
+#: apps/screenshot/src/annotate/window.rs:90
+msgid "Blur"
+msgstr "Weichzeichnen"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:39
+#: apps/screenshot/src/annotate/window.rs:91
+msgid "Pixelate"
+msgstr "Verpixeln"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:41
+#: apps/screenshot/src/annotate/window.rs:492
+msgid "Fill Shapes"
+msgstr "Formen füllen"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:45
+msgid "Marks"
+msgstr "Markierungen"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:48
+#: apps/screenshot/src/annotate/window.rs:409
+#: apps/screenshot/src/annotate/window.rs:411
+#: apps/text-editor/src/shortcuts.rs:37
+msgid "Redo"
+msgstr "Wiederholen"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:49
+msgid "Select the Next or Previous Mark"
+msgstr "Nächste oder vorherige Markierung auswählen"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:50
+msgid "Move the Selected Mark"
+msgstr "Ausgewählte Markierung verschieben"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:52
+msgid "Move the Selected Mark Further"
+msgstr "Ausgewählte Markierung weiter verschieben"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:55
+msgid "Delete the Selected Mark"
+msgstr "Ausgewählte Markierung löschen"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:56
+msgid "Edit the Selected Text"
+msgstr "Ausgewählten Text bearbeiten"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:57
+msgid "Finish the Mark, Deselect or Close"
+msgstr "Markierung abschließen, Auswahl aufheben oder schließen"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:64
+#: apps/screenshot/src/annotate/window.rs:1591
+#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
+msgid "Save As"
+msgstr "Speichern unter"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:72
+msgid "Ctrl+scroll or pinch"
+msgstr "Strg+Scrollen oder Zusammenziehen"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:74
+msgid "Move Around a Zoomed Image"
+msgstr "In einem vergrößerten Bild bewegen"
+
+#: apps/screenshot/src/annotate/shortcuts.rs:75
+msgid "Scroll or drag with the middle button"
+msgstr "Scrollen oder mit der mittleren Taste ziehen"
+
+#: apps/screenshot/src/annotate/window.rs:135 apps/settings/src/values.rs:151
+msgid "Red"
+msgstr "Rot"
+
+#: apps/screenshot/src/annotate/window.rs:136 apps/settings/src/values.rs:150
+msgid "Orange"
+msgstr "Orange"
+
+#: apps/screenshot/src/annotate/window.rs:137 apps/settings/src/values.rs:149
+msgid "Yellow"
+msgstr "Gelb"
+
+#: apps/screenshot/src/annotate/window.rs:138 apps/settings/src/values.rs:148
+msgid "Green"
+msgstr "Grün"
+
+#: apps/screenshot/src/annotate/window.rs:139 apps/settings/src/values.rs:146
+msgid "Blue"
+msgstr "Blau"
+
+#: apps/screenshot/src/annotate/window.rs:140 apps/settings/src/values.rs:153
+msgid "Purple"
+msgstr "Violett"
+
+#: apps/screenshot/src/annotate/window.rs:141
+msgid "Black"
+msgstr "Schwarz"
+
+#: apps/screenshot/src/annotate/window.rs:142
+msgid "White"
+msgstr "Weiß"
+
+#: apps/screenshot/src/annotate/window.rs:265
+msgid "Image being annotated"
+msgstr "Bild, das annotiert wird"
+
+#: apps/screenshot/src/annotate/window.rs:284
+#: apps/screenshot/src/annotate/window.rs:288
+#: apps/screenshot/src/annotate/window.rs:289
+msgid "Custom Colour"
+msgstr "Eigene Farbe"
+
+#: apps/screenshot/src/annotate/window.rs:292
+#: apps/screenshot/src/annotate/window.rs:293
+msgid "Stroke Width"
+msgstr "Strichbreite"
+
+#: apps/screenshot/src/annotate/window.rs:297
+#: apps/screenshot/src/annotate/window.rs:298
+msgid "Font Size"
+msgstr "Schriftgröße"
+
+#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:49
+msgid "Save _As…"
+msgstr "Speichern _unter…"
+
+#: apps/screenshot/src/annotate/window.rs:417
+msgid "_Keep Originals"
+msgstr "_Originale behalten"
+
+#: apps/screenshot/src/annotate/window.rs:422
+msgid "Best _Fit"
+msgstr "_Einpassen"
+
+#: apps/screenshot/src/annotate/window.rs:429
+msgid "_About Annotate"
+msgstr "_Info zu Annotieren"
+
+#: apps/screenshot/src/annotate/window.rs:458
+msgid "{tool} ({key})"
+msgstr "{tool} ({key})"
+
+#: apps/screenshot/src/annotate/window.rs:479
+msgid "Options"
+msgstr "Optionen"
+
+#: apps/screenshot/src/annotate/window.rs:488
+msgid "Fill Shapes (F)"
+msgstr "Formen füllen (F)"
+
+#: apps/screenshot/src/annotate/window.rs:949
+msgid "{mark} selected, {n} of {count}"
+msgstr "{mark} ausgewählt, {n} von {count}"
+
+#: apps/screenshot/src/annotate/window.rs:956
+msgid "{n} mark"
+msgid_plural "{n} marks"
+msgstr[0] "{n} Markierung"
+msgstr[1] "{n} Markierungen"
+
+#: apps/screenshot/src/annotate/window.rs:1544
+#: apps/screenshot/src/annotate/window.rs:1618
+msgid "Could not save {name}: {e}"
+msgstr "{name} konnte nicht gespeichert werden: {e}"
+
+#: apps/screenshot/src/annotate/window.rs:1552
+#: apps/screenshot/src/annotate/window.rs:1613 apps/settings/src/ui/wifi.rs:474
+msgid "Saved"
+msgstr "Gespeichert"
+
+#: apps/screenshot/src/annotate/window.rs:1584
+msgid "Annotated Screenshot.png"
+msgstr "Annotiertes Bildschirmfoto.png"
+
+#: apps/screenshot/src/annotate/window.rs:1635
+msgid "Copied to the clipboard"
+msgstr "In die Zwischenablage kopiert"
+
+#: apps/screenshot/src/annotate/window.rs:1660
+#: apps/text-editor/src/window.rs:963
+msgid "Save Changes?"
+msgstr "Änderungen speichern?"
+
+#: apps/screenshot/src/annotate/window.rs:1661
+msgid "The marks drawn on this image will be lost if they are not saved."
+msgstr ""
+"Die auf diesem Bild gezeichneten Markierungen gehen verloren, wenn sie nicht "
+"gespeichert werden."
+
 #. Translators: a screenshot's file name; {stamp} is its date and time.
-#: apps/screenshot/src/args.rs:140
+#: apps/screenshot/src/args.rs:141
 msgid "Screenshot From {stamp}.png"
 msgstr "Bildschirmfoto vom {stamp}.png"
 
-#: apps/screenshot/src/args.rs:155
+#: apps/screenshot/src/args.rs:158
 msgid ""
 "invalid delay “{value}”: expected a number of seconds from 0 to {MAX_DELAY}"
 msgstr ""
 "ungültige Verzögerung „{value}“: erwartet wird eine Anzahl Sekunden von 0 "
 "bis {MAX_DELAY}"
 
-#: apps/screenshot/src/args.rs:170
+#: apps/screenshot/src/args.rs:173
 msgid "invalid notification timeout “{value}”: expected milliseconds"
 msgstr "ungültige Dauer der Benachrichtigung „{value}“: Millisekunden erwartet"
 
-#: apps/screenshot/src/args.rs:195
+#: apps/screenshot/src/args.rs:198
 msgid "unknown mode “{mode}”: expected region, window, output or active"
-msgstr "unbekannter Modus „{mode}“: region, window, output oder active erwartet"
+msgstr ""
+"unbekannter Modus „{mode}“: region, window, output oder active erwartet"
 
-#: apps/screenshot/src/args.rs:217
-msgid "-- needs a command after it"
-msgstr "-- braucht danach einen Befehl"
-
-#: apps/screenshot/src/args.rs:222
+#: apps/screenshot/src/args.rs:223 apps/screenshot/src/args.rs:241
 msgid "unexpected argument “{arg}”"
 msgstr "unerwartetes Argument „{arg}“"
 
-#: apps/screenshot/src/args.rs:233
+#: apps/screenshot/src/args.rs:236
+msgid "-- needs a command after it"
+msgstr "-- braucht danach einen Befehl"
+
+#: apps/screenshot/src/args.rs:252
 msgid "option --{what} needs a value"
 msgstr "Option --{what} benötigt einen Wert"
 
-#: apps/screenshot/src/args.rs:240
+#: apps/screenshot/src/args.rs:259
 msgid "option --{name} takes no value"
 msgstr "Option --{name} akzeptiert keinen Wert"
 
-#: apps/screenshot/src/args.rs:286
+#: apps/screenshot/src/args.rs:305
 msgid "unknown option --{name}"
 msgstr "unbekannte Option --{name}"
 
-#: apps/screenshot/src/args.rs:328
+#: apps/screenshot/src/args.rs:347
 msgid "option -{c} needs a value"
 msgstr "Option -{c} benötigt einen Wert"
 
-#: apps/screenshot/src/args.rs:346
+#: apps/screenshot/src/args.rs:365
 msgid "unknown option -{c}"
 msgstr "unbekannte Option -{c}"
 
-#: apps/screenshot/src/args.rs:355
+#: apps/screenshot/src/args.rs:374
 msgid "option --filename needs a file name"
 msgstr "Option --filename braucht einen Dateinamen"
 
-#: apps/screenshot/src/args.rs:362
+#: apps/screenshot/src/args.rs:381
 msgid "option --output-folder needs a folder"
 msgstr "Option --output-folder braucht einen Ordner"
 
-#: apps/screenshot/src/args.rs:376
+#: apps/screenshot/src/args.rs:395
 msgid "active needs --mode=window or --mode=output"
 msgstr "active braucht --mode=window oder --mode=output"
 
-#: apps/screenshot/src/args.rs:379
+#: apps/screenshot/src/args.rs:398
 msgid "-- COMMAND needs a saved file, not --clipboard-only"
 msgstr "-- BEFEHL braucht eine gespeicherte Datei, nicht --clipboard-only"
 
-#: apps/screenshot/src/args.rs:382
+#: apps/screenshot/src/args.rs:401
 msgid "-- COMMAND needs a saved file, not --raw"
 msgstr "-- BEFEHL braucht eine gespeicherte Datei, nicht --raw"
 
-#: apps/screenshot/src/main.rs:64
+#: apps/screenshot/src/main.rs:65
 msgid "Could not write the image: {e}"
 msgstr "Das Bild konnte nicht geschrieben werden: {e}"
 
-#: apps/screenshot/src/main.rs:79
+#: apps/screenshot/src/main.rs:80
 msgid "{program} failed ({status})"
 msgstr "{program} ist fehlgeschlagen ({status})"
 
-#: apps/screenshot/src/main.rs:100
+#: apps/screenshot/src/main.rs:101
 msgid "Could Not Take Screenshot"
 msgstr "Bildschirmfoto konnte nicht aufgenommen werden"
 
@@ -10963,13 +11284,17 @@ msgstr "Bildschirmfoto"
 
 #: apps/screenshot/src/prefs.rs:15
 msgid "Take screenshots of a region, a window or a screen"
-msgstr "Bildschirmfotos eines Bereichs, eines Fensters oder eines Bildschirms aufnehmen"
+msgstr ""
+"Bildschirmfotos eines Bereichs, eines Fensters oder eines Bildschirms "
+"aufnehmen"
 
 #: apps/screenshot/src/prefs.rs:94
 msgid ""
 "Screenshots are saved and copied at once. The notification that says so can "
 "open them in this app."
-msgstr "Bildschirmfotos werden sofort gespeichert und kopiert. Die Benachrichtigung darüber kann sie in dieser Anwendung öffnen."
+msgstr ""
+"Bildschirmfotos werden sofort gespeichert und kopiert. Die Benachrichtigung "
+"darüber kann sie in dieser Anwendung öffnen."
 
 #: apps/screenshot/src/prefs.rs:100
 msgid "Custom Command"
@@ -10987,13 +11312,17 @@ msgstr "Befehl"
 msgid ""
 "%f is replaced by the screenshot’s file; without it, the file is added at "
 "the end"
-msgstr "%f wird durch die Datei des Bildschirmfotos ersetzt; ohne es wird die Datei am Ende angehängt"
+msgstr ""
+"%f wird durch die Datei des Bildschirmfotos ersetzt; ohne es wird die Datei "
+"am Ende angehängt"
 
 #: apps/screenshot/src/prefs.rs:158
 msgid ""
 "The desktop shell does not offer this setting. It needs a newer Helix "
 "desktop."
-msgstr "Die Desktop-Shell bietet diese Einstellung nicht. Sie braucht einen neueren Helix-Desktop."
+msgstr ""
+"Die Desktop-Shell bietet diese Einstellung nicht. Sie braucht einen neueren "
+"Helix-Desktop."
 
 #: apps/screenshot/src/prefs.rs:174
 msgid "Screenshot Preferences"
@@ -11003,49 +11332,54 @@ msgstr "Einstellungen für Bildschirmfotos"
 msgid ""
 "The desktop shell does not offer screenshots. Screenshot needs the Helix "
 "desktop."
-msgstr "Die Desktop-Shell bietet keine Bildschirmfotos. Bildschirmfoto braucht den Helix-Desktop."
+msgstr ""
+"Die Desktop-Shell bietet keine Bildschirmfotos. Bildschirmfoto braucht den "
+"Helix-Desktop."
 
 #: apps/screenshot/src/shell.rs:30
 msgid ""
 "The desktop shell does not offer Helix screenshots "
 "(org.helixdesktop.Screenshot). Screenshot needs a newer Helix desktop."
-msgstr "Die Desktop-Shell bietet keine Helix-Bildschirmfotos (org.helixdesktop.Screenshot). Bildschirmfoto braucht einen neueren Helix-Desktop."
+msgstr ""
+"Die Desktop-Shell bietet keine Helix-Bildschirmfotos "
+"(org.helixdesktop.Screenshot). Bildschirmfoto braucht einen neueren Helix-"
+"Desktop."
 
 #: apps/screenshot/src/shell.rs:93
 msgid "Could not connect to the session bus: {e}"
 msgstr "Verbindung zum Sitzungsbus nicht möglich: {e}"
 
-#: apps/screenshot/src/shell.rs:112
+#: apps/screenshot/src/shell.rs:109
 msgid "Another screenshot is already being taken."
 msgstr "Es wird bereits ein anderes Bildschirmfoto aufgenommen."
 
-#: apps/screenshot/src/shell.rs:116
+#: apps/screenshot/src/shell.rs:113
 msgid "Could not register as a screenshot tool on the session bus: {e}"
 msgstr ""
 "Registrierung als Bildschirmfoto-Werkzeug auf dem Sitzungsbus nicht möglich: "
 "{e}"
 
-#: apps/screenshot/src/shell.rs:138
+#: apps/screenshot/src/shell.rs:135
 msgid "Could not make a file for the image: {e}"
 msgstr "Für das Bild konnte keine Datei angelegt werden: {e}"
 
-#: apps/screenshot/src/shell.rs:177
+#: apps/screenshot/src/shell.rs:170
 msgid "Could not read the image: {e}"
 msgstr "Das Bild konnte nicht gelesen werden: {e}"
 
-#: apps/screenshot/src/shell.rs:181
+#: apps/screenshot/src/shell.rs:173
 msgid "The shell did not write a PNG image."
 msgstr "Die Shell hat kein PNG-Bild geschrieben."
 
-#: apps/screenshot/src/shell.rs:215
+#: apps/screenshot/src/shell.rs:207
 msgid "The desktop shell refused the screenshot: {detail}"
 msgstr "Die Arbeitsumgebung hat das Bildschirmfoto abgelehnt: {detail}"
 
-#: apps/screenshot/src/shell.rs:220
+#: apps/screenshot/src/shell.rs:213
 msgid "The shell reported an error ({name})."
 msgstr "Die Shell hat einen Fehler gemeldet ({name})."
 
-#: apps/screenshot/src/shell.rs:226
+#: apps/screenshot/src/shell.rs:217
 msgid "D-Bus error: {e}"
 msgstr "D-Bus-Fehler: {e}"
 
@@ -16113,10 +16447,6 @@ msgstr "Schalten Sie Wi-Fi ein, um die Netzwerke in Ihrer Umgebung zu sehen."
 msgid "No networks found."
 msgstr "Keine Netzwerke gefunden."
 
-#: apps/settings/src/ui/wifi.rs:474
-msgid "Saved"
-msgstr "Gespeichert"
-
 #: apps/settings/src/ui/wifi.rs:491
 msgid "Secured"
 msgstr "Gesichert"
@@ -16236,37 +16566,13 @@ msgstr "Der Flugmodus konnte nicht geändert werden"
 msgid "Screen Turns Off"
 msgstr "Bildschirm schaltet sich aus"
 
-#: apps/settings/src/values.rs:146
-msgid "Blue"
-msgstr "Blau"
-
 #: apps/settings/src/values.rs:147
 msgid "Teal"
 msgstr "Blaugrün"
 
-#: apps/settings/src/values.rs:148
-msgid "Green"
-msgstr "Grün"
-
-#: apps/settings/src/values.rs:149
-msgid "Yellow"
-msgstr "Gelb"
-
-#: apps/settings/src/values.rs:150
-msgid "Orange"
-msgstr "Orange"
-
-#: apps/settings/src/values.rs:151
-msgid "Red"
-msgstr "Rot"
-
 #: apps/settings/src/values.rs:152
 msgid "Pink"
 msgstr "Pink"
-
-#: apps/settings/src/values.rs:153
-msgid "Purple"
-msgstr "Violett"
 
 #: apps/settings/src/values.rs:154
 msgid "Slate"
@@ -17411,17 +17717,9 @@ msgstr ""
 "Das Einstellungsschema org.gnome.TextEditor ist nicht installiert; "
 "Änderungen gelten nur bis zum Beenden des Editors."
 
-#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
-msgid "Save As"
-msgstr "Speichern unter"
-
 #: apps/text-editor/src/shortcuts.rs:24
 msgid "Tabs"
 msgstr "Reiter"
-
-#: apps/text-editor/src/shortcuts.rs:37
-msgid "Redo"
-msgstr "Wiederholen"
 
 #: apps/text-editor/src/shortcuts.rs:38
 msgid "Indent"
@@ -17455,10 +17753,6 @@ msgstr "Nicht gespeicherte Änderungen"
 #: apps/text-editor/src/window.rs:42
 msgid "Enter a line number, or line:column"
 msgstr "Geben Sie eine Zeilennummer oder Zeile:Spalte ein"
-
-#: apps/text-editor/src/window.rs:49
-msgid "Save _As…"
-msgstr "Speichern _unter…"
 
 #: apps/text-editor/src/window.rs:53
 msgid "Find and _Replace…"
@@ -17559,10 +17853,6 @@ msgstr "Änderungen an „{}“ speichern?"
 #: apps/text-editor/src/window.rs:958
 msgid "Unsaved changes will be permanently lost."
 msgstr "Nicht gespeicherte Änderungen gehen endgültig verloren."
-
-#: apps/text-editor/src/window.rs:963
-msgid "Save Changes?"
-msgstr "Änderungen speichern?"
 
 #: apps/text-editor/src/window.rs:964
 msgid ""
@@ -19896,9 +20186,6 @@ msgstr "Sonstige"
 #~ msgid "Screenshot of a selected area, {width} × {height}"
 #~ msgstr "Bildschirmfoto eines ausgewählten Bereichs, {width} × {height}"
 
-#~ msgid "_About Screenshot"
-#~ msgstr "_Info zu Bildschirmfoto"
-
 #~ msgid "_Screen"
 #~ msgstr "_Bildschirm"
 
@@ -19916,9 +20203,6 @@ msgstr "Sonstige"
 
 #~ msgid "Show _Pointer"
 #~ msgstr "_Zeiger anzeigen"
-
-#~ msgid "Options"
-#~ msgstr "Optionen"
 
 #~ msgid "_Take Screenshot"
 #~ msgstr "Bildschirmfoto _aufnehmen"
@@ -19943,9 +20227,6 @@ msgstr "Sonstige"
 
 #~ msgid "Screenshot copied to clipboard"
 #~ msgstr "Bildschirmfoto in die Zwischenablage kopiert"
-
-#~ msgid "PNG Images"
-#~ msgstr "PNG-Bilder"
 
 #~ msgid "Save Screenshot"
 #~ msgstr "Bildschirmfoto speichern"

@@ -70,7 +70,7 @@ Beyond the core list:
 
 | App | GNOME name | Purpose |
 |-----|------------|---------|
-| Screenshot | GNOME Screenshot (gnome-screenshot) | Screenshots of the screen, a window or an area |
+| Screenshot | GNOME Screenshot (gnome-screenshot) | Screenshots of the screen, a window or an area, and an annotator to draw on, mark up and redact them |
 
 ## Notes
 

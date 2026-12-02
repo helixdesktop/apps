@@ -140,7 +140,10 @@ def releases():
 def desktop_file(directory):
     files = [f for f in glob.glob(os.path.join(ROOT, "apps", directory, "data", "org.helixdesktop.*.desktop"))
              if not f.endswith("-autostart.desktop")]
-    assert len(files) == 1, (directory, files)
+    # The app's own; others (Screenshot's annotator) have IDs under it.
+    files.sort(key=len)
+    assert files and all(os.path.basename(f)[: -len(".desktop")].startswith(os.path.basename(files[0])[: -len(".desktop")])
+                         for f in files), (directory, files)
     return files[0]
 
 

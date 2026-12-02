@@ -6,8 +6,10 @@ region, a window or a screen with the mouse, and the image is saved,
 copied and announced. It replaces the classic GNOME Screenshot app
 (`gnome-screenshot`), whose command-line options still work.
 
-- **App ID**: `org.helixdesktop.Screenshot`
-- **Binary**: `helix-screenshot`
+- **App ID**: `org.helixdesktop.Screenshot`; the annotator
+  `org.helixdesktop.Screenshot.Annotator` ("Annotate")
+- **Binary**: `helix-screenshot` (the annotator:
+  `helix-screenshot --annotate FILE`)
 - **Crate**: `apps/screenshot`
 
 ## Purpose
@@ -17,7 +19,9 @@ screen, the picker, the capture overlay, saving, the clipboard and the
 notification (helixdesktop/desktop#313). This program asks for a
 screenshot with the options it was given, waits for it, and then writes
 the image to standard output (`--raw`) or runs a command with the file.
-It has no window of its own except its preferences.
+It has no window of its own except its preferences and the annotator
+(helixdesktop/apps#218), which draws on, marks up and redacts a
+screenshot (or any PNG image).
 
 ## Contracts used
 - D-Bus `org.helixdesktop.Screenshot` (bus `org.gnome.Shell`, object
@@ -25,6 +29,11 @@ It has no window of its own except its preferences.
   (`helixdesktop/spec/contracts/dbus/org.helixdesktop.Screenshot.md`).
 - D-Bus well-known name `org.gnome.Screenshot` on the session bus, owned
   while a capture runs: the shell only answers callers that own it.
+- GSettings `org.helixdesktop.Screenshot` `keep-originals` (Helix's
+  own schema, `data/org.helixdesktop.Screenshot.gschema.xml`): the
+  annotator keeps the originals of the images it saved over.
+- The XDG Desktop Portal file chooser (through `GtkFileDialog`) for the
+  annotator's Save As and Open.
 - GSettings `org.helixdesktop.shell` `screenshot-edit-command` (the
   preferences; `contracts/gsettings/org.helixdesktop.shell.md`), when
   the installed shell schema has it.
@@ -36,7 +45,8 @@ It has no window of its own except its preferences.
 - Taking screenshots without a shell that implements
   `org.helixdesktop.Screenshot` (GNOME Shell, older Helix, other
   compositors): the app says so and exits (below).
-- Drawing on screenshots: the annotator is helixdesktop/apps#218.
+- Annotating formats other than PNG: the annotator saves PNG only
+  (another image opens, and is saved as a new PNG file).
 - The `org.gnome.gnome-screenshot` GSettings schema (not installed on
   GNOME 51 systems).
 
@@ -135,9 +145,10 @@ Take Screenshot" also shows it. Reasons:
 ### The notification (the shell's)
 "Screenshot captured", with the image as icon and a preview; clicking it
 opens the image; buttons **Show in Files**, **Copy**, **Delete** (to the
-trash) and, when an editor is set (below), **Edit with APP**. An
-**Annotate** button for helixdesktop/apps#218 stays hidden until the
-annotator exists.
+trash), when an editor is set (below), **Edit with APP**, and, when the
+annotator is installed, **Annotate** (it opens the file in the
+annotator). The overlay's **Annotate Before Saving** (A) toggle opens
+the annotator on the screenshot instead of copying and announcing it.
 
 ### Preferences
 - One `AdwApplicationWindow` ("Screenshot Preferences", default
@@ -158,6 +169,98 @@ annotator exists.
   desktop shell does not offer this setting. It needs a newer Helix
   desktop."
 - `Ctrl+W` closes the window, `Ctrl+Q` quits.
+
+### The annotator (helixdesktop/apps#218)
+Draws on, marks up and redacts a screenshot.
+
+- **Starting it**: `helix-screenshot --annotate FILE` (`--annotate=FILE`;
+  without FILE it asks for a PNG image through the file chooser). Its
+  desktop file `org.helixdesktop.Screenshot.Annotator.desktop`
+  ("Annotate", `MimeType=image/png`, `Exec=helix-screenshot --annotate
+  %f`) puts it in Files' **Open With** for PNG images and in the app
+  grid. The shell starts it through that desktop file from the
+  notification's **Annotate** and from the overlay's **Annotate Before
+  Saving**, and offers both only while it is installed.
+- **Window**: an `AdwApplicationWindow` (default 1000×720, at least
+  360×294) titled with the file's name ("• NAME" with unsaved changes).
+  Header bar: Undo, Redo; Copy, **Save** (suggested) and the main menu
+  (Save As…, Keep Originals, Zoom In, Zoom Out, Best Fit, Keyboard
+  Shortcuts, About Annotate). Under the image, two rows: the tools, and
+  the options (eight colours: red, orange, yellow, green, blue, purple,
+  black, white; a custom colour; Fill Shapes; Stroke Width 1–64; Font
+  Size 6–400, both in image pixels).
+- **The image** is shown fitted to the window (never larger than one
+  image pixel to a device pixel, so a screenshot shows at its own size
+  when it fits), centred. Ctrl+scroll and a pinch zoom (5 %–1600 %)
+  about the pointer or the pinch; scrolling or dragging with the middle
+  button moves a zoomed image; Ctrl+plus, Ctrl+minus, Ctrl+0. Marks are
+  made in image pixels, so they land where they appear at any zoom and
+  monitor scale. The canvas paints the very image that is saved.
+- **Default sizes** scale with the image: a screenshot 2160 pixels high
+  (or wide, for a portrait one) or more is taken as scale 2 (4320: 3,
+  and so on), and stroke width 4, font size 24, marker radius 14 and the
+  redaction block 12 are multiplied by it.
+- **Tools** (their keys):
+  - **Select** (S): click a mark to select it (outlined, dashed); drag
+    it to move it; Delete removes it; with no tool drawing, the options
+    change the selected mark (colour, width, fill, font size).
+  - **Pen** (P): freehand, smoothed (quadratic curves through the
+    midpoints of the points); with a stylus that reports pressure, each
+    part as wide as it was pressed (25–100 % of the width).
+  - **Highlighter** (H): freehand, four times the stroke width, square
+    ends, multiplied with what is under it at 80 % (dark text stays
+    readable; crossing itself does not darken it).
+  - **Line** (L) and **Arrow** (A): from press to release; an arrow has
+    a solid head four times the width (at least 10 pixels).
+  - **Rectangle** (R) and **Ellipse** (E): dragged corner to corner,
+    outlined, or filled too with **Fill Shapes** (F).
+  - **Text** (T): click to type in an entry next to the point (Enter or
+    clicking away adds it, empty adds nothing); bold sans, in the font
+    size and colour chosen; clicking a text (with Text) or Enter on a
+    selected one edits it again, and emptying it removes it.
+  - **Numbered Marker** (N): a filled circle with a number, counting up
+    from one more than the highest marker there (1, 2, 3…); the number is
+    white, or black on a light colour.
+  - **Blur** (B) and **Pixelate** (X): the dragged rectangle's pixels
+    (the image and the marks below it) are **replaced** by averages of
+    12-pixel squares, blended smoothly between their centres (blur) or
+    flat (pixelate). Nothing of the original detail is left in the image
+    or the file; marks drawn after it are not redacted.
+  - **Crop** (C): drag the part to keep (at least 4×4 pixels); the rest
+    is dimmed while dragging, and the image then shows only that part.
+    Marks keep their place on the image; undo brings the rest back.
+  Marks too small to see (a line under 2 pixels, a box under 2×2) are
+  not added.
+- **Undo / Redo** (Ctrl+Z; Ctrl+Shift+Z or Ctrl+Y): every mark added,
+  moved, changed or deleted, every text edit and every crop; a new
+  change forgets what could be redone.
+- **Save** (Ctrl+S) writes the image (PNG) over the file. The first
+  Save copies the file as it was to `NAME (original).png` beside it (or
+  `NAME (original 2).png`… if that exists); when the annotator closes,
+  that copy is removed unless **Keep Originals** is on
+  (`org.helixdesktop.Screenshot keep-originals`). The file is written
+  through a temporary file and renamed, keeping its permissions. A file
+  that is not a `.png` is saved with Save As.
+- **Save As…** (Ctrl+Shift+S): the file chooser (the portal's) for a
+  PNG file, named after the image; `.png` is added when missing. Save
+  writes that file from then on.
+- **Copy** (Ctrl+C): the annotated image on the clipboard (`image/png`,
+  through GDK).
+- **Closing** with unsaved changes asks "Save Changes?" ("The marks
+  drawn on this image will be lost if they are not saved."): Cancel,
+  Discard, Save.
+- **Escape** finishes the mark being drawn (or drops a crop being
+  dragged), else deselects, else closes the window.
+- **Keyboard and screen readers**: every tool and option has an
+  accessible name (and the tools their keys); the image is an image
+  named "Image being annotated" whose description says what is selected
+  ("Arrow selected, 2 of 5") or how many marks there are. With the image
+  focused, Tab and Shift+Tab select the marks in turn (past the last,
+  the focus moves on), the arrow keys move the selected mark by a pixel
+  (with Shift by 10), Delete or Backspace removes it, Enter edits a
+  selected text. Drawing itself is pointer, touch or stylus only. The
+  Keyboard Shortcuts window (Ctrl+?) lists the keys.
+- **Process**: its own process per image (`NON_UNIQUE`).
 
 ### Process model
 - `NON_UNIQUE`: every invocation is its own process; a capture never
@@ -183,5 +286,13 @@ shortcut can run `helix-screenshot --mode …`.
 - Freeze on by default; `--no-freeze` to pick over live content.
 - A delay counts down before the freeze, so hover states and menus
   opened meanwhile are in the image.
-- Editing in an external app ("Edit with"); the built-in annotator is
-  helixdesktop/apps#218.
+- Editing in an external app ("Edit with") as well as the built-in
+  annotator (helixdesktop/apps#218).
+- The annotator is a window of this program with its own app ID and
+  desktop file, so Files offers it for PNG images and the shell can
+  start it, without a second binary.
+- Save writes over the screenshot (so the notification's file, and what
+  Files shows, is the annotated one); the original is kept only until
+  the annotator closes, unless the user keeps originals.
+- Blur and pixelate change the pixels, never lay a translucent layer
+  over them: the redacted detail must not be recoverable from the file.

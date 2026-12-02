@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Helix Screenshot's own settings. -->
+<schemalist>
+  <schema id="org.helixdesktop.Screenshot" path="/org/helixdesktop/Screenshot/">
+    <key name="keep-originals" type="b">
+      <default>false</default>
+      <summary>Keep the originals of annotated screenshots</summary>
+      <description>When the annotator saves over an image, the image as it was is kept beside it as “NAME (original).png”. With this off, that copy is removed when the annotator closes.</description>
+    </key>
+  </schema>
+</schemalist>
