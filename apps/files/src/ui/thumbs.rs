@@ -37,6 +37,44 @@ const CACHE: usize = 192;
 /// Waiting requests above which those no longer wanted are pruned.
 const MAX_QUEUED: usize = 512;
 
+/// Waiting requests of one kind (lookups, or thumbnails to make), served
+/// newest first. Taking the next and adding one cost the same however
+/// many wait: a grid binds thousands of tiles while a folder lists, and
+/// looking through every waiting request on each bind took seconds.
+#[derive(Default)]
+struct Queue {
+    items: VecDeque<Request>,
+    /// Length at which requests no longer wanted are next pruned.
+    prune_at: usize,
+}
+
+impl Queue {
+    fn push(&mut self, req: Request) {
+        if self.items.len() >= self.prune_at.max(MAX_QUEUED) {
+            self.items.retain(Request::wanted);
+            // Not again until it has doubled.
+            self.prune_at = self.items.len() * 2;
+        }
+        self.items.push_back(req);
+    }
+
+    /// The newest request still wanted, dropping those no longer wanted
+    /// and showing (and dropping) those decoded meanwhile.
+    fn next(&mut self, cache: &mut Cache) -> Option<Request> {
+        while let Some(req) = self.items.pop_back() {
+            if !req.wanted() {
+                continue;
+            }
+            if let Some(texture) = cache.get(&req.key()) {
+                req.show(&texture);
+                continue;
+            }
+            return Some(req);
+        }
+        None
+    }
+}
+
 /// A request: show the thumbnail of `uri` (modified at `mtime`) in `img`
 /// while `item` still shows `expected`. It is looked up in the cache
 /// first; if there is none and `make` is set, one is made.
@@ -79,22 +117,13 @@ impl Request {
 
 #[derive(Default)]
 struct Loader {
-    queue: RefCell<VecDeque<Request>>,
+    lookups: RefCell<Queue>,
+    makes: RefCell<Queue>,
     running: Cell<usize>,
     making: Cell<usize>,
     cache: RefCell<Cache>,
     /// Files (URI, mtime) whose thumbnail could not be made this run.
     failed: RefCell<HashSet<(String, u64)>>,
-}
-
-impl Loader {
-    fn has_slot(&self, req: &Request) -> bool {
-        if req.making {
-            self.making.get() < MAX_MAKING
-        } else {
-            self.running.get() < MAX_RUNNING
-        }
-    }
 }
 
 /// Least-recently-used textures by path.
@@ -165,12 +194,7 @@ fn enqueue(req: Request) {
             req.show(&texture);
             return;
         }
-        let mut queue = l.queue.borrow_mut();
-        // Forget requests for tiles that show other files by now.
-        if queue.len() >= MAX_QUEUED {
-            queue.retain(Request::wanted);
-        }
-        queue.push_back(req);
+        l.lookups.borrow_mut().push(req);
     });
     pump();
 }
@@ -204,34 +228,22 @@ enum Outcome {
 
 /// Start queued work while slots are free (lookups: [`MAX_RUNNING`],
 /// thumbnails made: [`MAX_MAKING`]): the newest request first (the tiles
-/// on screen now), skipping ones no longer wanted.
+/// on screen now), dropping ones no longer wanted.
 fn pump() {
     loop {
         let next = LOADER.with(|l| {
-            let mut queue = l.queue.borrow_mut();
-            let mut i = queue.len();
-            while i > 0 {
-                i -= 1;
-                if !queue[i].wanted() {
-                    queue.remove(i);
-                    continue;
-                }
-                if let Some(texture) = l.cache.borrow_mut().get(&queue[i].key()) {
-                    if let Some(req) = queue.remove(i) {
-                        req.show(&texture);
-                    }
-                    continue;
-                }
-                if !l.has_slot(&queue[i]) {
-                    continue;
-                }
-                let req = queue.remove(i)?;
-                if req.making {
+            let mut cache = l.cache.borrow_mut();
+            if l.making.get() < MAX_MAKING {
+                if let Some(req) = l.makes.borrow_mut().next(&mut cache) {
                     l.making.set(l.making.get() + 1);
-                } else {
-                    l.running.set(l.running.get() + 1);
+                    return Some(req);
                 }
-                return Some(req);
+            }
+            if l.running.get() < MAX_RUNNING {
+                if let Some(req) = l.lookups.borrow_mut().next(&mut cache) {
+                    l.running.set(l.running.get() + 1);
+                    return Some(req);
+                }
             }
             None
         });
@@ -293,7 +305,7 @@ fn pump() {
             }
             if let Some(r) = retry {
                 if r.wanted() {
-                    LOADER.with(|l| l.queue.borrow_mut().push_back(r));
+                    LOADER.with(|l| l.makes.borrow_mut().push(r));
                 }
             }
             pump();

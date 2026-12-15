@@ -106,6 +106,16 @@ fn item_entry_cmp(a: &gio::FileInfo, b: &gio::FileInfo, s: &ViewSettings) -> std
     sorting::compare(&ea, &eb, s.sort_key, s.reversed, s.dirs_first)
 }
 
+/// A grid tile label's maximum and minimum width in characters, for
+/// icons of `size` pixels.
+fn grid_label_chars(size: i32) -> (i32, i32) {
+    if size >= 128 {
+        (18, 14)
+    } else {
+        (12, 9)
+    }
+}
+
 /// Stores the list item on its widget so pointer positions can be mapped to
 /// item positions.
 fn tag_widget(widget: &gtk::Widget, item: &glib::Object) {
@@ -178,6 +188,7 @@ pub struct Tab {
     win: RefCell<Weak<Window>>,
     pub root: gtk::Overlay,
     stack: gtk::Stack,
+    grid_scroll: gtk::ScrolledWindow,
     status: adw::StatusPage,
     spinner: gtk::Spinner,
     other: adw::Bin,
@@ -258,7 +269,8 @@ impl Tab {
 
         let grid = gtk::GridView::new(Some(selection.clone()), None::<gtk::ListItemFactory>);
         grid.set_enable_rubberband(true);
-        grid.set_max_columns(64);
+        // Until its width is known (fit_grid_columns).
+        grid.set_max_columns(16);
         grid.set_min_columns(1);
         let list = gtk::ColumnView::new(Some(selection.clone()));
         list.set_enable_rubberband(true);
@@ -340,6 +352,7 @@ impl Tab {
             win: RefCell::new(win),
             root,
             stack,
+            grid_scroll: grid_scroll.clone(),
             status,
             spinner,
             other,
@@ -373,6 +386,14 @@ impl Tab {
             error_shown: Cell::new(false),
         });
         tab.connect_signals();
+        let weak = Rc::downgrade(&tab);
+        grid_scroll
+            .hadjustment()
+            .connect_page_size_notify(move |_| {
+                if let Some(t) = weak.upgrade() {
+                    t.fit_grid_columns();
+                }
+            });
         tab.rebuild_factories();
         tab.apply_view_settings(None);
         tab
@@ -683,6 +704,7 @@ impl Tab {
     // ----- factories -----
 
     pub fn rebuild_factories(self: &Rc<Self>) {
+        self.fit_grid_columns();
         self.grid.set_factory(Some(&self.grid_factory()));
         for (id, col) in &self.columns {
             col.set_factory(Some(&self.column_factory(id)));
@@ -721,6 +743,33 @@ impl Tab {
         }
     }
 
+    /// Keeps the grid's maximum number of columns at the most that could
+    /// fit its width. GTK keeps up to 32 rows of `max-columns` tiles alive,
+    /// so a generous maximum (64 was used) has it build and bind about
+    /// 2000 tiles for every folder listed, most of them never shown, and
+    /// ask a thumbnail for each (about 0.3 s a folder, and seconds with
+    /// thumbnails). A tile is at least as wide as its icon and as its
+    /// label's minimum width, so this never stops GTK from using a column
+    /// that fits.
+    fn fit_grid_columns(&self) {
+        let width = self.grid_scroll.hadjustment().page_size() as i32;
+        if width <= 0 {
+            return;
+        }
+        let size = GRID_ZOOM[self.settings.borrow().grid_zoom].1;
+        let metrics = self.grid.pango_context().metrics(None, None);
+        let char_width = metrics
+            .approximate_char_width()
+            .min(metrics.approximate_digit_width())
+            / gtk::pango::SCALE;
+        let (_, label_chars) = grid_label_chars(size);
+        let tile = size.max(char_width * label_chars);
+        let columns = (width / tile.max(1)).clamp(1, 64) as u32;
+        if self.grid.max_columns() != columns {
+            self.grid.set_max_columns(columns);
+        }
+    }
+
     fn grid_factory(self: &Rc<Self>) -> gtk::SignalListItemFactory {
         let f = gtk::SignalListItemFactory::new();
         let size = GRID_ZOOM[self.settings.borrow().grid_zoom].1;
@@ -738,8 +787,8 @@ impl Tab {
                 .lines(3)
                 .ellipsize(gtk::pango::EllipsizeMode::End)
                 .justify(gtk::Justification::Center)
-                .max_width_chars(if size >= 128 { 18 } else { 12 })
-                .width_chars(if size >= 128 { 14 } else { 9 })
+                .max_width_chars(grid_label_chars(size).0)
+                .width_chars(grid_label_chars(size).1)
                 .build();
             // Starred files are marked in the icon's corner.
             let icon = gtk::Overlay::new();
@@ -1757,6 +1806,102 @@ mod tests {
                 assert_cut(&after, &cut, &when);
             }
         }
+        drop(window);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_big_folder_builds_only_the_tiles_that_fit() {
+        let status = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "ui::tab::tests::a_big_folder_builds_only_the_tiles_that_fit_child",
+            ])
+            .args(["--ignored", "--nocapture"])
+            .env("HELIX_FILES_TILES_CHILD", "1")
+            .env("GSETTINGS_BACKEND", "memory")
+            .env("GDK_DEBUG", "no-portals")
+            .status()
+            .unwrap();
+        assert!(status.success());
+    }
+
+    /// GTK keeps up to 32 rows of the grid's `max-columns` tiles alive:
+    /// with a fixed maximum of 64 it built 2049 tiles for every big folder
+    /// (and asked a thumbnail for each), which made big folders slow.
+    #[test]
+    #[ignore = "run by a_big_folder_builds_only_the_tiles_that_fit"]
+    fn a_big_folder_builds_only_the_tiles_that_fit_child() {
+        if std::env::var_os("HELIX_FILES_TILES_CHILD").is_none() {
+            return;
+        }
+        let Some(_display) = headless_gtk() else {
+            return;
+        };
+        adw::init().unwrap();
+        let dir = std::env::temp_dir().join(format!("helix-files-tiles-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        const N: u32 = 3000;
+        for i in 0..N {
+            std::fs::write(dir.join(format!("file-{i:04}.txt")), "x").unwrap();
+        }
+        let shared = Rc::new(Shared {
+            app: adw::Application::builder()
+                .application_id("org.helixdesktop.Files.TilesTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build(),
+            prefs: helix_app_common::Prefs::new(super::super::PREFS),
+            window_state: helix_app_common::Prefs::new(super::super::WINDOW_STATE),
+            list_prefs: helix_app_common::Prefs::new(super::super::LIST_VIEW),
+            icon_prefs: helix_app_common::Prefs::new(super::super::ICON_VIEW),
+            chooser_prefs: helix_app_common::Prefs::new(super::super::CHOOSER),
+            clipboard: RefCell::default(),
+            undo: RefCell::default(),
+            windows: RefCell::default(),
+            stars: super::super::starred::Stars::new(),
+        });
+        let tab = Tab::new(&shared, Weak::new(), &gio::File::for_path(&dir));
+        tab.settings.borrow_mut().thumbnails = "never".into();
+        tab.stack.set_visible_child_name("grid");
+        let window = gtk::Window::builder()
+            .default_width(800)
+            .default_height(600)
+            .child(&tab.root)
+            .build();
+        window.present();
+        wait_for("the window's width", || {
+            helix_app_common::testing::follow_default_size(&window);
+            tab.grid_scroll.hadjustment().page_size() > 0.0
+        });
+        tab.load(&gio::File::for_path(&dir), false, Vec::new());
+        wait_for("the folder", || !tab.is_loading() && tab.n_items() == N);
+        // The x of each column of tiles shown, and the number of tiles.
+        let tiles = || {
+            let (mut n, mut xs) = (0u32, std::collections::BTreeSet::new());
+            let mut child = tab.grid.first_child();
+            while let Some(w) = child {
+                n += 1;
+                if w.is_mapped() && w.width() > 16 {
+                    if let Some(b) = w.compute_bounds(&tab.grid) {
+                        xs.insert(b.x() as i32);
+                    }
+                }
+                child = w.next_sibling();
+            }
+            (n, xs)
+        };
+        wait_for("the tiles shown", || {
+            helix_app_common::testing::follow_default_size(&window);
+            tiles().1.len() >= 2
+        });
+        settle(300);
+        let (tiles, columns) = tiles();
+        let max = tab.grid.max_columns();
+        // 800 pixels of 96-pixel icons: never more than 8 columns.
+        assert!((1..=8).contains(&max), "max-columns {max}");
+        assert!(tiles <= 33 * max, "{tiles} tiles for {max} columns");
+        assert!(columns.len() as u32 <= max, "{columns:?} beyond {max}");
         drop(window);
         let _ = std::fs::remove_dir_all(&dir);
     }
