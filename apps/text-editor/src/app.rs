@@ -126,11 +126,12 @@ pub const ACCELS: &[(&str, &[&str])] = &[
     ("win.find-next", &["<Control>g"]),
     ("win.find-previous", &["<Control><Shift>g"]),
     ("win.goto-line", &["<Control>i"]),
+    ("win.preview", &["<Control><Shift>p"]),
     ("win.show-help-overlay", &["<Control>question"]),
 ];
 
 impl App {
-    fn new(gtk_app: &adw::Application, standalone: bool) -> Rc<App> {
+    pub fn new(gtk_app: &adw::Application, standalone: bool) -> Rc<App> {
         let prefs = Prefs::new(SCHEMA);
         let settings = Settings::load(&prefs);
         let store = Store::new(helix_app_common::data_dir(APP_DIR));

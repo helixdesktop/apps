@@ -61,6 +61,7 @@ const GROUPS: &[Group] = &[
             ),
             Keys(n_("Zoom Out"), "<Control>minus <Control>KP_Subtract"),
             Keys(n_("Reset Zoom"), "<Control>0 <Control>KP_0"),
+            Keys(n_("Markdown Preview"), "<Control><Shift>p"),
             Pointer(n_("Zoom"), n_("Ctrl + scroll"), "input-mouse-symbolic"),
         ],
     ),

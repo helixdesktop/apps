@@ -27,6 +27,9 @@ pub struct Window {
     indent_label: gtk::Label,
     enc_btn: gtk::MenuButton,
     line_ending: gio::SimpleAction,
+    /// Shows the Markdown preview; enabled for Markdown files.
+    preview: gio::SimpleAction,
+    preview_btn: gtk::ToggleButton,
     recent_list: gtk::ListBox,
     recent_search: gtk::SearchEntry,
     recent_popover: gtk::Popover,
@@ -53,6 +56,11 @@ fn primary_menu() -> gio::Menu {
     s2.append(Some(tr("Find and _Replace…")), Some("win.replace"));
     s2.append(Some(tr("_Go to Line…")), Some("win.goto-line"));
     menu.append_section(None, &s2);
+    let markdown = gio::Menu::new();
+    let item = gio::MenuItem::new(Some(tr("Markdown Pre_view")), Some("win.preview"));
+    item.set_attribute_value("hidden-when", Some(&"action-disabled".to_variant()));
+    markdown.append_item(&item);
+    menu.append_section(None, &markdown);
     let s3 = gio::Menu::new();
     // A row of Zoom Out / level (resets) / Zoom In, added by `Window::new`.
     let zoom = gio::MenuItem::new(None, None);
@@ -171,6 +179,16 @@ impl Window {
         if let Some(pm) = menu_btn.popover().and_downcast::<gtk::PopoverMenu>() {
             pm.add_child(&zoom_row, "zoom");
         }
+        let preview_btn = gtk::ToggleButton::builder()
+            .icon_name("view-dual-symbolic")
+            .action_name("win.preview")
+            .visible(false)
+            .build();
+        helix_app_common::set_label_and_shortcut(
+            &preview_btn,
+            tr("Markdown Preview"),
+            "<Control><Shift>p",
+        );
         let title = adw::WindowTitle::new(tr("Text Editor"), "");
         let header = adw::HeaderBar::new();
         header.pack_start(&open_btn);
@@ -183,6 +201,7 @@ impl Window {
         helix_app_common::set_label_and_shortcut(&save_icon_btn, tr("Save"), "<Control>s");
         save_icon_btn.set_visible(false);
         header.pack_end(&save_icon_btn);
+        header.pack_end(&preview_btn);
 
         let tab_view = adw::TabView::new();
         let tab_bar = adw::TabBar::builder()
@@ -266,6 +285,9 @@ impl Window {
             &"lf".to_variant(),
         );
 
+        let preview = gio::SimpleAction::new_stateful("preview", None, &false.to_variant());
+        preview.set_enabled(false);
+
         let w = Rc::new_cyclic(|this| Window {
             app: Rc::downgrade(app),
             this: this.clone(),
@@ -279,6 +301,8 @@ impl Window {
             indent_label,
             enc_btn,
             line_ending,
+            preview,
+            preview_btn,
             recent_list,
             recent_search,
             recent_popover,
@@ -395,10 +419,23 @@ impl Window {
             }
         });
         add("goto-line", |w| {
-            if w.current_doc().is_some() && w.win.visible_dialog().is_none() {
-                w.pos_btn.popup();
+            if let Some(d) = w.current_doc() {
+                if w.win.visible_dialog().is_none() {
+                    d.uncover_editor();
+                    w.pos_btn.popup();
+                }
             }
         });
+
+        let wk = self.this.clone();
+        self.preview.connect_change_state(move |_, value| {
+            if let (Some(w), Some(show)) = (wk.upgrade(), value.and_then(|v| v.get::<bool>())) {
+                if let Some(d) = w.current_doc() {
+                    d.set_preview(show);
+                }
+            }
+        });
+        self.win.add_action(&self.preview);
 
         let wk = self.this.clone();
         self.line_ending.connect_change_state(move |a, value| {
@@ -864,6 +901,10 @@ impl Window {
             &trf!("Reset Zoom, now {zoom}", zoom = zoom),
         );
         let Some(d) = self.current_doc() else { return };
+        let markdown = d.is_markdown();
+        self.preview.set_enabled(markdown);
+        self.preview.set_state(&d.has_preview().to_variant());
+        self.preview_btn.set_visible(markdown);
         let (l, c) = d.cursor_display();
         self.pos_btn
             .set_label(&trf!("Ln {l}, Col {c}", l = l, c = c));
@@ -986,4 +1027,118 @@ async fn confirm_close(win: &adw::ApplicationWindow, docs: &[Rc<Doc>]) -> String
     dialog.set_default_response(Some("save"));
     dialog.set_close_response("cancel");
     dialog.choose_future(win).await.to_string()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::Duration;
+
+    #[test]
+    fn markdown_files_have_a_preview() {
+        let home = std::env::temp_dir().join(format!("helix-editor-{}", std::process::id()));
+        std::fs::create_dir_all(&home).unwrap();
+        let status = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "window::tests::markdown_files_have_a_preview_child",
+                "--ignored",
+                "--nocapture",
+            ])
+            .env("HELIX_EDITOR_PREVIEW_CHILD", &home)
+            // See preview.rs.
+            .env("WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS", "1")
+            .env("LIBGL_ALWAYS_SOFTWARE", "1")
+            .env("GSETTINGS_BACKEND", "memory")
+            .env("GDK_DEBUG", "no-portals")
+            .env("HOME", &home)
+            .env("XDG_DATA_HOME", home.join("data"))
+            .env("XDG_STATE_HOME", home.join("state"))
+            .env("XDG_CONFIG_HOME", home.join("config"))
+            .env("XDG_CACHE_HOME", home.join("cache"))
+            .status()
+            .unwrap();
+        let _ = std::fs::remove_dir_all(&home);
+        assert!(status.success());
+    }
+
+    #[test]
+    #[ignore = "run by markdown_files_have_a_preview"]
+    fn markdown_files_have_a_preview_child() {
+        let Some(home) = std::env::var_os("HELIX_EDITOR_PREVIEW_CHILD") else {
+            return;
+        };
+        let home = std::path::PathBuf::from(home);
+        let Some(_display) = helix_app_common::testing::headless_gtk() else {
+            return;
+        };
+        std::fs::write(home.join("notes.txt"), "# Not Markdown\n").unwrap();
+        std::fs::write(home.join("doc.md"), "# Title\n").unwrap();
+        let gtk_app = adw::Application::builder()
+            .application_id("org.helixdesktop.TextEditor.Test")
+            .flags(gio::ApplicationFlags::NON_UNIQUE)
+            .build();
+        gtk_app.register(gio::Cancellable::NONE).unwrap();
+        let app = App::new(&gtk_app, true);
+        let w = app.new_window(false);
+        w.win.set_default_size(900, 600);
+        w.win.present();
+        let wait_for = |what: &str, done: &dyn Fn() -> bool| {
+            let deadline = std::time::Instant::now() + Duration::from_secs(30);
+            let ctx = glib::MainContext::default();
+            while !done() {
+                assert!(
+                    std::time::Instant::now() < deadline,
+                    "timed out waiting for {what}"
+                );
+                helix_app_common::testing::follow_default_size(&w.win);
+                if !ctx.iteration(false) {
+                    std::thread::sleep(Duration::from_millis(5));
+                }
+            }
+        };
+        let open = |name: &str| {
+            w.open_file(gio::File::for_path(home.join(name)));
+            wait_for(name, &|| {
+                w.current_doc()
+                    .is_some_and(|d| d.title() == name && !d.loading.get())
+            });
+            w.current_doc().unwrap()
+        };
+
+        open("notes.txt");
+        assert!(!w.preview.is_enabled() && !w.preview_btn.is_visible());
+        let d = open("doc.md");
+        assert!(w.preview.is_enabled() && w.preview_btn.is_visible());
+        wait_for("the window's size", &|| d.root.width() > 700);
+
+        // Beside the editor where there is room.
+        w.preview_btn.emit_clicked();
+        assert!(d.has_preview() && w.preview_btn.is_active());
+        assert!(d.view.is_mapped());
+        // In its place where there isn't; Find brings the editor back.
+        w.win.set_default_size(500, 600);
+        wait_for("the narrow layout", &|| !d.view.is_mapped());
+        d.show_find(false);
+        assert!(!d.has_preview() && !w.preview_btn.is_active());
+        wait_for("the editor", &|| d.view.is_mapped());
+
+        // Another tab has its own; closing the document ends it.
+        w.preview_btn.emit_clicked();
+        assert!(d.has_preview());
+        open("notes.txt");
+        assert!(!w.preview_btn.is_active() && !w.preview.is_enabled());
+
+        // Saved as something else: no longer Markdown.
+        w.tab_view.set_selected_page(&w.tab_view.page(&d.root));
+        assert!(w.preview_btn.is_active());
+        let saved = std::rc::Rc::new(Cell::new(false));
+        let (d2, s, to) = (d.clone(), saved.clone(), home.join("doc.txt"));
+        glib::spawn_future_local(async move {
+            d2.save_to(gio::File::for_path(to)).await.unwrap();
+            s.set(true);
+        });
+        wait_for("the save", &|| saved.get());
+        assert!(!d.has_preview() && !w.preview_btn.is_visible());
+    }
 }

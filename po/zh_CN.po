@@ -228,7 +228,7 @@ msgstr "静音或取消静音"
 #: apps/settings/src/ui/netedit.rs:232 apps/settings/src/ui/power.rs:154
 #: apps/settings/src/ui/shortcuts.rs:16 apps/system-monitor/src/shortcuts.rs:25
 #: apps/system-monitor/src/ui.rs:510 apps/terminal/src/prefs_dialog.rs:18
-#: apps/terminal/src/shortcuts.rs:60 apps/text-editor/src/shortcuts.rs:68
+#: apps/terminal/src/shortcuts.rs:60 apps/text-editor/src/shortcuts.rs:69
 #: apps/video-player/src/ui.rs:173 apps/weather/src/ui.rs:1858
 #: apps/web/src/dialogs.rs:45 apps/web/src/shortcuts.rs:74
 #: crates/helix-app-common/src/shortcuts.rs:40
@@ -246,7 +246,7 @@ msgstr "打开文件"
 #: apps/help/src/shortcuts.rs:52 apps/maps/src/shortcuts.rs:14
 #: apps/music/src/shortcuts.rs:41 apps/settings/src/ui/shortcuts.rs:18
 #: apps/system-monitor/src/shortcuts.rs:33 apps/terminal/src/shortcuts.rs:63
-#: apps/text-editor/src/shortcuts.rs:71 apps/video-player/src/ui.rs:177
+#: apps/text-editor/src/shortcuts.rs:72 apps/video-player/src/ui.rs:177
 #: apps/weather/src/ui.rs:1863 apps/web/src/shortcuts.rs:77
 #: crates/helix-app-common/src/shortcuts.rs:42
 msgid "Keyboard Shortcuts"
@@ -284,7 +284,7 @@ msgstr "退出"
 msgid "Open"
 msgstr "打开"
 
-#: apps/audio-player/src/ui.rs:219 apps/text-editor/src/window.rs:135
+#: apps/audio-player/src/ui.rs:219 apps/text-editor/src/window.rs:143
 msgid "Open a File"
 msgstr "打开文件"
 
@@ -320,8 +320,8 @@ msgstr "关于音频播放器(_A)"
 #: apps/screenshot/src/annotate/window.rs:437 apps/settings/src/ui/mod.rs:220
 #: apps/settings/src/ui/mod.rs:222 apps/system-monitor/src/ui.rs:260
 #: apps/system-monitor/src/ui.rs:262 apps/terminal/src/window.rs:301
-#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:149
-#: apps/text-editor/src/window.rs:151 apps/tour/src/ui.rs:330
+#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:157
+#: apps/text-editor/src/window.rs:159 apps/tour/src/ui.rs:330
 #: apps/tour/src/ui.rs:332 apps/video-player/src/ui.rs:321
 #: apps/video-player/src/ui.rs:325 apps/weather/src/ui.rs:302
 #: apps/weather/src/ui.rs:304 apps/web/src/window.rs:435
@@ -1028,7 +1028,7 @@ msgstr "编程模式"
 #: apps/music/src/shortcuts.rs:40 apps/system-monitor/src/shortcuts.rs:32
 #: apps/system-monitor/src/ui.rs:472 apps/terminal/src/prefs_dialog.rs:15
 #: apps/terminal/src/shortcuts.rs:62 apps/text-editor/src/prefs.rs:54
-#: apps/text-editor/src/shortcuts.rs:70 apps/web/src/dialogs.rs:40
+#: apps/text-editor/src/shortcuts.rs:71 apps/web/src/dialogs.rs:40
 #: apps/web/src/shortcuts.rs:76
 msgid "Preferences"
 msgstr "首选项"
@@ -1061,7 +1061,7 @@ msgstr "清除历史记录(_C)"
 #: apps/document-scanner/src/ui.rs:174 apps/document-scanner/src/ui.rs:190
 #: apps/files/src/ui/window.rs:232 apps/maps/src/ui.rs:485
 #: apps/music/src/ui.rs:467 apps/system-monitor/src/ui.rs:247
-#: apps/terminal/src/window.rs:295 apps/text-editor/src/window.rs:63
+#: apps/terminal/src/window.rs:295 apps/text-editor/src/window.rs:71
 #: apps/web/src/window.rs:263
 msgid "_Preferences"
 msgstr "首选项(_P)"
@@ -1136,7 +1136,7 @@ msgstr "计算(_A)"
 #: apps/settings/src/ui/printers.rs:606 apps/settings/src/ui/users.rs:642
 #: apps/settings/src/ui/wifi.rs:587 apps/system-monitor/src/dialogs.rs:142
 #: apps/system-monitor/src/dialogs.rs:290 apps/terminal/src/window.rs:1306
-#: apps/text-editor/src/window.rs:973 apps/web/src/app.rs:954
+#: apps/text-editor/src/window.rs:1014 apps/web/src/app.rs:954
 #: apps/web/src/dialogs.rs:426 apps/web/src/dialogs.rs:464
 #: apps/web/src/dialogs.rs:720 apps/web/src/dialogs.rs:941
 #: apps/web/src/dialogs.rs:1143 apps/web/src/tab.rs:1163
@@ -1387,14 +1387,14 @@ msgstr "取消"
 #: apps/calendar/src/editor.rs:467 apps/document-scanner/src/shortcuts.rs:21
 #: apps/document-scanner/src/ui.rs:323
 #: apps/screenshot/src/annotate/shortcuts.rs:63
-#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:144
-#: apps/text-editor/src/window.rs:181 apps/text-editor/src/window.rs:183
+#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:152
+#: apps/text-editor/src/window.rs:199 apps/text-editor/src/window.rs:201
 #: apps/web/src/tab.rs:196
 msgid "Save"
 msgstr "保存"
 
 #: apps/calendar/src/editor.rs:478 apps/maps/src/ui.rs:2237
-#: apps/maps/src/ui.rs:2341 apps/text-editor/src/doc.rs:190
+#: apps/maps/src/ui.rs:2341 apps/text-editor/src/doc.rs:220
 #: apps/tour/src/ui.rs:267
 msgid "Close"
 msgstr "关闭"
@@ -1646,7 +1646,7 @@ msgstr "显示 {display}"
 #: apps/calendar/src/manage.rs:297 apps/clocks/src/ui.rs:1460
 #: apps/contacts/src/editor.rs:302 apps/disk-usage/src/ui.rs:1005
 #: apps/disks/src/ui.rs:1640 apps/files/src/sorting.rs:43
-#: apps/files/src/ui/tab.rs:269 apps/settings/src/ui/netedit.rs:235
+#: apps/files/src/ui/tab.rs:281 apps/settings/src/ui/netedit.rs:235
 #: apps/settings/src/ui/users.rs:81
 msgid "Name"
 msgstr "名称"
@@ -1903,7 +1903,7 @@ msgstr "在时间光标处新建事件"
 #: apps/image-viewer/src/shortcuts.rs:42 apps/image-viewer/src/ui.rs:443
 #: apps/maps/src/shortcuts.rs:24 apps/screenshot/src/annotate/shortcuts.rs:67
 #: apps/terminal/src/shortcuts.rs:51 apps/terminal/src/window.rs:195
-#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:161
+#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:169
 #: apps/web/src/shortcuts.rs:62 apps/web/src/window.rs:417
 msgid "Zoom In"
 msgstr "放大"
@@ -1913,14 +1913,14 @@ msgstr "放大"
 #: apps/image-viewer/src/shortcuts.rs:45 apps/image-viewer/src/ui.rs:425
 #: apps/maps/src/shortcuts.rs:28 apps/screenshot/src/annotate/shortcuts.rs:70
 #: apps/terminal/src/shortcuts.rs:54 apps/terminal/src/window.rs:193
-#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:152
+#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:160
 #: apps/web/src/shortcuts.rs:66 apps/web/src/window.rs:416
 msgid "Zoom Out"
 msgstr "缩小"
 
 #: apps/calendar/src/shortcuts.rs:47 apps/terminal/src/shortcuts.rs:55
 #: apps/terminal/src/window.rs:309 apps/text-editor/src/shortcuts.rs:63
-#: apps/text-editor/src/window.rs:157 apps/web/src/shortcuts.rs:69
+#: apps/text-editor/src/window.rs:165 apps/web/src/shortcuts.rs:69
 #: apps/web/src/window.rs:421 apps/web/src/window.rs:423
 msgid "Reset Zoom"
 msgstr "重置缩放"
@@ -1971,7 +1971,7 @@ msgstr "导入(_I)…"
 #: apps/calendar/src/ui.rs:291 apps/contacts/src/ui.rs:206
 #: apps/files/src/ui/window.rs:233 apps/maps/src/ui.rs:486
 #: apps/settings/src/ui/mod.rs:214 apps/terminal/src/window.rs:296
-#: apps/text-editor/src/window.rs:65 apps/web/src/window.rs:222
+#: apps/text-editor/src/window.rs:73 apps/web/src/window.rs:222
 #: apps/web/src/window.rs:265 crates/helix-app-common/src/shortcuts.rs:25
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
@@ -1989,7 +1989,7 @@ msgid "Search Events"
 msgstr "搜索事件"
 
 #: apps/calendar/src/ui.rs:371 apps/files/src/ui/dialogs.rs:539
-#: apps/files/src/ui/tab.rs:1170 apps/settings/src/ui/mod.rs:246
+#: apps/files/src/ui/tab.rs:1219 apps/settings/src/ui/mod.rs:246
 #: apps/settings/src/ui/picker.rs:115 apps/web/src/dialogs.rs:752
 #: apps/web/src/window.rs:2378
 msgid "No Results Found"
@@ -2378,7 +2378,7 @@ msgstr "倒计时已取消"
 
 #: apps/camera/src/ui.rs:859 apps/files/src/ui/dialogs.rs:565
 #: apps/files/src/ui/sidebar.rs:564 apps/files/src/ui/window.rs:1760
-#: apps/help/src/ui.rs:197 apps/text-editor/src/window.rs:131
+#: apps/help/src/ui.rs:197 apps/text-editor/src/window.rs:139
 msgid "_Open"
 msgstr "打开(_O)"
 
@@ -2577,8 +2577,8 @@ msgid "Character map and emoji picker"
 msgstr "字符映射表和表情符号选择器"
 
 #: apps/characters/src/ui.rs:199 apps/contacts/src/ui.rs:1102
-#: apps/files/src/ui/tab.rs:1415 apps/logs/src/ui.rs:719
-#: apps/text-editor/src/doc.rs:866
+#: apps/files/src/ui/tab.rs:1464 apps/logs/src/ui.rs:719
+#: apps/text-editor/src/doc.rs:1031
 msgid "No results"
 msgstr "没有结果"
 
@@ -3803,7 +3803,7 @@ msgstr "对此联系人的更改尚未保存。"
 #: apps/contacts/src/ui.rs:1511 apps/document-scanner/src/ui.rs:1265
 #: apps/document-scanner/src/ui.rs:1379
 #: apps/screenshot/src/annotate/window.rs:1667
-#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:979
+#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:1020
 msgid "_Discard"
 msgstr "放弃(_D)"
 
@@ -3957,7 +3957,7 @@ msgid "storage"
 msgstr "存储"
 
 #: apps/disk-usage/src/mounts.rs:155 apps/files/src/pathbar.rs:25
-#: apps/files/src/pathbar.rs:112 apps/files/src/ui/tab.rs:1469
+#: apps/files/src/pathbar.rs:112 apps/files/src/ui/tab.rs:1518
 #: apps/files/src/ui/window.rs:140 apps/settings/src/bluez.rs:229
 msgid "Computer"
 msgstr "计算机"
@@ -4154,7 +4154,7 @@ msgstr[0] "{n} 个项目"
 
 #: apps/disk-usage/src/ui.rs:1006 apps/disks/src/ui.rs:358
 #: apps/disks/src/ui.rs:453 apps/files/src/sorting.rs:44
-#: apps/files/src/ui/properties.rs:185 apps/files/src/ui/tab.rs:270
+#: apps/files/src/ui/properties.rs:185 apps/files/src/ui/tab.rs:282
 #: apps/fonts/src/fontinfo.rs:314 apps/music/src/details.rs:137
 msgid "Size"
 msgstr "大小"
@@ -4167,7 +4167,7 @@ msgstr "内容"
 
 #: apps/disk-usage/src/ui.rs:1008 apps/document-viewer/src/dialogs.rs:104
 #: apps/files/src/sorting.rs:46 apps/files/src/ui/properties.rs:234
-#: apps/files/src/ui/tab.rs:272 apps/image-viewer/src/ui.rs:585
+#: apps/files/src/ui/tab.rs:284 apps/image-viewer/src/ui.rs:585
 msgid "Modified"
 msgstr "修改时间"
 
@@ -5266,7 +5266,7 @@ msgstr "卷名称"
 
 #: apps/disks/src/ui.rs:1365 apps/disks/src/ui.rs:1634
 #: apps/disks/src/ui.rs:1906 apps/files/src/sorting.rs:45
-#: apps/files/src/ui/properties.rs:177 apps/files/src/ui/tab.rs:271
+#: apps/files/src/ui/properties.rs:177 apps/files/src/ui/tab.rs:283
 #: apps/settings/src/ui/bluetooth.rs:513 apps/settings/src/ui/network.rs:529
 #: apps/system-monitor/src/fs_view.rs:25
 msgid "Type"
@@ -5824,7 +5824,7 @@ msgstr "刷新扫描仪"
 msgid "Document"
 msgstr "文档"
 
-#: apps/document-scanner/src/shortcuts.rs:20 apps/text-editor/src/doc.rs:490
+#: apps/document-scanner/src/shortcuts.rs:20 apps/text-editor/src/doc.rs:525
 msgid "New Document"
 msgstr "新建文档"
 
@@ -6082,7 +6082,7 @@ msgstr "未保存的文档将永久丢失。"
 #: apps/document-scanner/src/ui.rs:1266
 #: apps/screenshot/src/annotate/window.rs:440
 #: apps/screenshot/src/annotate/window.rs:1668
-#: apps/text-editor/src/window.rs:142 apps/text-editor/src/window.rs:982
+#: apps/text-editor/src/window.rs:150 apps/text-editor/src/window.rs:1023
 msgid "_Save"
 msgstr "保存(_S)"
 
@@ -6498,18 +6498,18 @@ msgstr "查找和选择"
 #: apps/document-viewer/src/shortcuts.rs:20 apps/terminal/src/shortcuts.rs:37
 #: apps/terminal/src/shortcuts.rs:39 apps/terminal/src/window.rs:325
 #: apps/terminal/src/window.rs:443 apps/terminal/src/window.rs:446
-#: apps/text-editor/src/doc.rs:164 apps/text-editor/src/doc.rs:168
+#: apps/text-editor/src/doc.rs:194 apps/text-editor/src/doc.rs:198
 #: apps/text-editor/src/shortcuts.rs:46 apps/web/src/shortcuts.rs:48
 msgid "Find"
 msgstr "查找"
 
-#: apps/document-viewer/src/shortcuts.rs:21 apps/text-editor/src/doc.rs:173
+#: apps/document-viewer/src/shortcuts.rs:21 apps/text-editor/src/doc.rs:203
 #: apps/text-editor/src/shortcuts.rs:48 apps/web/src/shortcuts.rs:49
 #: apps/web/src/window.rs:557
 msgid "Next Match"
 msgstr "下一个匹配项"
 
-#: apps/document-viewer/src/shortcuts.rs:22 apps/text-editor/src/doc.rs:172
+#: apps/document-viewer/src/shortcuts.rs:22 apps/text-editor/src/doc.rs:202
 #: apps/text-editor/src/shortcuts.rs:49 apps/web/src/shortcuts.rs:50
 #: apps/web/src/window.rs:556
 msgid "Previous Match"
@@ -6594,7 +6594,7 @@ msgid "Current Page"
 msgstr "当前页"
 
 #: apps/document-viewer/src/ui.rs:283 apps/files/src/ui/window.rs:225
-#: apps/text-editor/src/window.rs:48 apps/web/src/window.rs:234
+#: apps/text-editor/src/window.rs:51 apps/web/src/window.rs:234
 msgid "New _Window"
 msgstr "新建窗口(_W)"
 
@@ -6650,7 +6650,7 @@ msgstr "缩放级别"
 #: apps/document-viewer/src/ui.rs:364
 #: apps/screenshot/src/annotate/shortcuts.rs:72
 #: apps/settings/src/ui/access.rs:100 apps/settings/src/ui/access.rs:450
-#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:65
 msgid "Zoom"
 msgstr "缩放"
 
@@ -6662,7 +6662,7 @@ msgstr "打开文档"
 msgid "Drag and drop a PDF here, or choose one"
 msgstr "将 PDF 拖放到此处，或选择一个文档"
 
-#: apps/document-viewer/src/ui.rs:399 apps/text-editor/src/window.rs:136
+#: apps/document-viewer/src/ui.rs:399 apps/text-editor/src/window.rs:144
 msgid "Recent Documents"
 msgstr "最近的文档"
 
@@ -6742,7 +6742,7 @@ msgid "No results found"
 msgstr "未找到结果"
 
 #: apps/document-viewer/src/ui.rs:1645 apps/settings/src/ui/picker.rs:35
-#: apps/text-editor/src/doc.rs:869 apps/web/src/window.rs:2386
+#: apps/text-editor/src/doc.rs:1034 apps/web/src/window.rs:2386
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} 个结果"
@@ -7064,13 +7064,13 @@ msgid "Recent"
 msgstr "最近使用"
 
 #: apps/files/src/pathbar.rs:110 apps/files/src/ui/sidebar.rs:122
-#: apps/files/src/ui/tab.rs:1479 apps/settings/src/bluez.rs:235
+#: apps/files/src/ui/tab.rs:1528 apps/settings/src/bluez.rs:235
 #: apps/settings/src/panels.rs:64 apps/system-monitor/src/res_view.rs:385
 msgid "Network"
 msgstr "网络"
 
 #: apps/files/src/pathbar.rs:111 apps/files/src/ui/properties.rs:95
-#: apps/files/src/ui/sidebar.rs:87 apps/files/src/ui/tab.rs:135
+#: apps/files/src/ui/sidebar.rs:87 apps/files/src/ui/tab.rs:145
 #: apps/files/src/ui/window.rs:759
 msgid "Starred"
 msgstr "已星标"
@@ -7184,7 +7184,7 @@ msgstr "全部保留(_B)"
 msgid "_Merge"
 msgstr "合并(_M)"
 
-#: apps/files/src/ui/dialogs.rs:333 apps/text-editor/src/doc.rs:209
+#: apps/files/src/ui/dialogs.rs:333 apps/text-editor/src/doc.rs:239
 msgid "_Replace"
 msgstr "替换(_R)"
 
@@ -7523,7 +7523,7 @@ msgstr "窗口和标签页"
 
 #: apps/files/src/ui/shortcuts.rs:14 apps/terminal/src/shortcuts.rs:13
 #: apps/terminal/src/window.rs:275 apps/terminal/src/window.rs:278
-#: apps/text-editor/src/shortcuts.rs:13 apps/text-editor/src/window.rs:141
+#: apps/text-editor/src/shortcuts.rs:13 apps/text-editor/src/window.rs:149
 #: apps/web/src/overview.rs:91 apps/web/src/shortcuts.rs:10
 #: apps/web/src/tab.rs:359
 msgid "New Tab"
@@ -7600,7 +7600,7 @@ msgstr "编辑"
 msgid "Invert Selection"
 msgstr "反向选择"
 
-#: apps/files/src/ui/shortcuts.rs:71 apps/files/src/ui/tab.rs:169
+#: apps/files/src/ui/shortcuts.rs:71 apps/files/src/ui/tab.rs:179
 msgid "Cut"
 msgstr "剪切"
 
@@ -7682,80 +7682,80 @@ msgstr "无法更改星标：{}"
 msgid "Folder"
 msgstr "文件夹"
 
-#: apps/files/src/ui/tab.rs:312
+#: apps/files/src/ui/tab.rs:324
 msgid "_Try Again"
 msgstr "重试(_T)"
 
-#: apps/files/src/ui/tab.rs:322
+#: apps/files/src/ui/tab.rs:334
 msgid "Loading folder"
 msgstr "正在加载文件夹"
 
-#: apps/files/src/ui/tab.rs:1114
+#: apps/files/src/ui/tab.rs:1163
 msgid "Unable to access location: {}"
 msgstr "无法访问位置：{}"
 
-#: apps/files/src/ui/tab.rs:1147
+#: apps/files/src/ui/tab.rs:1196
 msgid "Unable to Open Folder"
 msgstr "无法打开文件夹"
 
-#: apps/files/src/ui/tab.rs:1155
+#: apps/files/src/ui/tab.rs:1204
 msgid "Unable to open folder: {}"
 msgstr "无法打开文件夹：{}"
 
-#: apps/files/src/ui/tab.rs:1172
+#: apps/files/src/ui/tab.rs:1221
 msgid "Try a different search."
 msgstr "请尝试其他搜索。"
 
-#: apps/files/src/ui/tab.rs:1175
+#: apps/files/src/ui/tab.rs:1224
 msgid "Starred Files Unavailable"
 msgstr "星标文件不可用"
 
-#: apps/files/src/ui/tab.rs:1177
+#: apps/files/src/ui/tab.rs:1226
 msgid "The stars GNOME Files keeps could not be read."
 msgstr "无法读取 GNOME 文件保存的星标。"
 
-#: apps/files/src/ui/tab.rs:1180
+#: apps/files/src/ui/tab.rs:1229
 msgid "No Starred Files"
 msgstr "没有星标文件"
 
-#: apps/files/src/ui/tab.rs:1182
+#: apps/files/src/ui/tab.rs:1231
 msgid "Files and folders you star appear here."
 msgstr "您星标的文件和文件夹会显示在这里。"
 
-#: apps/files/src/ui/tab.rs:1185
+#: apps/files/src/ui/tab.rs:1234
 msgid "Trash is Empty"
 msgstr "回收站为空"
 
-#: apps/files/src/ui/tab.rs:1189
+#: apps/files/src/ui/tab.rs:1238
 msgid "Folder is Empty"
 msgstr "文件夹为空"
 
-#: apps/files/src/ui/tab.rs:1417
+#: apps/files/src/ui/tab.rs:1466
 msgid "Search finished: {n} item found"
 msgid_plural "Search finished: {n} items found"
 msgstr[0] "搜索完成：找到 {n} 个项目"
 
-#: apps/files/src/ui/tab.rs:1443
+#: apps/files/src/ui/tab.rs:1492
 msgid "On This Computer"
 msgstr "在本计算机上"
 
-#: apps/files/src/ui/tab.rs:1475
+#: apps/files/src/ui/tab.rs:1524
 msgid "Networks"
 msgstr "网络"
 
-#: apps/files/src/ui/tab.rs:1480
+#: apps/files/src/ui/tab.rs:1529
 msgid "Browse the local network"
 msgstr "浏览本地网络"
 
-#: apps/files/src/ui/tab.rs:1505
+#: apps/files/src/ui/tab.rs:1554
 msgid "Not mounted"
 msgstr "未挂载"
 
-#: apps/files/src/ui/tab.rs:1518
+#: apps/files/src/ui/tab.rs:1567
 msgid "Connect to Server"
 msgstr "连接到服务器"
 
-#: apps/files/src/ui/tab.rs:1522
+#: apps/files/src/ui/tab.rs:1571
 msgid "Server Address"
 msgstr "服务器地址"
 
@@ -7764,7 +7764,7 @@ msgid "Enter a location"
 msgstr "输入位置"
 
 #: apps/files/src/ui/window.rs:226 apps/terminal/src/window.rs:744
-#: apps/text-editor/src/window.rs:47
+#: apps/text-editor/src/window.rs:50
 msgid "New _Tab"
 msgstr "新建标签页(_T)"
 
@@ -8436,14 +8436,14 @@ msgstr "{}：没有 Mallard 页面"
 msgid "More Information"
 msgstr "更多信息"
 
-#: apps/help/src/sandbox.rs:182
+#: apps/help/src/sandbox.rs:27
 msgid ""
 "{app_name} shows help pages only inside WebKit’s sandbox, which needs "
 "unprivileged user namespaces."
 msgstr ""
 "{app_name} 仅在 WebKit 沙盒中显示帮助页面，而沙盒需要非特权用户命名空间。"
 
-#: apps/help/src/sandbox.rs:184 apps/web/src/sandbox.rs:184
+#: apps/help/src/sandbox.rs:29 apps/web/src/sandbox.rs:29
 msgid ""
 "This system’s AppArmor policy restricts them "
 "(kernel.apparmor_restrict_unprivileged_userns = 1). An AppArmor profile for "
@@ -8455,7 +8455,7 @@ msgstr ""
 "AppArmor 配置文件，但它不适用于此程序（{exe}）：请加载该配置文件，或将此路径"
 "添加到其中，然后重新启动 {app_name}。"
 
-#: apps/help/src/sandbox.rs:191 apps/web/src/sandbox.rs:191
+#: apps/help/src/sandbox.rs:36 apps/web/src/sandbox.rs:36
 msgid ""
 "This system’s AppArmor policy restricts them "
 "(kernel.apparmor_restrict_unprivileged_userns = 1), and no AppArmor profile "
@@ -8467,7 +8467,7 @@ msgstr ""
 "件为 {app_name} 授予该权限。请将下面的配置文件另存为文件，使用所示命令进行安"
 "装，然后重新启动 {app_name}。"
 
-#: apps/help/src/sandbox.rs:197 apps/web/src/sandbox.rs:197
+#: apps/help/src/sandbox.rs:42 apps/web/src/sandbox.rs:42
 msgid ""
 "They are disabled on this system (kernel.unprivileged_userns_clone or "
 "user.max_user_namespaces is 0). Ask your administrator to enable them, then "
@@ -8477,7 +8477,7 @@ msgstr ""
 "user.max_user_namespaces 为 0）。请让管理员启用它们，然后重新启动 "
 "{app_name}。"
 
-#: apps/help/src/sandbox.rs:202
+#: apps/help/src/sandbox.rs:47
 msgid ""
 "Creating one failed on this system, so help pages cannot be shown safely. "
 "Check your security policy (AppArmor, SELinux, seccomp), then start "
@@ -8487,51 +8487,52 @@ msgstr ""
 "略（AppArmor、SELinux、seccomp），然后重新启动 {app_name}。"
 
 #. Translators: two sentences of the sandbox explanation; swap them if your language needs it.
-#: apps/help/src/sandbox.rs:209 apps/web/src/sandbox.rs:209
+#: apps/help/src/sandbox.rs:54 apps/web/src/sandbox.rs:54
 msgid "{lead} {rest}"
 msgstr "{lead}{rest}"
 
-#: apps/help/src/sandbox.rs:236 apps/web/src/sandbox.rs:236
+#: apps/help/src/sandbox.rs:81 apps/web/src/sandbox.rs:81
 msgid "Copied"
 msgstr "已复制"
 
-#: apps/help/src/sandbox.rs:254
+#: apps/help/src/sandbox.rs:99
 msgid "Help Content Sandbox Unavailable"
 msgstr "帮助内容沙盒不可用"
 
-#: apps/help/src/sandbox.rs:269 apps/web/src/sandbox.rs:269
+#: apps/help/src/sandbox.rs:114 apps/web/src/sandbox.rs:114
 msgid "Profile ({binary}.apparmor)"
 msgstr "配置文件（{binary}.apparmor）"
 
-#: apps/help/src/sandbox.rs:275 apps/web/src/sandbox.rs:275
+#: apps/help/src/sandbox.rs:120 apps/web/src/sandbox.rs:120
 msgid "Show profile"
 msgstr "显示配置文件"
 
-#: apps/help/src/sandbox.rs:281 apps/web/src/sandbox.rs:281
+#: apps/help/src/sandbox.rs:126 apps/web/src/sandbox.rs:126
 msgid "Commands"
 msgstr "命令"
 
-#: apps/help/src/sandbox.rs:294 apps/web/src/sandbox.rs:294
+#: apps/help/src/sandbox.rs:139 apps/web/src/sandbox.rs:139
 msgid "Copy Profile"
 msgstr "复制配置文件"
 
-#: apps/help/src/sandbox.rs:296 apps/web/src/sandbox.rs:296
+#: apps/help/src/sandbox.rs:141 apps/web/src/sandbox.rs:141
 msgid "Copy Commands"
 msgstr "复制命令"
 
-#: apps/help/src/sandbox.rs:300 apps/web/src/sandbox.rs:300
+#: apps/help/src/sandbox.rs:145 apps/web/src/sandbox.rs:145
 msgid "_Quit"
 msgstr "退出(_Q)"
 
-#: apps/help/src/sandbox.rs:336 apps/web/src/sandbox.rs:338
+#: apps/help/src/sandbox.rs:181 apps/web/src/sandbox.rs:183
 msgid "The page used too much memory and was stopped."
 msgstr "页面占用内存过多，已被停止。"
 
-#: apps/help/src/sandbox.rs:338 apps/web/src/sandbox.rs:340
+#: apps/help/src/sandbox.rs:183 apps/text-editor/src/preview.rs:456
+#: apps/web/src/sandbox.rs:185
 msgid "The process showing this page stopped unexpectedly."
 msgstr "显示此页面的进程意外停止。"
 
-#: apps/help/src/sandbox.rs:342 apps/web/src/sandbox.rs:344
+#: apps/help/src/sandbox.rs:187 apps/web/src/sandbox.rs:189
 msgid "Page Crashed"
 msgstr "页面已崩溃"
 
@@ -8575,8 +8576,9 @@ msgstr "打开链接?"
 msgid "This help page wants to open “{uri}” in another application."
 msgstr "此帮助页面想要在另一个应用程序中打开“{uri}”。"
 
-#: apps/help/src/ui.rs:317 apps/text-editor/src/doc.rs:149
-#: apps/web/src/tab.rs:204 apps/web/src/window.rs:2404
+#: apps/help/src/ui.rs:317 apps/text-editor/src/doc.rs:179
+#: apps/text-editor/src/preview.rs:152 apps/web/src/tab.rs:204
+#: apps/web/src/window.rs:2404
 msgid "_Reload"
 msgstr "重新加载(_R)"
 
@@ -10848,7 +10850,7 @@ msgstr "完成标记、取消选择或关闭"
 
 #: apps/screenshot/src/annotate/shortcuts.rs:64
 #: apps/screenshot/src/annotate/window.rs:1591
-#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
+#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:788
 msgid "Save As"
 msgstr "另存为"
 
@@ -10916,7 +10918,7 @@ msgstr "线宽"
 msgid "Font Size"
 msgstr "字号"
 
-#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:49
+#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:52
 msgid "Save _As…"
 msgstr "另存为(_A)…"
 
@@ -10972,7 +10974,7 @@ msgid "Copied to the clipboard"
 msgstr "已复制到剪贴板"
 
 #: apps/screenshot/src/annotate/window.rs:1660
-#: apps/text-editor/src/window.rs:963
+#: apps/text-editor/src/window.rs:1004
 msgid "Save Changes?"
 msgstr "保存更改？"
 
@@ -17015,7 +17017,7 @@ msgstr "从查找栏查找上一个"
 msgid "Close Find Bar"
 msgstr "关闭查找栏"
 
-#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:65
 msgid "Ctrl + scroll"
 msgstr "Ctrl + 滚动"
 
@@ -17023,7 +17025,7 @@ msgstr "Ctrl + 滚动"
 msgid "A process"
 msgstr "某个进程"
 
-#: apps/terminal/src/window.rs:130 apps/text-editor/src/doc.rs:823
+#: apps/terminal/src/window.rs:130 apps/text-editor/src/doc.rs:988
 msgid "Invalid regular expression"
 msgstr "无效的正则表达式"
 
@@ -17096,7 +17098,7 @@ msgstr "打开链接(_O)"
 msgid "Copy _Link"
 msgstr "复制链接(_L)"
 
-#: apps/terminal/src/window.rs:743 apps/text-editor/src/window.rs:52
+#: apps/terminal/src/window.rs:743 apps/text-editor/src/window.rs:55
 #: apps/web/src/window.rs:207 apps/web/src/window.rs:248
 msgid "_Find…"
 msgstr "查找(_F)…"
@@ -17175,83 +17177,91 @@ msgstr "记事本"
 msgid "text"
 msgstr "文本"
 
-#: apps/text-editor/src/app.rs:202 apps/text-editor/src/window.rs:89
-#: apps/text-editor/src/window.rs:174 apps/text-editor/src/window.rs:844
-#: apps/text-editor/src/window.rs:846
+#: apps/text-editor/src/app.rs:203 apps/text-editor/src/window.rs:97
+#: apps/text-editor/src/window.rs:192 apps/text-editor/src/window.rs:881
+#: apps/text-editor/src/window.rs:883
 msgid "Text Editor"
 msgstr "文本编辑器"
 
-#: apps/text-editor/src/app.rs:203
+#: apps/text-editor/src/app.rs:204
 msgid "Edit text files"
 msgstr "编辑文本文件"
 
-#: apps/text-editor/src/app.rs:330
+#: apps/text-editor/src/app.rs:331
 msgid "Zoom {z}%"
 msgstr "缩放 {z}%"
 
-#: apps/text-editor/src/doc.rs:152
+#: apps/text-editor/src/doc.rs:182
 msgid "_Ignore"
 msgstr "忽略(_I)"
 
-#: apps/text-editor/src/doc.rs:175
+#: apps/text-editor/src/doc.rs:205
 msgid "_Case Sensitive"
 msgstr "区分大小写(_C)"
 
-#: apps/text-editor/src/doc.rs:176
+#: apps/text-editor/src/doc.rs:206
 msgid "Match _Whole Words Only"
 msgstr "仅匹配整个单词(_W)"
 
-#: apps/text-editor/src/doc.rs:177
+#: apps/text-editor/src/doc.rs:207
 msgid "_Regular Expression"
 msgstr "正则表达式(_R)"
 
-#: apps/text-editor/src/doc.rs:183
+#: apps/text-editor/src/doc.rs:213
 msgid "Search Options"
 msgstr "搜索选项"
 
-#: apps/text-editor/src/doc.rs:188 apps/text-editor/src/doc.rs:204
+#: apps/text-editor/src/doc.rs:218 apps/text-editor/src/doc.rs:234
 msgid "Replace"
 msgstr "替换"
 
-#: apps/text-editor/src/doc.rs:208
+#: apps/text-editor/src/doc.rs:238
 msgid "Replace With"
 msgstr "替换为"
 
-#: apps/text-editor/src/doc.rs:211
+#: apps/text-editor/src/doc.rs:241
 msgid "Replace _All"
 msgstr "全部替换(_A)"
 
-#: apps/text-editor/src/doc.rs:491
+#: apps/text-editor/src/doc.rs:526
 msgid "New Document {n}"
 msgstr "新文档 {n}"
 
-#: apps/text-editor/src/doc.rs:498
+#: apps/text-editor/src/doc.rs:533
 msgid "Draft"
 msgstr "草稿"
 
-#: apps/text-editor/src/doc.rs:865
+#: apps/text-editor/src/doc.rs:700
+msgid "“{}” is not a text file"
+msgstr "“{}”不是文本文件"
+
+#: apps/text-editor/src/doc.rs:705
+msgid "This link can’t be opened from the preview"
+msgstr "无法从预览中打开此链接"
+
+#: apps/text-editor/src/doc.rs:1030
 msgid "Invalid expression"
 msgstr "无效的表达式"
 
 #. Translators: the current search match, "3 of 12".
-#: apps/text-editor/src/doc.rs:868
+#: apps/text-editor/src/doc.rs:1033
 msgid "{current} of {n}"
 msgstr "{current} / {n}"
 
-#: apps/text-editor/src/doc.rs:961
+#: apps/text-editor/src/doc.rs:1126
 msgid "Replaced {n} occurrence"
 msgid_plural "Replaced {n} occurrences"
 msgstr[0] "已替换 {n} 处"
 
-#: apps/text-editor/src/doc.rs:1135
+#: apps/text-editor/src/doc.rs:1300
 msgid "The file has been deleted from disk. Saving will recreate it."
 msgstr "该文件已从磁盘中删除。保存将重新创建它。"
 
-#: apps/text-editor/src/doc.rs:1137
+#: apps/text-editor/src/doc.rs:1302
 msgid "The file has changed on disk."
 msgstr "该文件已在磁盘上更改。"
 
-#: apps/text-editor/src/doc.rs:1162
+#: apps/text-editor/src/doc.rs:1327
 msgid "Could not reload: {}"
 msgstr "无法重新加载：{}"
 
@@ -17342,6 +17352,38 @@ msgid ""
 "until the editor quits."
 msgstr "未安装 org.gnome.TextEditor 设置架构；更改仅在编辑器退出前有效。"
 
+#: apps/text-editor/src/preview.rs:149
+msgid "Pictures from the web are not shown"
+msgstr "未显示来自网络的图片"
+
+#: apps/text-editor/src/preview.rs:150
+msgid "_Show"
+msgstr "显示(_S)"
+
+#: apps/text-editor/src/preview.rs:305 apps/text-editor/src/preview.rs:317
+msgid "Preview Unavailable"
+msgstr "预览不可用"
+
+#: apps/text-editor/src/preview.rs:306
+msgid ""
+"The preview is shown only inside WebKit’s sandbox, which this system does "
+"not allow Text Editor to start. See if its AppArmor profile is installed and "
+"loaded."
+msgstr "预览只在 WebKit 沙盒中显示,而此系统不允许文本编辑器启动该沙盒。请检查其 AppArmor 配置文件是否已安装并加载。"
+
+#: apps/text-editor/src/preview.rs:318
+msgid "This document could not be shown."
+msgstr "无法显示此文档。"
+
+#: apps/text-editor/src/preview.rs:411 apps/text-editor/src/shortcuts.rs:64
+#: apps/text-editor/src/window.rs:189
+msgid "Markdown Preview"
+msgstr "Markdown 预览"
+
+#: apps/text-editor/src/preview.rs:455
+msgid "Preview Stopped"
+msgstr "预览已停止"
+
 #: apps/text-editor/src/shortcuts.rs:24
 msgid "Tabs"
 msgstr "标签页"
@@ -17354,8 +17396,8 @@ msgstr "缩进"
 msgid "Unindent"
 msgstr "取消缩进"
 
-#: apps/text-editor/src/shortcuts.rs:40 apps/text-editor/src/window.rs:202
-#: apps/text-editor/src/window.rs:222
+#: apps/text-editor/src/shortcuts.rs:40 apps/text-editor/src/window.rs:221
+#: apps/text-editor/src/window.rs:241
 msgid "Go to Line"
 msgstr "转到行"
 
@@ -17371,113 +17413,117 @@ msgstr "从查找栏转到下一个匹配项"
 msgid "Previous Match from the Find Bar"
 msgstr "从查找栏转到上一个匹配项"
 
-#: apps/text-editor/src/window.rs:39
+#: apps/text-editor/src/window.rs:42
 msgid "Unsaved Changes"
 msgstr "未保存的更改"
 
-#: apps/text-editor/src/window.rs:42
+#: apps/text-editor/src/window.rs:45
 msgid "Enter a line number, or line:column"
 msgstr "输入行号，或“行:列”"
 
-#: apps/text-editor/src/window.rs:53
+#: apps/text-editor/src/window.rs:56
 msgid "Find and _Replace…"
 msgstr "查找和替换(_R)…"
 
-#: apps/text-editor/src/window.rs:54
+#: apps/text-editor/src/window.rs:57
 msgid "_Go to Line…"
 msgstr "转到行(_G)…"
 
-#: apps/text-editor/src/window.rs:68
+#: apps/text-editor/src/window.rs:60
+msgid "Markdown Pre_view"
+msgstr "Markdown 预览(_V)"
+
+#: apps/text-editor/src/window.rs:76
 msgid "_About Text Editor"
 msgstr "关于文本编辑器(_A)"
 
-#: apps/text-editor/src/window.rs:81
+#: apps/text-editor/src/window.rs:89
 msgid "Line Ending"
 msgstr "行尾"
 
-#: apps/text-editor/src/window.rs:103
+#: apps/text-editor/src/window.rs:111
 msgid "Search documents"
 msgstr "搜索文档"
 
-#: apps/text-editor/src/window.rs:105
+#: apps/text-editor/src/window.rs:113
 msgid "Search Recent Documents"
 msgstr "搜索最近的文档"
 
-#: apps/text-editor/src/window.rs:110
+#: apps/text-editor/src/window.rs:118
 msgid "No Recent Documents"
 msgstr "没有最近的文档"
 
-#: apps/text-editor/src/window.rs:123
+#: apps/text-editor/src/window.rs:131
 msgid "_Browse Files…"
 msgstr "浏览文件(_B)…"
 
-#: apps/text-editor/src/window.rs:197
+#: apps/text-editor/src/window.rs:216
 msgid "Line or Line:Column"
 msgstr "行或“行:列”"
 
-#: apps/text-editor/src/window.rs:220
+#: apps/text-editor/src/window.rs:239
 msgid "Ln 1, Col 1"
 msgstr "第 1 行，第 1 列"
 
-#: apps/text-editor/src/window.rs:229
+#: apps/text-editor/src/window.rs:248
 msgid "Encoding and Line Ending"
 msgstr "编码和行尾"
 
-#: apps/text-editor/src/window.rs:697
+#: apps/text-editor/src/window.rs:734
 msgid "Could not open “{name}”: {error}"
 msgstr "无法打开“{name}”：{error}"
 
-#: apps/text-editor/src/window.rs:727
+#: apps/text-editor/src/window.rs:764
 msgid "Open Files"
 msgstr "打开文件"
 
-#: apps/text-editor/src/window.rs:780
+#: apps/text-editor/src/window.rs:817
 msgid ""
 "The document could not be saved in its original encoding and was saved as "
 "UTF-8"
 msgstr "无法以原始编码保存该文档，已保存为 UTF-8"
 
-#: apps/text-editor/src/window.rs:787
+#: apps/text-editor/src/window.rs:824
 msgid "Could not save “{}”: {}"
 msgstr "无法保存“{}”：{}"
 
-#: apps/text-editor/src/window.rs:832
+#: apps/text-editor/src/window.rs:869
 msgid "{} ({}) — Text Editor"
 msgstr "{}（{}）— 文本编辑器"
 
-#: apps/text-editor/src/window.rs:840
+#: apps/text-editor/src/window.rs:877
 msgid "{} — Text Editor"
 msgstr "{} — 文本编辑器"
 
-#: apps/text-editor/src/window.rs:855
+#: apps/text-editor/src/window.rs:892
 msgid "Spaces: {}"
 msgstr "空格：{}"
 
-#: apps/text-editor/src/window.rs:857
+#: apps/text-editor/src/window.rs:894
 msgid "Tab Width: {}"
 msgstr "制表符宽度：{}"
 
-#: apps/text-editor/src/window.rs:864
+#: apps/text-editor/src/window.rs:901
 msgid "Reset Zoom, now {zoom}"
 msgstr "重置缩放，当前为 {zoom}"
 
-#: apps/text-editor/src/window.rs:869
+#: apps/text-editor/src/window.rs:910
 msgid "Ln {l}, Col {c}"
 msgstr "第 {l} 行，第 {c} 列"
 
-#: apps/text-editor/src/window.rs:871
+#: apps/text-editor/src/window.rs:912
 msgid " (BOM)"
 msgstr " (BOM)"
 
-#: apps/text-editor/src/window.rs:957
+#: apps/text-editor/src/window.rs:998
 msgid "Save Changes to “{}”?"
 msgstr "保存对“{}”的更改？"
 
-#: apps/text-editor/src/window.rs:958
+#: apps/text-editor/src/window.rs:999
 msgid "Unsaved changes will be permanently lost."
 msgstr "未保存的更改将永久丢失。"
 
-#: apps/text-editor/src/window.rs:964
+#: apps/text-editor/src/window.rs:1005
 msgid ""
 "These documents have unsaved changes:\n"
 "{documents}\n"
@@ -17487,11 +17533,11 @@ msgstr ""
 "{documents}\n"
 "未保存的更改将永久丢失。"
 
-#: apps/text-editor/src/window.rs:977
+#: apps/text-editor/src/window.rs:1018
 msgid "_Discard All"
 msgstr "全部放弃(_D)"
 
-#: apps/text-editor/src/window.rs:982
+#: apps/text-editor/src/window.rs:1023
 msgid "_Save All"
 msgstr "全部保存(_S)"
 
@@ -18902,14 +18948,14 @@ msgstr "{host} 想要使用您的麦克风"
 msgid "{host} wants to use additional permissions"
 msgstr "{host} 想要使用其他权限"
 
-#: apps/web/src/sandbox.rs:182
+#: apps/web/src/sandbox.rs:27
 msgid ""
 "{app_name} shows web content only inside WebKit’s sandbox, which needs "
 "unprivileged user namespaces."
 msgstr ""
 "{app_name} 仅在 WebKit 沙盒中显示网页内容，而沙盒需要非特权用户命名空间。"
 
-#: apps/web/src/sandbox.rs:202
+#: apps/web/src/sandbox.rs:47
 msgid ""
 "Creating one failed on this system, so web content cannot be shown safely. "
 "Check your security policy (AppArmor, SELinux, seccomp), then start "
@@ -18918,7 +18964,7 @@ msgstr ""
 "在此系统上创建用户命名空间失败，因此无法安全地显示网页内容。请检查您的安全策"
 "略（AppArmor、SELinux、seccomp），然后重新启动 {app_name}。"
 
-#: apps/web/src/sandbox.rs:254
+#: apps/web/src/sandbox.rs:99
 msgid "Web Content Sandbox Unavailable"
 msgstr "网页内容沙盒不可用"
 

@@ -13,3 +13,4 @@ adw.workspace = true
 glib.workspace = true
 gio.workspace = true
 gettext-rs = { version = "=0.8.0", features = ["gettext-system"] }
+libc = "0.2"

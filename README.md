@@ -124,7 +124,7 @@ development packages. `.github/workflows/ci.yml` lists the Ubuntu names.
   - Tour's and Clocks' autostart entries in `/etc/xdg/autostart`;
   - each app's icon (`org.helixdesktop.<App>.svg`) in
     `/usr/share/icons/hicolor/scalable/apps`;
-  - the Web and Help AppArmor profiles in `/etc/apparmor.d`.
+  - the Web, Help and Text Editor AppArmor profiles in `/etc/apparmor.d`.
 
   Helix's copies of the GNOME app schemas go in
   `/usr/share/helix-apps/schemas`, not the global schema directory, so

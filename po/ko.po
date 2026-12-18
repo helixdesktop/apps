@@ -229,7 +229,7 @@ msgstr "음소거 또는 음소거 해제"
 #: apps/settings/src/ui/netedit.rs:232 apps/settings/src/ui/power.rs:154
 #: apps/settings/src/ui/shortcuts.rs:16 apps/system-monitor/src/shortcuts.rs:25
 #: apps/system-monitor/src/ui.rs:510 apps/terminal/src/prefs_dialog.rs:18
-#: apps/terminal/src/shortcuts.rs:60 apps/text-editor/src/shortcuts.rs:68
+#: apps/terminal/src/shortcuts.rs:60 apps/text-editor/src/shortcuts.rs:69
 #: apps/video-player/src/ui.rs:173 apps/weather/src/ui.rs:1858
 #: apps/web/src/dialogs.rs:45 apps/web/src/shortcuts.rs:74
 #: crates/helix-app-common/src/shortcuts.rs:40
@@ -247,7 +247,7 @@ msgstr "파일 열기"
 #: apps/help/src/shortcuts.rs:52 apps/maps/src/shortcuts.rs:14
 #: apps/music/src/shortcuts.rs:41 apps/settings/src/ui/shortcuts.rs:18
 #: apps/system-monitor/src/shortcuts.rs:33 apps/terminal/src/shortcuts.rs:63
-#: apps/text-editor/src/shortcuts.rs:71 apps/video-player/src/ui.rs:177
+#: apps/text-editor/src/shortcuts.rs:72 apps/video-player/src/ui.rs:177
 #: apps/weather/src/ui.rs:1863 apps/web/src/shortcuts.rs:77
 #: crates/helix-app-common/src/shortcuts.rs:42
 msgid "Keyboard Shortcuts"
@@ -285,7 +285,7 @@ msgstr "끝내기"
 msgid "Open"
 msgstr "열기"
 
-#: apps/audio-player/src/ui.rs:219 apps/text-editor/src/window.rs:135
+#: apps/audio-player/src/ui.rs:219 apps/text-editor/src/window.rs:143
 msgid "Open a File"
 msgstr "파일 열기"
 
@@ -321,8 +321,8 @@ msgstr "오디오 플레이어 정보(_A)"
 #: apps/screenshot/src/annotate/window.rs:437 apps/settings/src/ui/mod.rs:220
 #: apps/settings/src/ui/mod.rs:222 apps/system-monitor/src/ui.rs:260
 #: apps/system-monitor/src/ui.rs:262 apps/terminal/src/window.rs:301
-#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:149
-#: apps/text-editor/src/window.rs:151 apps/tour/src/ui.rs:330
+#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:157
+#: apps/text-editor/src/window.rs:159 apps/tour/src/ui.rs:330
 #: apps/tour/src/ui.rs:332 apps/video-player/src/ui.rs:321
 #: apps/video-player/src/ui.rs:325 apps/weather/src/ui.rs:302
 #: apps/weather/src/ui.rs:304 apps/web/src/window.rs:435
@@ -1033,7 +1033,7 @@ msgstr "프로그래밍 모드"
 #: apps/music/src/shortcuts.rs:40 apps/system-monitor/src/shortcuts.rs:32
 #: apps/system-monitor/src/ui.rs:472 apps/terminal/src/prefs_dialog.rs:15
 #: apps/terminal/src/shortcuts.rs:62 apps/text-editor/src/prefs.rs:54
-#: apps/text-editor/src/shortcuts.rs:70 apps/web/src/dialogs.rs:40
+#: apps/text-editor/src/shortcuts.rs:71 apps/web/src/dialogs.rs:40
 #: apps/web/src/shortcuts.rs:76
 msgid "Preferences"
 msgstr "기본 설정"
@@ -1066,7 +1066,7 @@ msgstr "기록 지우기(_C)"
 #: apps/document-scanner/src/ui.rs:174 apps/document-scanner/src/ui.rs:190
 #: apps/files/src/ui/window.rs:232 apps/maps/src/ui.rs:485
 #: apps/music/src/ui.rs:467 apps/system-monitor/src/ui.rs:247
-#: apps/terminal/src/window.rs:295 apps/text-editor/src/window.rs:63
+#: apps/terminal/src/window.rs:295 apps/text-editor/src/window.rs:71
 #: apps/web/src/window.rs:263
 msgid "_Preferences"
 msgstr "기본 설정(_P)"
@@ -1141,7 +1141,7 @@ msgstr "계산(_A)"
 #: apps/settings/src/ui/printers.rs:606 apps/settings/src/ui/users.rs:642
 #: apps/settings/src/ui/wifi.rs:587 apps/system-monitor/src/dialogs.rs:142
 #: apps/system-monitor/src/dialogs.rs:290 apps/terminal/src/window.rs:1306
-#: apps/text-editor/src/window.rs:973 apps/web/src/app.rs:954
+#: apps/text-editor/src/window.rs:1014 apps/web/src/app.rs:954
 #: apps/web/src/dialogs.rs:426 apps/web/src/dialogs.rs:464
 #: apps/web/src/dialogs.rs:720 apps/web/src/dialogs.rs:941
 #: apps/web/src/dialogs.rs:1143 apps/web/src/tab.rs:1163
@@ -1393,14 +1393,14 @@ msgstr "취소"
 #: apps/calendar/src/editor.rs:467 apps/document-scanner/src/shortcuts.rs:21
 #: apps/document-scanner/src/ui.rs:323
 #: apps/screenshot/src/annotate/shortcuts.rs:63
-#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:144
-#: apps/text-editor/src/window.rs:181 apps/text-editor/src/window.rs:183
+#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:152
+#: apps/text-editor/src/window.rs:199 apps/text-editor/src/window.rs:201
 #: apps/web/src/tab.rs:196
 msgid "Save"
 msgstr "저장"
 
 #: apps/calendar/src/editor.rs:478 apps/maps/src/ui.rs:2237
-#: apps/maps/src/ui.rs:2341 apps/text-editor/src/doc.rs:190
+#: apps/maps/src/ui.rs:2341 apps/text-editor/src/doc.rs:220
 #: apps/tour/src/ui.rs:267
 msgid "Close"
 msgstr "닫기"
@@ -1653,7 +1653,7 @@ msgstr "{display} 표시"
 #: apps/calendar/src/manage.rs:297 apps/clocks/src/ui.rs:1460
 #: apps/contacts/src/editor.rs:302 apps/disk-usage/src/ui.rs:1005
 #: apps/disks/src/ui.rs:1640 apps/files/src/sorting.rs:43
-#: apps/files/src/ui/tab.rs:269 apps/settings/src/ui/netedit.rs:235
+#: apps/files/src/ui/tab.rs:281 apps/settings/src/ui/netedit.rs:235
 #: apps/settings/src/ui/users.rs:81
 msgid "Name"
 msgstr "이름"
@@ -1910,7 +1910,7 @@ msgstr "시간 커서 위치에 새 일정"
 #: apps/image-viewer/src/shortcuts.rs:42 apps/image-viewer/src/ui.rs:443
 #: apps/maps/src/shortcuts.rs:24 apps/screenshot/src/annotate/shortcuts.rs:67
 #: apps/terminal/src/shortcuts.rs:51 apps/terminal/src/window.rs:195
-#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:161
+#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:169
 #: apps/web/src/shortcuts.rs:62 apps/web/src/window.rs:417
 msgid "Zoom In"
 msgstr "확대"
@@ -1920,14 +1920,14 @@ msgstr "확대"
 #: apps/image-viewer/src/shortcuts.rs:45 apps/image-viewer/src/ui.rs:425
 #: apps/maps/src/shortcuts.rs:28 apps/screenshot/src/annotate/shortcuts.rs:70
 #: apps/terminal/src/shortcuts.rs:54 apps/terminal/src/window.rs:193
-#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:152
+#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:160
 #: apps/web/src/shortcuts.rs:66 apps/web/src/window.rs:416
 msgid "Zoom Out"
 msgstr "축소"
 
 #: apps/calendar/src/shortcuts.rs:47 apps/terminal/src/shortcuts.rs:55
 #: apps/terminal/src/window.rs:309 apps/text-editor/src/shortcuts.rs:63
-#: apps/text-editor/src/window.rs:157 apps/web/src/shortcuts.rs:69
+#: apps/text-editor/src/window.rs:165 apps/web/src/shortcuts.rs:69
 #: apps/web/src/window.rs:421 apps/web/src/window.rs:423
 msgid "Reset Zoom"
 msgstr "확대/축소 초기화"
@@ -1978,7 +1978,7 @@ msgstr "가져오기(_I)…"
 #: apps/calendar/src/ui.rs:291 apps/contacts/src/ui.rs:206
 #: apps/files/src/ui/window.rs:233 apps/maps/src/ui.rs:486
 #: apps/settings/src/ui/mod.rs:214 apps/terminal/src/window.rs:296
-#: apps/text-editor/src/window.rs:65 apps/web/src/window.rs:222
+#: apps/text-editor/src/window.rs:73 apps/web/src/window.rs:222
 #: apps/web/src/window.rs:265 crates/helix-app-common/src/shortcuts.rs:25
 msgid "_Keyboard Shortcuts"
 msgstr "키보드 바로 가기(_K)"
@@ -1996,7 +1996,7 @@ msgid "Search Events"
 msgstr "일정 검색"
 
 #: apps/calendar/src/ui.rs:371 apps/files/src/ui/dialogs.rs:539
-#: apps/files/src/ui/tab.rs:1170 apps/settings/src/ui/mod.rs:246
+#: apps/files/src/ui/tab.rs:1219 apps/settings/src/ui/mod.rs:246
 #: apps/settings/src/ui/picker.rs:115 apps/web/src/dialogs.rs:752
 #: apps/web/src/window.rs:2378
 msgid "No Results Found"
@@ -2386,7 +2386,7 @@ msgstr "카운트다운을 취소했습니다"
 
 #: apps/camera/src/ui.rs:859 apps/files/src/ui/dialogs.rs:565
 #: apps/files/src/ui/sidebar.rs:564 apps/files/src/ui/window.rs:1760
-#: apps/help/src/ui.rs:197 apps/text-editor/src/window.rs:131
+#: apps/help/src/ui.rs:197 apps/text-editor/src/window.rs:139
 msgid "_Open"
 msgstr "열기(_O)"
 
@@ -2589,8 +2589,8 @@ msgid "Character map and emoji picker"
 msgstr "문자표 및 이모지 선택기"
 
 #: apps/characters/src/ui.rs:199 apps/contacts/src/ui.rs:1102
-#: apps/files/src/ui/tab.rs:1415 apps/logs/src/ui.rs:719
-#: apps/text-editor/src/doc.rs:866
+#: apps/files/src/ui/tab.rs:1464 apps/logs/src/ui.rs:719
+#: apps/text-editor/src/doc.rs:1031
 msgid "No results"
 msgstr "결과 없음"
 
@@ -3817,7 +3817,7 @@ msgstr "이 연락처의 바뀐 사항을 저장하지 않았습니다."
 #: apps/contacts/src/ui.rs:1511 apps/document-scanner/src/ui.rs:1265
 #: apps/document-scanner/src/ui.rs:1379
 #: apps/screenshot/src/annotate/window.rs:1667
-#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:979
+#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:1020
 msgid "_Discard"
 msgstr "버리기(_D)"
 
@@ -3973,7 +3973,7 @@ msgid "storage"
 msgstr "저장소"
 
 #: apps/disk-usage/src/mounts.rs:155 apps/files/src/pathbar.rs:25
-#: apps/files/src/pathbar.rs:112 apps/files/src/ui/tab.rs:1469
+#: apps/files/src/pathbar.rs:112 apps/files/src/ui/tab.rs:1518
 #: apps/files/src/ui/window.rs:140 apps/settings/src/bluez.rs:229
 msgid "Computer"
 msgstr "컴퓨터"
@@ -4170,7 +4170,7 @@ msgstr[0] "항목 {n}개"
 
 #: apps/disk-usage/src/ui.rs:1006 apps/disks/src/ui.rs:358
 #: apps/disks/src/ui.rs:453 apps/files/src/sorting.rs:44
-#: apps/files/src/ui/properties.rs:185 apps/files/src/ui/tab.rs:270
+#: apps/files/src/ui/properties.rs:185 apps/files/src/ui/tab.rs:282
 #: apps/fonts/src/fontinfo.rs:314 apps/music/src/details.rs:137
 msgid "Size"
 msgstr "크기"
@@ -4183,7 +4183,7 @@ msgstr "내용"
 
 #: apps/disk-usage/src/ui.rs:1008 apps/document-viewer/src/dialogs.rs:104
 #: apps/files/src/sorting.rs:46 apps/files/src/ui/properties.rs:234
-#: apps/files/src/ui/tab.rs:272 apps/image-viewer/src/ui.rs:585
+#: apps/files/src/ui/tab.rs:284 apps/image-viewer/src/ui.rs:585
 msgid "Modified"
 msgstr "수정한 날짜"
 
@@ -5285,7 +5285,7 @@ msgstr "볼륨 이름"
 
 #: apps/disks/src/ui.rs:1365 apps/disks/src/ui.rs:1634
 #: apps/disks/src/ui.rs:1906 apps/files/src/sorting.rs:45
-#: apps/files/src/ui/properties.rs:177 apps/files/src/ui/tab.rs:271
+#: apps/files/src/ui/properties.rs:177 apps/files/src/ui/tab.rs:283
 #: apps/settings/src/ui/bluetooth.rs:513 apps/settings/src/ui/network.rs:529
 #: apps/system-monitor/src/fs_view.rs:25
 msgid "Type"
@@ -5850,7 +5850,7 @@ msgstr "스캐너 새로 고침"
 msgid "Document"
 msgstr "문서"
 
-#: apps/document-scanner/src/shortcuts.rs:20 apps/text-editor/src/doc.rs:490
+#: apps/document-scanner/src/shortcuts.rs:20 apps/text-editor/src/doc.rs:525
 msgid "New Document"
 msgstr "새 문서"
 
@@ -6110,7 +6110,7 @@ msgstr "저장하지 않은 문서는 영구히 사라집니다."
 #: apps/document-scanner/src/ui.rs:1266
 #: apps/screenshot/src/annotate/window.rs:440
 #: apps/screenshot/src/annotate/window.rs:1668
-#: apps/text-editor/src/window.rs:142 apps/text-editor/src/window.rs:982
+#: apps/text-editor/src/window.rs:150 apps/text-editor/src/window.rs:1023
 msgid "_Save"
 msgstr "저장(_S)"
 
@@ -6528,18 +6528,18 @@ msgstr "찾기 및 선택"
 #: apps/document-viewer/src/shortcuts.rs:20 apps/terminal/src/shortcuts.rs:37
 #: apps/terminal/src/shortcuts.rs:39 apps/terminal/src/window.rs:325
 #: apps/terminal/src/window.rs:443 apps/terminal/src/window.rs:446
-#: apps/text-editor/src/doc.rs:164 apps/text-editor/src/doc.rs:168
+#: apps/text-editor/src/doc.rs:194 apps/text-editor/src/doc.rs:198
 #: apps/text-editor/src/shortcuts.rs:46 apps/web/src/shortcuts.rs:48
 msgid "Find"
 msgstr "찾기"
 
-#: apps/document-viewer/src/shortcuts.rs:21 apps/text-editor/src/doc.rs:173
+#: apps/document-viewer/src/shortcuts.rs:21 apps/text-editor/src/doc.rs:203
 #: apps/text-editor/src/shortcuts.rs:48 apps/web/src/shortcuts.rs:49
 #: apps/web/src/window.rs:557
 msgid "Next Match"
 msgstr "다음 일치 항목"
 
-#: apps/document-viewer/src/shortcuts.rs:22 apps/text-editor/src/doc.rs:172
+#: apps/document-viewer/src/shortcuts.rs:22 apps/text-editor/src/doc.rs:202
 #: apps/text-editor/src/shortcuts.rs:49 apps/web/src/shortcuts.rs:50
 #: apps/web/src/window.rs:556
 msgid "Previous Match"
@@ -6624,7 +6624,7 @@ msgid "Current Page"
 msgstr "현재 페이지"
 
 #: apps/document-viewer/src/ui.rs:283 apps/files/src/ui/window.rs:225
-#: apps/text-editor/src/window.rs:48 apps/web/src/window.rs:234
+#: apps/text-editor/src/window.rs:51 apps/web/src/window.rs:234
 msgid "New _Window"
 msgstr "새 창(_W)"
 
@@ -6680,7 +6680,7 @@ msgstr "확대/축소 비율"
 #: apps/document-viewer/src/ui.rs:364
 #: apps/screenshot/src/annotate/shortcuts.rs:72
 #: apps/settings/src/ui/access.rs:100 apps/settings/src/ui/access.rs:450
-#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:65
 msgid "Zoom"
 msgstr "확대/축소"
 
@@ -6692,7 +6692,7 @@ msgstr "문서 열기"
 msgid "Drag and drop a PDF here, or choose one"
 msgstr "여기에 PDF를 끌어다 놓거나 선택하십시오"
 
-#: apps/document-viewer/src/ui.rs:399 apps/text-editor/src/window.rs:136
+#: apps/document-viewer/src/ui.rs:399 apps/text-editor/src/window.rs:144
 msgid "Recent Documents"
 msgstr "최근 문서"
 
@@ -6772,7 +6772,7 @@ msgid "No results found"
 msgstr "결과 없음"
 
 #: apps/document-viewer/src/ui.rs:1645 apps/settings/src/ui/picker.rs:35
-#: apps/text-editor/src/doc.rs:869 apps/web/src/window.rs:2386
+#: apps/text-editor/src/doc.rs:1034 apps/web/src/window.rs:2386
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "결과 {n}개"
@@ -7107,13 +7107,13 @@ msgid "Recent"
 msgstr "최근"
 
 #: apps/files/src/pathbar.rs:110 apps/files/src/ui/sidebar.rs:122
-#: apps/files/src/ui/tab.rs:1479 apps/settings/src/bluez.rs:235
+#: apps/files/src/ui/tab.rs:1528 apps/settings/src/bluez.rs:235
 #: apps/settings/src/panels.rs:64 apps/system-monitor/src/res_view.rs:385
 msgid "Network"
 msgstr "네트워크"
 
 #: apps/files/src/pathbar.rs:111 apps/files/src/ui/properties.rs:95
-#: apps/files/src/ui/sidebar.rs:87 apps/files/src/ui/tab.rs:135
+#: apps/files/src/ui/sidebar.rs:87 apps/files/src/ui/tab.rs:145
 #: apps/files/src/ui/window.rs:759
 msgid "Starred"
 msgstr "별표"
@@ -7229,7 +7229,7 @@ msgstr "둘 다 유지(_B)"
 msgid "_Merge"
 msgstr "병합(_M)"
 
-#: apps/files/src/ui/dialogs.rs:333 apps/text-editor/src/doc.rs:209
+#: apps/files/src/ui/dialogs.rs:333 apps/text-editor/src/doc.rs:239
 msgid "_Replace"
 msgstr "바꾸기(_R)"
 
@@ -7568,7 +7568,7 @@ msgstr "창 및 탭"
 
 #: apps/files/src/ui/shortcuts.rs:14 apps/terminal/src/shortcuts.rs:13
 #: apps/terminal/src/window.rs:275 apps/terminal/src/window.rs:278
-#: apps/text-editor/src/shortcuts.rs:13 apps/text-editor/src/window.rs:141
+#: apps/text-editor/src/shortcuts.rs:13 apps/text-editor/src/window.rs:149
 #: apps/web/src/overview.rs:91 apps/web/src/shortcuts.rs:10
 #: apps/web/src/tab.rs:359
 msgid "New Tab"
@@ -7645,7 +7645,7 @@ msgstr "편집"
 msgid "Invert Selection"
 msgstr "선택 반전"
 
-#: apps/files/src/ui/shortcuts.rs:71 apps/files/src/ui/tab.rs:169
+#: apps/files/src/ui/shortcuts.rs:71 apps/files/src/ui/tab.rs:179
 msgid "Cut"
 msgstr "잘라내기"
 
@@ -7727,80 +7727,80 @@ msgstr "별표를 변경할 수 없습니다: {}"
 msgid "Folder"
 msgstr "폴더"
 
-#: apps/files/src/ui/tab.rs:312
+#: apps/files/src/ui/tab.rs:324
 msgid "_Try Again"
 msgstr "다시 시도(_T)"
 
-#: apps/files/src/ui/tab.rs:322
+#: apps/files/src/ui/tab.rs:334
 msgid "Loading folder"
 msgstr "폴더 불러오는 중"
 
-#: apps/files/src/ui/tab.rs:1114
+#: apps/files/src/ui/tab.rs:1163
 msgid "Unable to access location: {}"
 msgstr "위치에 접근할 수 없습니다: {}"
 
-#: apps/files/src/ui/tab.rs:1147
+#: apps/files/src/ui/tab.rs:1196
 msgid "Unable to Open Folder"
 msgstr "폴더를 열 수 없습니다"
 
-#: apps/files/src/ui/tab.rs:1155
+#: apps/files/src/ui/tab.rs:1204
 msgid "Unable to open folder: {}"
 msgstr "폴더를 열 수 없습니다: {}"
 
-#: apps/files/src/ui/tab.rs:1172
+#: apps/files/src/ui/tab.rs:1221
 msgid "Try a different search."
 msgstr "다른 검색어를 사용해 보십시오."
 
-#: apps/files/src/ui/tab.rs:1175
+#: apps/files/src/ui/tab.rs:1224
 msgid "Starred Files Unavailable"
 msgstr "별표 파일을 사용할 수 없음"
 
-#: apps/files/src/ui/tab.rs:1177
+#: apps/files/src/ui/tab.rs:1226
 msgid "The stars GNOME Files keeps could not be read."
 msgstr "그놈 파일이 저장한 별표를 읽을 수 없습니다."
 
-#: apps/files/src/ui/tab.rs:1180
+#: apps/files/src/ui/tab.rs:1229
 msgid "No Starred Files"
 msgstr "별표 파일 없음"
 
-#: apps/files/src/ui/tab.rs:1182
+#: apps/files/src/ui/tab.rs:1231
 msgid "Files and folders you star appear here."
 msgstr "별표 표시한 파일과 폴더가 여기에 나타납니다."
 
-#: apps/files/src/ui/tab.rs:1185
+#: apps/files/src/ui/tab.rs:1234
 msgid "Trash is Empty"
 msgstr "휴지통이 비어 있습니다"
 
-#: apps/files/src/ui/tab.rs:1189
+#: apps/files/src/ui/tab.rs:1238
 msgid "Folder is Empty"
 msgstr "폴더가 비어 있습니다"
 
-#: apps/files/src/ui/tab.rs:1417
+#: apps/files/src/ui/tab.rs:1466
 msgid "Search finished: {n} item found"
 msgid_plural "Search finished: {n} items found"
 msgstr[0] "검색 완료: 항목 {n}개를 찾았습니다"
 
-#: apps/files/src/ui/tab.rs:1443
+#: apps/files/src/ui/tab.rs:1492
 msgid "On This Computer"
 msgstr "이 컴퓨터"
 
-#: apps/files/src/ui/tab.rs:1475
+#: apps/files/src/ui/tab.rs:1524
 msgid "Networks"
 msgstr "네트워크"
 
-#: apps/files/src/ui/tab.rs:1480
+#: apps/files/src/ui/tab.rs:1529
 msgid "Browse the local network"
 msgstr "로컬 네트워크 찾아보기"
 
-#: apps/files/src/ui/tab.rs:1505
+#: apps/files/src/ui/tab.rs:1554
 msgid "Not mounted"
 msgstr "마운트 안 됨"
 
-#: apps/files/src/ui/tab.rs:1518
+#: apps/files/src/ui/tab.rs:1567
 msgid "Connect to Server"
 msgstr "서버에 연결"
 
-#: apps/files/src/ui/tab.rs:1522
+#: apps/files/src/ui/tab.rs:1571
 msgid "Server Address"
 msgstr "서버 주소"
 
@@ -7809,7 +7809,7 @@ msgid "Enter a location"
 msgstr "위치를 입력하십시오"
 
 #: apps/files/src/ui/window.rs:226 apps/terminal/src/window.rs:744
-#: apps/text-editor/src/window.rs:47
+#: apps/text-editor/src/window.rs:50
 msgid "New _Tab"
 msgstr "새 탭(_T)"
 
@@ -8483,7 +8483,7 @@ msgstr "{}: Mallard 페이지가 없습니다"
 msgid "More Information"
 msgstr "추가 정보"
 
-#: apps/help/src/sandbox.rs:182
+#: apps/help/src/sandbox.rs:27
 msgid ""
 "{app_name} shows help pages only inside WebKit’s sandbox, which needs "
 "unprivileged user namespaces."
@@ -8491,7 +8491,7 @@ msgstr ""
 "{app_name}은(는) 도움말 페이지를 WebKit 샌드박스 안에서만 표시하며, 이를 위해"
 "서는 비특권 사용자 네임스페이스가 필요합니다."
 
-#: apps/help/src/sandbox.rs:184 apps/web/src/sandbox.rs:184
+#: apps/help/src/sandbox.rs:29 apps/web/src/sandbox.rs:29
 msgid ""
 "This system’s AppArmor policy restricts them "
 "(kernel.apparmor_restrict_unprivileged_userns = 1). An AppArmor profile for "
@@ -8503,7 +8503,7 @@ msgstr ""
 "로필이 설치되어 있지만 이 프로그램({exe})에는 적용되지 않습니다. 프로필을 불"
 "러오거나 이 경로를 프로필에 추가한 다음 {app_name}을(를) 다시 시작하십시오."
 
-#: apps/help/src/sandbox.rs:191 apps/web/src/sandbox.rs:191
+#: apps/help/src/sandbox.rs:36 apps/web/src/sandbox.rs:36
 msgid ""
 "This system’s AppArmor policy restricts them "
 "(kernel.apparmor_restrict_unprivileged_userns = 1), and no AppArmor profile "
@@ -8515,7 +8515,7 @@ msgstr ""
 "는 AppArmor 프로필이 없습니다. 아래 프로필을 파일로 저장하고 표시된 명령으로 "
 "설치한 다음 {app_name}을(를) 다시 시작하십시오."
 
-#: apps/help/src/sandbox.rs:197 apps/web/src/sandbox.rs:197
+#: apps/help/src/sandbox.rs:42 apps/web/src/sandbox.rs:42
 msgid ""
 "They are disabled on this system (kernel.unprivileged_userns_clone or "
 "user.max_user_namespaces is 0). Ask your administrator to enable them, then "
@@ -8525,7 +8525,7 @@ msgstr ""
 "(kernel.unprivileged_userns_clone 또는 user.max_user_namespaces가 0). 관리자"
 "에게 사용하도록 설정해 달라고 요청한 다음 {app_name}을(를) 다시 시작하십시오."
 
-#: apps/help/src/sandbox.rs:202
+#: apps/help/src/sandbox.rs:47
 msgid ""
 "Creating one failed on this system, so help pages cannot be shown safely. "
 "Check your security policy (AppArmor, SELinux, seccomp), then start "
@@ -8536,51 +8536,52 @@ msgstr ""
 "{app_name}을(를) 다시 시작하십시오."
 
 #. Translators: two sentences of the sandbox explanation; swap them if your language needs it.
-#: apps/help/src/sandbox.rs:209 apps/web/src/sandbox.rs:209
+#: apps/help/src/sandbox.rs:54 apps/web/src/sandbox.rs:54
 msgid "{lead} {rest}"
 msgstr "{lead} {rest}"
 
-#: apps/help/src/sandbox.rs:236 apps/web/src/sandbox.rs:236
+#: apps/help/src/sandbox.rs:81 apps/web/src/sandbox.rs:81
 msgid "Copied"
 msgstr "복사했습니다"
 
-#: apps/help/src/sandbox.rs:254
+#: apps/help/src/sandbox.rs:99
 msgid "Help Content Sandbox Unavailable"
 msgstr "도움말 콘텐츠 샌드박스를 사용할 수 없습니다"
 
-#: apps/help/src/sandbox.rs:269 apps/web/src/sandbox.rs:269
+#: apps/help/src/sandbox.rs:114 apps/web/src/sandbox.rs:114
 msgid "Profile ({binary}.apparmor)"
 msgstr "프로필({binary}.apparmor)"
 
-#: apps/help/src/sandbox.rs:275 apps/web/src/sandbox.rs:275
+#: apps/help/src/sandbox.rs:120 apps/web/src/sandbox.rs:120
 msgid "Show profile"
 msgstr "프로필 보기"
 
-#: apps/help/src/sandbox.rs:281 apps/web/src/sandbox.rs:281
+#: apps/help/src/sandbox.rs:126 apps/web/src/sandbox.rs:126
 msgid "Commands"
 msgstr "명령"
 
-#: apps/help/src/sandbox.rs:294 apps/web/src/sandbox.rs:294
+#: apps/help/src/sandbox.rs:139 apps/web/src/sandbox.rs:139
 msgid "Copy Profile"
 msgstr "프로필 복사"
 
-#: apps/help/src/sandbox.rs:296 apps/web/src/sandbox.rs:296
+#: apps/help/src/sandbox.rs:141 apps/web/src/sandbox.rs:141
 msgid "Copy Commands"
 msgstr "명령 복사"
 
-#: apps/help/src/sandbox.rs:300 apps/web/src/sandbox.rs:300
+#: apps/help/src/sandbox.rs:145 apps/web/src/sandbox.rs:145
 msgid "_Quit"
 msgstr "끝내기(_Q)"
 
-#: apps/help/src/sandbox.rs:336 apps/web/src/sandbox.rs:338
+#: apps/help/src/sandbox.rs:181 apps/web/src/sandbox.rs:183
 msgid "The page used too much memory and was stopped."
 msgstr "페이지가 메모리를 너무 많이 사용하여 중지되었습니다."
 
-#: apps/help/src/sandbox.rs:338 apps/web/src/sandbox.rs:340
+#: apps/help/src/sandbox.rs:183 apps/text-editor/src/preview.rs:456
+#: apps/web/src/sandbox.rs:185
 msgid "The process showing this page stopped unexpectedly."
 msgstr "이 페이지를 표시하는 프로세스가 예기치 않게 멈췄습니다."
 
-#: apps/help/src/sandbox.rs:342 apps/web/src/sandbox.rs:344
+#: apps/help/src/sandbox.rs:187 apps/web/src/sandbox.rs:189
 msgid "Page Crashed"
 msgstr "페이지 비정상 종료"
 
@@ -8624,8 +8625,9 @@ msgstr "링크를 여시겠습니까?"
 msgid "This help page wants to open “{uri}” in another application."
 msgstr "이 도움말 페이지가 “{uri}”을(를) 다른 애플리케이션에서 열려고 합니다."
 
-#: apps/help/src/ui.rs:317 apps/text-editor/src/doc.rs:149
-#: apps/web/src/tab.rs:204 apps/web/src/window.rs:2404
+#: apps/help/src/ui.rs:317 apps/text-editor/src/doc.rs:179
+#: apps/text-editor/src/preview.rs:152 apps/web/src/tab.rs:204
+#: apps/web/src/window.rs:2404
 msgid "_Reload"
 msgstr "다시 읽기(_R)"
 
@@ -10911,7 +10913,7 @@ msgstr "표시 완료, 선택 해제 또는 닫기"
 
 #: apps/screenshot/src/annotate/shortcuts.rs:64
 #: apps/screenshot/src/annotate/window.rs:1591
-#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
+#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:788
 msgid "Save As"
 msgstr "다른 이름으로 저장"
 
@@ -10979,7 +10981,7 @@ msgstr "선 굵기"
 msgid "Font Size"
 msgstr "글꼴 크기"
 
-#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:49
+#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:52
 msgid "Save _As…"
 msgstr "다른 이름으로 저장(_A)…"
 
@@ -11035,7 +11037,7 @@ msgid "Copied to the clipboard"
 msgstr "클립보드에 복사했습니다"
 
 #: apps/screenshot/src/annotate/window.rs:1660
-#: apps/text-editor/src/window.rs:963
+#: apps/text-editor/src/window.rs:1004
 msgid "Save Changes?"
 msgstr "변경 사항을 저장하시겠습니까?"
 
@@ -17160,7 +17162,7 @@ msgstr "찾기 표시줄에서 이전 찾기"
 msgid "Close Find Bar"
 msgstr "찾기 표시줄 닫기"
 
-#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:65
 msgid "Ctrl + scroll"
 msgstr "Ctrl + 스크롤"
 
@@ -17168,7 +17170,7 @@ msgstr "Ctrl + 스크롤"
 msgid "A process"
 msgstr "프로세스"
 
-#: apps/terminal/src/window.rs:130 apps/text-editor/src/doc.rs:823
+#: apps/terminal/src/window.rs:130 apps/text-editor/src/doc.rs:988
 msgid "Invalid regular expression"
 msgstr "잘못된 정규식"
 
@@ -17241,7 +17243,7 @@ msgstr "링크 열기(_O)"
 msgid "Copy _Link"
 msgstr "링크 복사(_L)"
 
-#: apps/terminal/src/window.rs:743 apps/text-editor/src/window.rs:52
+#: apps/terminal/src/window.rs:743 apps/text-editor/src/window.rs:55
 #: apps/web/src/window.rs:207 apps/web/src/window.rs:248
 msgid "_Find…"
 msgstr "찾기(_F)…"
@@ -17322,83 +17324,91 @@ msgstr "메모장"
 msgid "text"
 msgstr "텍스트"
 
-#: apps/text-editor/src/app.rs:202 apps/text-editor/src/window.rs:89
-#: apps/text-editor/src/window.rs:174 apps/text-editor/src/window.rs:844
-#: apps/text-editor/src/window.rs:846
+#: apps/text-editor/src/app.rs:203 apps/text-editor/src/window.rs:97
+#: apps/text-editor/src/window.rs:192 apps/text-editor/src/window.rs:881
+#: apps/text-editor/src/window.rs:883
 msgid "Text Editor"
 msgstr "텍스트 편집기"
 
-#: apps/text-editor/src/app.rs:203
+#: apps/text-editor/src/app.rs:204
 msgid "Edit text files"
 msgstr "텍스트 파일을 편집합니다"
 
-#: apps/text-editor/src/app.rs:330
+#: apps/text-editor/src/app.rs:331
 msgid "Zoom {z}%"
 msgstr "확대/축소 {z}%"
 
-#: apps/text-editor/src/doc.rs:152
+#: apps/text-editor/src/doc.rs:182
 msgid "_Ignore"
 msgstr "무시(_I)"
 
-#: apps/text-editor/src/doc.rs:175
+#: apps/text-editor/src/doc.rs:205
 msgid "_Case Sensitive"
 msgstr "대소문자 구분(_C)"
 
-#: apps/text-editor/src/doc.rs:176
+#: apps/text-editor/src/doc.rs:206
 msgid "Match _Whole Words Only"
 msgstr "단어 단위로만 일치(_W)"
 
-#: apps/text-editor/src/doc.rs:177
+#: apps/text-editor/src/doc.rs:207
 msgid "_Regular Expression"
 msgstr "정규식(_R)"
 
-#: apps/text-editor/src/doc.rs:183
+#: apps/text-editor/src/doc.rs:213
 msgid "Search Options"
 msgstr "검색 옵션"
 
-#: apps/text-editor/src/doc.rs:188 apps/text-editor/src/doc.rs:204
+#: apps/text-editor/src/doc.rs:218 apps/text-editor/src/doc.rs:234
 msgid "Replace"
 msgstr "바꾸기"
 
-#: apps/text-editor/src/doc.rs:208
+#: apps/text-editor/src/doc.rs:238
 msgid "Replace With"
 msgstr "바꿀 내용"
 
-#: apps/text-editor/src/doc.rs:211
+#: apps/text-editor/src/doc.rs:241
 msgid "Replace _All"
 msgstr "모두 바꾸기(_A)"
 
-#: apps/text-editor/src/doc.rs:491
+#: apps/text-editor/src/doc.rs:526
 msgid "New Document {n}"
 msgstr "새 문서 {n}"
 
-#: apps/text-editor/src/doc.rs:498
+#: apps/text-editor/src/doc.rs:533
 msgid "Draft"
 msgstr "초안"
 
-#: apps/text-editor/src/doc.rs:865
+#: apps/text-editor/src/doc.rs:700
+msgid "“{}” is not a text file"
+msgstr "“{}”은(는) 텍스트 파일이 아닙니다"
+
+#: apps/text-editor/src/doc.rs:705
+msgid "This link can’t be opened from the preview"
+msgstr "이 링크는 미리 보기에서 열 수 없습니다"
+
+#: apps/text-editor/src/doc.rs:1030
 msgid "Invalid expression"
 msgstr "잘못된 식"
 
 #. Translators: the current search match, "3 of 12".
-#: apps/text-editor/src/doc.rs:868
+#: apps/text-editor/src/doc.rs:1033
 msgid "{current} of {n}"
 msgstr "{n}개 중 {current}번째"
 
-#: apps/text-editor/src/doc.rs:961
+#: apps/text-editor/src/doc.rs:1126
 msgid "Replaced {n} occurrence"
 msgid_plural "Replaced {n} occurrences"
 msgstr[0] "{n}개 항목을 바꿨습니다"
 
-#: apps/text-editor/src/doc.rs:1135
+#: apps/text-editor/src/doc.rs:1300
 msgid "The file has been deleted from disk. Saving will recreate it."
 msgstr "파일이 디스크에서 삭제되었습니다. 저장하면 다시 만듭니다."
 
-#: apps/text-editor/src/doc.rs:1137
+#: apps/text-editor/src/doc.rs:1302
 msgid "The file has changed on disk."
 msgstr "디스크에서 파일이 바뀌었습니다."
 
-#: apps/text-editor/src/doc.rs:1162
+#: apps/text-editor/src/doc.rs:1327
 msgid "Could not reload: {}"
 msgstr "다시 읽을 수 없습니다: {}"
 
@@ -17491,6 +17501,38 @@ msgstr ""
 "org.gnome.TextEditor 설정 스키마가 설치되어 있지 않습니다. 변경 사항은 편집기"
 "를 끝낼 때까지만 유지됩니다."
 
+#: apps/text-editor/src/preview.rs:149
+msgid "Pictures from the web are not shown"
+msgstr "웹의 그림은 표시되지 않습니다"
+
+#: apps/text-editor/src/preview.rs:150
+msgid "_Show"
+msgstr "표시(_S)"
+
+#: apps/text-editor/src/preview.rs:305 apps/text-editor/src/preview.rs:317
+msgid "Preview Unavailable"
+msgstr "미리 보기를 사용할 수 없음"
+
+#: apps/text-editor/src/preview.rs:306
+msgid ""
+"The preview is shown only inside WebKit’s sandbox, which this system does "
+"not allow Text Editor to start. See if its AppArmor profile is installed and "
+"loaded."
+msgstr "미리 보기는 WebKit 샌드박스 안에서만 표시되는데, 이 시스템은 텍스트 편집기가 샌드박스를 시작하도록 허용하지 않습니다. AppArmor 프로필이 설치되고 로드되었는지 확인하십시오."
+
+#: apps/text-editor/src/preview.rs:318
+msgid "This document could not be shown."
+msgstr "이 문서를 표시할 수 없습니다."
+
+#: apps/text-editor/src/preview.rs:411 apps/text-editor/src/shortcuts.rs:64
+#: apps/text-editor/src/window.rs:189
+msgid "Markdown Preview"
+msgstr "Markdown 미리 보기"
+
+#: apps/text-editor/src/preview.rs:455
+msgid "Preview Stopped"
+msgstr "미리 보기가 중지됨"
+
 #: apps/text-editor/src/shortcuts.rs:24
 msgid "Tabs"
 msgstr "탭"
@@ -17503,8 +17545,8 @@ msgstr "들여쓰기"
 msgid "Unindent"
 msgstr "내어쓰기"
 
-#: apps/text-editor/src/shortcuts.rs:40 apps/text-editor/src/window.rs:202
-#: apps/text-editor/src/window.rs:222
+#: apps/text-editor/src/shortcuts.rs:40 apps/text-editor/src/window.rs:221
+#: apps/text-editor/src/window.rs:241
 msgid "Go to Line"
 msgstr "줄로 이동"
 
@@ -17520,113 +17562,117 @@ msgstr "찾기 표시줄에서 다음 일치 항목"
 msgid "Previous Match from the Find Bar"
 msgstr "찾기 표시줄에서 이전 일치 항목"
 
-#: apps/text-editor/src/window.rs:39
+#: apps/text-editor/src/window.rs:42
 msgid "Unsaved Changes"
 msgstr "저장하지 않은 변경 사항"
 
-#: apps/text-editor/src/window.rs:42
+#: apps/text-editor/src/window.rs:45
 msgid "Enter a line number, or line:column"
 msgstr "줄 번호나 줄:열을 입력하십시오"
 
-#: apps/text-editor/src/window.rs:53
+#: apps/text-editor/src/window.rs:56
 msgid "Find and _Replace…"
 msgstr "찾아 바꾸기(_R)…"
 
-#: apps/text-editor/src/window.rs:54
+#: apps/text-editor/src/window.rs:57
 msgid "_Go to Line…"
 msgstr "줄로 이동(_G)…"
 
-#: apps/text-editor/src/window.rs:68
+#: apps/text-editor/src/window.rs:60
+msgid "Markdown Pre_view"
+msgstr "Markdown 미리 보기(_V)"
+
+#: apps/text-editor/src/window.rs:76
 msgid "_About Text Editor"
 msgstr "텍스트 편집기 정보(_A)"
 
-#: apps/text-editor/src/window.rs:81
+#: apps/text-editor/src/window.rs:89
 msgid "Line Ending"
 msgstr "줄 끝"
 
-#: apps/text-editor/src/window.rs:103
+#: apps/text-editor/src/window.rs:111
 msgid "Search documents"
 msgstr "문서 검색"
 
-#: apps/text-editor/src/window.rs:105
+#: apps/text-editor/src/window.rs:113
 msgid "Search Recent Documents"
 msgstr "최근 문서 검색"
 
-#: apps/text-editor/src/window.rs:110
+#: apps/text-editor/src/window.rs:118
 msgid "No Recent Documents"
 msgstr "최근 문서 없음"
 
-#: apps/text-editor/src/window.rs:123
+#: apps/text-editor/src/window.rs:131
 msgid "_Browse Files…"
 msgstr "파일 찾아보기(_B)…"
 
-#: apps/text-editor/src/window.rs:197
+#: apps/text-editor/src/window.rs:216
 msgid "Line or Line:Column"
 msgstr "줄 또는 줄:열"
 
-#: apps/text-editor/src/window.rs:220
+#: apps/text-editor/src/window.rs:239
 msgid "Ln 1, Col 1"
 msgstr "줄 1, 열 1"
 
-#: apps/text-editor/src/window.rs:229
+#: apps/text-editor/src/window.rs:248
 msgid "Encoding and Line Ending"
 msgstr "인코딩 및 줄 끝"
 
-#: apps/text-editor/src/window.rs:697
+#: apps/text-editor/src/window.rs:734
 msgid "Could not open “{name}”: {error}"
 msgstr "“{name}”을(를) 열 수 없습니다: {error}"
 
-#: apps/text-editor/src/window.rs:727
+#: apps/text-editor/src/window.rs:764
 msgid "Open Files"
 msgstr "파일 열기"
 
-#: apps/text-editor/src/window.rs:780
+#: apps/text-editor/src/window.rs:817
 msgid ""
 "The document could not be saved in its original encoding and was saved as "
 "UTF-8"
 msgstr "문서를 원래 인코딩으로 저장할 수 없어 UTF-8로 저장했습니다"
 
-#: apps/text-editor/src/window.rs:787
+#: apps/text-editor/src/window.rs:824
 msgid "Could not save “{}”: {}"
 msgstr "“{}”을(를) 저장할 수 없습니다: {}"
 
-#: apps/text-editor/src/window.rs:832
+#: apps/text-editor/src/window.rs:869
 msgid "{} ({}) — Text Editor"
 msgstr "{}({}) — 텍스트 편집기"
 
-#: apps/text-editor/src/window.rs:840
+#: apps/text-editor/src/window.rs:877
 msgid "{} — Text Editor"
 msgstr "{} — 텍스트 편집기"
 
-#: apps/text-editor/src/window.rs:855
+#: apps/text-editor/src/window.rs:892
 msgid "Spaces: {}"
 msgstr "공백: {}"
 
-#: apps/text-editor/src/window.rs:857
+#: apps/text-editor/src/window.rs:894
 msgid "Tab Width: {}"
 msgstr "탭 너비: {}"
 
-#: apps/text-editor/src/window.rs:864
+#: apps/text-editor/src/window.rs:901
 msgid "Reset Zoom, now {zoom}"
 msgstr "확대/축소 초기화, 현재 {zoom}"
 
-#: apps/text-editor/src/window.rs:869
+#: apps/text-editor/src/window.rs:910
 msgid "Ln {l}, Col {c}"
 msgstr "줄 {l}, 열 {c}"
 
-#: apps/text-editor/src/window.rs:871
+#: apps/text-editor/src/window.rs:912
 msgid " (BOM)"
 msgstr " (BOM)"
 
-#: apps/text-editor/src/window.rs:957
+#: apps/text-editor/src/window.rs:998
 msgid "Save Changes to “{}”?"
 msgstr "“{}”의 변경 사항을 저장하시겠습니까?"
 
-#: apps/text-editor/src/window.rs:958
+#: apps/text-editor/src/window.rs:999
 msgid "Unsaved changes will be permanently lost."
 msgstr "저장하지 않은 변경 사항은 영구히 사라집니다."
 
-#: apps/text-editor/src/window.rs:964
+#: apps/text-editor/src/window.rs:1005
 msgid ""
 "These documents have unsaved changes:\n"
 "{documents}\n"
@@ -17636,11 +17682,11 @@ msgstr ""
 "{documents}\n"
 "저장하지 않은 변경 사항은 영구히 사라집니다."
 
-#: apps/text-editor/src/window.rs:977
+#: apps/text-editor/src/window.rs:1018
 msgid "_Discard All"
 msgstr "모두 버리기(_D)"
 
-#: apps/text-editor/src/window.rs:982
+#: apps/text-editor/src/window.rs:1023
 msgid "_Save All"
 msgstr "모두 저장(_S)"
 
@@ -19068,7 +19114,7 @@ msgstr "{host}에서 마이크를 사용하려고 합니다"
 msgid "{host} wants to use additional permissions"
 msgstr "{host}에서 추가 권한을 사용하려고 합니다"
 
-#: apps/web/src/sandbox.rs:182
+#: apps/web/src/sandbox.rs:27
 msgid ""
 "{app_name} shows web content only inside WebKit’s sandbox, which needs "
 "unprivileged user namespaces."
@@ -19076,7 +19122,7 @@ msgstr ""
 "{app_name}은(는) 웹 콘텐츠를 WebKit 샌드박스 안에서만 표시하며, 이를 위해서"
 "는 비특권 사용자 네임스페이스가 필요합니다."
 
-#: apps/web/src/sandbox.rs:202
+#: apps/web/src/sandbox.rs:47
 msgid ""
 "Creating one failed on this system, so web content cannot be shown safely. "
 "Check your security policy (AppArmor, SELinux, seccomp), then start "
@@ -19086,7 +19132,7 @@ msgstr ""
 "수 없습니다. 보안 정책(AppArmor, SELinux, seccomp)을 확인한 다음 {app_name}을"
 "(를) 다시 시작하십시오."
 
-#: apps/web/src/sandbox.rs:254
+#: apps/web/src/sandbox.rs:99
 msgid "Web Content Sandbox Unavailable"
 msgstr "웹 콘텐츠 샌드박스를 사용할 수 없습니다"
 

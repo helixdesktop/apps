@@ -236,7 +236,7 @@ msgstr "Couper ou rétablir le son"
 #: apps/settings/src/ui/netedit.rs:232 apps/settings/src/ui/power.rs:154
 #: apps/settings/src/ui/shortcuts.rs:16 apps/system-monitor/src/shortcuts.rs:25
 #: apps/system-monitor/src/ui.rs:510 apps/terminal/src/prefs_dialog.rs:18
-#: apps/terminal/src/shortcuts.rs:60 apps/text-editor/src/shortcuts.rs:68
+#: apps/terminal/src/shortcuts.rs:60 apps/text-editor/src/shortcuts.rs:69
 #: apps/video-player/src/ui.rs:173 apps/weather/src/ui.rs:1858
 #: apps/web/src/dialogs.rs:45 apps/web/src/shortcuts.rs:74
 #: crates/helix-app-common/src/shortcuts.rs:40
@@ -254,7 +254,7 @@ msgstr "Ouvrir un fichier"
 #: apps/help/src/shortcuts.rs:52 apps/maps/src/shortcuts.rs:14
 #: apps/music/src/shortcuts.rs:41 apps/settings/src/ui/shortcuts.rs:18
 #: apps/system-monitor/src/shortcuts.rs:33 apps/terminal/src/shortcuts.rs:63
-#: apps/text-editor/src/shortcuts.rs:71 apps/video-player/src/ui.rs:177
+#: apps/text-editor/src/shortcuts.rs:72 apps/video-player/src/ui.rs:177
 #: apps/weather/src/ui.rs:1863 apps/web/src/shortcuts.rs:77
 #: crates/helix-app-common/src/shortcuts.rs:42
 msgid "Keyboard Shortcuts"
@@ -292,7 +292,7 @@ msgstr "Quitter"
 msgid "Open"
 msgstr "Ouvrir"
 
-#: apps/audio-player/src/ui.rs:219 apps/text-editor/src/window.rs:135
+#: apps/audio-player/src/ui.rs:219 apps/text-editor/src/window.rs:143
 msgid "Open a File"
 msgstr "Ouvrir un fichier"
 
@@ -328,8 +328,8 @@ msgstr "À _propos de Lecteur audio"
 #: apps/screenshot/src/annotate/window.rs:437 apps/settings/src/ui/mod.rs:220
 #: apps/settings/src/ui/mod.rs:222 apps/system-monitor/src/ui.rs:260
 #: apps/system-monitor/src/ui.rs:262 apps/terminal/src/window.rs:301
-#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:149
-#: apps/text-editor/src/window.rs:151 apps/tour/src/ui.rs:330
+#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:157
+#: apps/text-editor/src/window.rs:159 apps/tour/src/ui.rs:330
 #: apps/tour/src/ui.rs:332 apps/video-player/src/ui.rs:321
 #: apps/video-player/src/ui.rs:325 apps/weather/src/ui.rs:302
 #: apps/weather/src/ui.rs:304 apps/web/src/window.rs:435
@@ -1045,7 +1045,7 @@ msgstr "Mode programmation"
 #: apps/music/src/shortcuts.rs:40 apps/system-monitor/src/shortcuts.rs:32
 #: apps/system-monitor/src/ui.rs:472 apps/terminal/src/prefs_dialog.rs:15
 #: apps/terminal/src/shortcuts.rs:62 apps/text-editor/src/prefs.rs:54
-#: apps/text-editor/src/shortcuts.rs:70 apps/web/src/dialogs.rs:40
+#: apps/text-editor/src/shortcuts.rs:71 apps/web/src/dialogs.rs:40
 #: apps/web/src/shortcuts.rs:76
 msgid "Preferences"
 msgstr "Préférences"
@@ -1080,7 +1080,7 @@ msgstr "_Effacer l’historique"
 #: apps/document-scanner/src/ui.rs:174 apps/document-scanner/src/ui.rs:190
 #: apps/files/src/ui/window.rs:232 apps/maps/src/ui.rs:485
 #: apps/music/src/ui.rs:467 apps/system-monitor/src/ui.rs:247
-#: apps/terminal/src/window.rs:295 apps/text-editor/src/window.rs:63
+#: apps/terminal/src/window.rs:295 apps/text-editor/src/window.rs:71
 #: apps/web/src/window.rs:263
 msgid "_Preferences"
 msgstr "_Préférences"
@@ -1155,7 +1155,7 @@ msgstr "_Calculer"
 #: apps/settings/src/ui/printers.rs:606 apps/settings/src/ui/users.rs:642
 #: apps/settings/src/ui/wifi.rs:587 apps/system-monitor/src/dialogs.rs:142
 #: apps/system-monitor/src/dialogs.rs:290 apps/terminal/src/window.rs:1306
-#: apps/text-editor/src/window.rs:973 apps/web/src/app.rs:954
+#: apps/text-editor/src/window.rs:1014 apps/web/src/app.rs:954
 #: apps/web/src/dialogs.rs:426 apps/web/src/dialogs.rs:464
 #: apps/web/src/dialogs.rs:720 apps/web/src/dialogs.rs:941
 #: apps/web/src/dialogs.rs:1143 apps/web/src/tab.rs:1163
@@ -1409,14 +1409,14 @@ msgstr "Annuler"
 #: apps/calendar/src/editor.rs:467 apps/document-scanner/src/shortcuts.rs:21
 #: apps/document-scanner/src/ui.rs:323
 #: apps/screenshot/src/annotate/shortcuts.rs:63
-#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:144
-#: apps/text-editor/src/window.rs:181 apps/text-editor/src/window.rs:183
+#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:152
+#: apps/text-editor/src/window.rs:199 apps/text-editor/src/window.rs:201
 #: apps/web/src/tab.rs:196
 msgid "Save"
 msgstr "Enregistrer"
 
 #: apps/calendar/src/editor.rs:478 apps/maps/src/ui.rs:2237
-#: apps/maps/src/ui.rs:2341 apps/text-editor/src/doc.rs:190
+#: apps/maps/src/ui.rs:2341 apps/text-editor/src/doc.rs:220
 #: apps/tour/src/ui.rs:267
 msgid "Close"
 msgstr "Fermer"
@@ -1671,7 +1671,7 @@ msgstr "Afficher {display}"
 #: apps/calendar/src/manage.rs:297 apps/clocks/src/ui.rs:1460
 #: apps/contacts/src/editor.rs:302 apps/disk-usage/src/ui.rs:1005
 #: apps/disks/src/ui.rs:1640 apps/files/src/sorting.rs:43
-#: apps/files/src/ui/tab.rs:269 apps/settings/src/ui/netedit.rs:235
+#: apps/files/src/ui/tab.rs:281 apps/settings/src/ui/netedit.rs:235
 #: apps/settings/src/ui/users.rs:81
 msgid "Name"
 msgstr "Nom"
@@ -1934,7 +1934,7 @@ msgstr "Nouvel événement au curseur temporel"
 #: apps/image-viewer/src/shortcuts.rs:42 apps/image-viewer/src/ui.rs:443
 #: apps/maps/src/shortcuts.rs:24 apps/screenshot/src/annotate/shortcuts.rs:67
 #: apps/terminal/src/shortcuts.rs:51 apps/terminal/src/window.rs:195
-#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:161
+#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:169
 #: apps/web/src/shortcuts.rs:62 apps/web/src/window.rs:417
 msgid "Zoom In"
 msgstr "Zoom avant"
@@ -1944,14 +1944,14 @@ msgstr "Zoom avant"
 #: apps/image-viewer/src/shortcuts.rs:45 apps/image-viewer/src/ui.rs:425
 #: apps/maps/src/shortcuts.rs:28 apps/screenshot/src/annotate/shortcuts.rs:70
 #: apps/terminal/src/shortcuts.rs:54 apps/terminal/src/window.rs:193
-#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:152
+#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:160
 #: apps/web/src/shortcuts.rs:66 apps/web/src/window.rs:416
 msgid "Zoom Out"
 msgstr "Zoom arrière"
 
 #: apps/calendar/src/shortcuts.rs:47 apps/terminal/src/shortcuts.rs:55
 #: apps/terminal/src/window.rs:309 apps/text-editor/src/shortcuts.rs:63
-#: apps/text-editor/src/window.rs:157 apps/web/src/shortcuts.rs:69
+#: apps/text-editor/src/window.rs:165 apps/web/src/shortcuts.rs:69
 #: apps/web/src/window.rs:421 apps/web/src/window.rs:423
 msgid "Reset Zoom"
 msgstr "Réinitialiser le zoom"
@@ -2002,7 +2002,7 @@ msgstr "_Importer…"
 #: apps/calendar/src/ui.rs:291 apps/contacts/src/ui.rs:206
 #: apps/files/src/ui/window.rs:233 apps/maps/src/ui.rs:486
 #: apps/settings/src/ui/mod.rs:214 apps/terminal/src/window.rs:296
-#: apps/text-editor/src/window.rs:65 apps/web/src/window.rs:222
+#: apps/text-editor/src/window.rs:73 apps/web/src/window.rs:222
 #: apps/web/src/window.rs:265 crates/helix-app-common/src/shortcuts.rs:25
 msgid "_Keyboard Shortcuts"
 msgstr "_Raccourcis clavier"
@@ -2020,7 +2020,7 @@ msgid "Search Events"
 msgstr "Rechercher des événements"
 
 #: apps/calendar/src/ui.rs:371 apps/files/src/ui/dialogs.rs:539
-#: apps/files/src/ui/tab.rs:1170 apps/settings/src/ui/mod.rs:246
+#: apps/files/src/ui/tab.rs:1219 apps/settings/src/ui/mod.rs:246
 #: apps/settings/src/ui/picker.rs:115 apps/web/src/dialogs.rs:752
 #: apps/web/src/window.rs:2378
 msgid "No Results Found"
@@ -2417,7 +2417,7 @@ msgstr "Compte à rebours annulé"
 
 #: apps/camera/src/ui.rs:859 apps/files/src/ui/dialogs.rs:565
 #: apps/files/src/ui/sidebar.rs:564 apps/files/src/ui/window.rs:1760
-#: apps/help/src/ui.rs:197 apps/text-editor/src/window.rs:131
+#: apps/help/src/ui.rs:197 apps/text-editor/src/window.rs:139
 msgid "_Open"
 msgstr "_Ouvrir"
 
@@ -2620,8 +2620,8 @@ msgid "Character map and emoji picker"
 msgstr "Table de caractères et sélecteur d’émojis"
 
 #: apps/characters/src/ui.rs:199 apps/contacts/src/ui.rs:1102
-#: apps/files/src/ui/tab.rs:1415 apps/logs/src/ui.rs:719
-#: apps/text-editor/src/doc.rs:866
+#: apps/files/src/ui/tab.rs:1464 apps/logs/src/ui.rs:719
+#: apps/text-editor/src/doc.rs:1031
 msgid "No results"
 msgstr "Aucun résultat"
 
@@ -3866,7 +3866,7 @@ msgstr "Les modifications de ce contact n’ont pas été enregistrées."
 #: apps/contacts/src/ui.rs:1511 apps/document-scanner/src/ui.rs:1265
 #: apps/document-scanner/src/ui.rs:1379
 #: apps/screenshot/src/annotate/window.rs:1667
-#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:979
+#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:1020
 msgid "_Discard"
 msgstr "_Abandonner"
 
@@ -4026,7 +4026,7 @@ msgid "storage"
 msgstr "stockage"
 
 #: apps/disk-usage/src/mounts.rs:155 apps/files/src/pathbar.rs:25
-#: apps/files/src/pathbar.rs:112 apps/files/src/ui/tab.rs:1469
+#: apps/files/src/pathbar.rs:112 apps/files/src/ui/tab.rs:1518
 #: apps/files/src/ui/window.rs:140 apps/settings/src/bluez.rs:229
 msgid "Computer"
 msgstr "Ordinateur"
@@ -4227,7 +4227,7 @@ msgstr[1] "{n} éléments"
 
 #: apps/disk-usage/src/ui.rs:1006 apps/disks/src/ui.rs:358
 #: apps/disks/src/ui.rs:453 apps/files/src/sorting.rs:44
-#: apps/files/src/ui/properties.rs:185 apps/files/src/ui/tab.rs:270
+#: apps/files/src/ui/properties.rs:185 apps/files/src/ui/tab.rs:282
 #: apps/fonts/src/fontinfo.rs:314 apps/music/src/details.rs:137
 msgid "Size"
 msgstr "Taille"
@@ -4240,7 +4240,7 @@ msgstr "Contenu"
 
 #: apps/disk-usage/src/ui.rs:1008 apps/document-viewer/src/dialogs.rs:104
 #: apps/files/src/sorting.rs:46 apps/files/src/ui/properties.rs:234
-#: apps/files/src/ui/tab.rs:272 apps/image-viewer/src/ui.rs:585
+#: apps/files/src/ui/tab.rs:284 apps/image-viewer/src/ui.rs:585
 msgid "Modified"
 msgstr "Modifié"
 
@@ -5351,7 +5351,7 @@ msgstr "Nom du volume"
 
 #: apps/disks/src/ui.rs:1365 apps/disks/src/ui.rs:1634
 #: apps/disks/src/ui.rs:1906 apps/files/src/sorting.rs:45
-#: apps/files/src/ui/properties.rs:177 apps/files/src/ui/tab.rs:271
+#: apps/files/src/ui/properties.rs:177 apps/files/src/ui/tab.rs:283
 #: apps/settings/src/ui/bluetooth.rs:513 apps/settings/src/ui/network.rs:529
 #: apps/system-monitor/src/fs_view.rs:25
 msgid "Type"
@@ -5923,7 +5923,7 @@ msgstr "Actualiser les scanners"
 msgid "Document"
 msgstr "Document"
 
-#: apps/document-scanner/src/shortcuts.rs:20 apps/text-editor/src/doc.rs:490
+#: apps/document-scanner/src/shortcuts.rs:20 apps/text-editor/src/doc.rs:525
 msgid "New Document"
 msgstr "Nouveau document"
 
@@ -6183,7 +6183,7 @@ msgstr "Les documents non enregistrés seront définitivement perdus."
 #: apps/document-scanner/src/ui.rs:1266
 #: apps/screenshot/src/annotate/window.rs:440
 #: apps/screenshot/src/annotate/window.rs:1668
-#: apps/text-editor/src/window.rs:142 apps/text-editor/src/window.rs:982
+#: apps/text-editor/src/window.rs:150 apps/text-editor/src/window.rs:1023
 msgid "_Save"
 msgstr "_Enregistrer"
 
@@ -6612,18 +6612,18 @@ msgstr "Rechercher et sélectionner"
 #: apps/document-viewer/src/shortcuts.rs:20 apps/terminal/src/shortcuts.rs:37
 #: apps/terminal/src/shortcuts.rs:39 apps/terminal/src/window.rs:325
 #: apps/terminal/src/window.rs:443 apps/terminal/src/window.rs:446
-#: apps/text-editor/src/doc.rs:164 apps/text-editor/src/doc.rs:168
+#: apps/text-editor/src/doc.rs:194 apps/text-editor/src/doc.rs:198
 #: apps/text-editor/src/shortcuts.rs:46 apps/web/src/shortcuts.rs:48
 msgid "Find"
 msgstr "Rechercher"
 
-#: apps/document-viewer/src/shortcuts.rs:21 apps/text-editor/src/doc.rs:173
+#: apps/document-viewer/src/shortcuts.rs:21 apps/text-editor/src/doc.rs:203
 #: apps/text-editor/src/shortcuts.rs:48 apps/web/src/shortcuts.rs:49
 #: apps/web/src/window.rs:557
 msgid "Next Match"
 msgstr "Occurrence suivante"
 
-#: apps/document-viewer/src/shortcuts.rs:22 apps/text-editor/src/doc.rs:172
+#: apps/document-viewer/src/shortcuts.rs:22 apps/text-editor/src/doc.rs:202
 #: apps/text-editor/src/shortcuts.rs:49 apps/web/src/shortcuts.rs:50
 #: apps/web/src/window.rs:556
 msgid "Previous Match"
@@ -6708,7 +6708,7 @@ msgid "Current Page"
 msgstr "Page actuelle"
 
 #: apps/document-viewer/src/ui.rs:283 apps/files/src/ui/window.rs:225
-#: apps/text-editor/src/window.rs:48 apps/web/src/window.rs:234
+#: apps/text-editor/src/window.rs:51 apps/web/src/window.rs:234
 msgid "New _Window"
 msgstr "Nouvelle _fenêtre"
 
@@ -6764,7 +6764,7 @@ msgstr "Niveau de zoom"
 #: apps/document-viewer/src/ui.rs:364
 #: apps/screenshot/src/annotate/shortcuts.rs:72
 #: apps/settings/src/ui/access.rs:100 apps/settings/src/ui/access.rs:450
-#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:65
 msgid "Zoom"
 msgstr "Zoom"
 
@@ -6776,7 +6776,7 @@ msgstr "Ouvrir un document"
 msgid "Drag and drop a PDF here, or choose one"
 msgstr "Glissez-déposez un PDF ici, ou choisissez-en un"
 
-#: apps/document-viewer/src/ui.rs:399 apps/text-editor/src/window.rs:136
+#: apps/document-viewer/src/ui.rs:399 apps/text-editor/src/window.rs:144
 msgid "Recent Documents"
 msgstr "Documents récents"
 
@@ -6858,7 +6858,7 @@ msgid "No results found"
 msgstr "Aucun résultat trouvé"
 
 #: apps/document-viewer/src/ui.rs:1645 apps/settings/src/ui/picker.rs:35
-#: apps/text-editor/src/doc.rs:869 apps/web/src/window.rs:2386
+#: apps/text-editor/src/doc.rs:1034 apps/web/src/window.rs:2386
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} résultat"
@@ -7217,13 +7217,13 @@ msgid "Recent"
 msgstr "Récents"
 
 #: apps/files/src/pathbar.rs:110 apps/files/src/ui/sidebar.rs:122
-#: apps/files/src/ui/tab.rs:1479 apps/settings/src/bluez.rs:235
+#: apps/files/src/ui/tab.rs:1528 apps/settings/src/bluez.rs:235
 #: apps/settings/src/panels.rs:64 apps/system-monitor/src/res_view.rs:385
 msgid "Network"
 msgstr "Réseau"
 
 #: apps/files/src/pathbar.rs:111 apps/files/src/ui/properties.rs:95
-#: apps/files/src/ui/sidebar.rs:87 apps/files/src/ui/tab.rs:135
+#: apps/files/src/ui/sidebar.rs:87 apps/files/src/ui/tab.rs:145
 #: apps/files/src/ui/window.rs:759
 msgid "Starred"
 msgstr "Favoris"
@@ -7340,7 +7340,7 @@ msgstr "Conserver les _deux"
 msgid "_Merge"
 msgstr "_Fusionner"
 
-#: apps/files/src/ui/dialogs.rs:333 apps/text-editor/src/doc.rs:209
+#: apps/files/src/ui/dialogs.rs:333 apps/text-editor/src/doc.rs:239
 msgid "_Replace"
 msgstr "_Remplacer"
 
@@ -7684,7 +7684,7 @@ msgstr "Fenêtres et onglets"
 
 #: apps/files/src/ui/shortcuts.rs:14 apps/terminal/src/shortcuts.rs:13
 #: apps/terminal/src/window.rs:275 apps/terminal/src/window.rs:278
-#: apps/text-editor/src/shortcuts.rs:13 apps/text-editor/src/window.rs:141
+#: apps/text-editor/src/shortcuts.rs:13 apps/text-editor/src/window.rs:149
 #: apps/web/src/overview.rs:91 apps/web/src/shortcuts.rs:10
 #: apps/web/src/tab.rs:359
 msgid "New Tab"
@@ -7761,7 +7761,7 @@ msgstr "Édition"
 msgid "Invert Selection"
 msgstr "Inverser la sélection"
 
-#: apps/files/src/ui/shortcuts.rs:71 apps/files/src/ui/tab.rs:169
+#: apps/files/src/ui/shortcuts.rs:71 apps/files/src/ui/tab.rs:179
 msgid "Cut"
 msgstr "Couper"
 
@@ -7843,81 +7843,81 @@ msgstr "Impossible de modifier les favoris : {}"
 msgid "Folder"
 msgstr "Dossier"
 
-#: apps/files/src/ui/tab.rs:312
+#: apps/files/src/ui/tab.rs:324
 msgid "_Try Again"
 msgstr "_Réessayer"
 
-#: apps/files/src/ui/tab.rs:322
+#: apps/files/src/ui/tab.rs:334
 msgid "Loading folder"
 msgstr "Chargement du dossier"
 
-#: apps/files/src/ui/tab.rs:1114
+#: apps/files/src/ui/tab.rs:1163
 msgid "Unable to access location: {}"
 msgstr "Impossible d’accéder à l’emplacement : {}"
 
-#: apps/files/src/ui/tab.rs:1147
+#: apps/files/src/ui/tab.rs:1196
 msgid "Unable to Open Folder"
 msgstr "Impossible d’ouvrir le dossier"
 
-#: apps/files/src/ui/tab.rs:1155
+#: apps/files/src/ui/tab.rs:1204
 msgid "Unable to open folder: {}"
 msgstr "Impossible d’ouvrir le dossier : {}"
 
-#: apps/files/src/ui/tab.rs:1172
+#: apps/files/src/ui/tab.rs:1221
 msgid "Try a different search."
 msgstr "Essayez une autre recherche."
 
-#: apps/files/src/ui/tab.rs:1175
+#: apps/files/src/ui/tab.rs:1224
 msgid "Starred Files Unavailable"
 msgstr "Favoris indisponibles"
 
-#: apps/files/src/ui/tab.rs:1177
+#: apps/files/src/ui/tab.rs:1226
 msgid "The stars GNOME Files keeps could not be read."
 msgstr "Les favoris que conserve GNOME Fichiers n’ont pas pu être lus."
 
-#: apps/files/src/ui/tab.rs:1180
+#: apps/files/src/ui/tab.rs:1229
 msgid "No Starred Files"
 msgstr "Aucun fichier favori"
 
-#: apps/files/src/ui/tab.rs:1182
+#: apps/files/src/ui/tab.rs:1231
 msgid "Files and folders you star appear here."
 msgstr "Les fichiers et dossiers ajoutés aux favoris apparaissent ici."
 
-#: apps/files/src/ui/tab.rs:1185
+#: apps/files/src/ui/tab.rs:1234
 msgid "Trash is Empty"
 msgstr "La corbeille est vide"
 
-#: apps/files/src/ui/tab.rs:1189
+#: apps/files/src/ui/tab.rs:1238
 msgid "Folder is Empty"
 msgstr "Le dossier est vide"
 
-#: apps/files/src/ui/tab.rs:1417
+#: apps/files/src/ui/tab.rs:1466
 msgid "Search finished: {n} item found"
 msgid_plural "Search finished: {n} items found"
 msgstr[0] "Recherche terminée : {n} élément trouvé"
 msgstr[1] "Recherche terminée : {n} éléments trouvés"
 
-#: apps/files/src/ui/tab.rs:1443
+#: apps/files/src/ui/tab.rs:1492
 msgid "On This Computer"
 msgstr "Sur cet ordinateur"
 
-#: apps/files/src/ui/tab.rs:1475
+#: apps/files/src/ui/tab.rs:1524
 msgid "Networks"
 msgstr "Réseaux"
 
-#: apps/files/src/ui/tab.rs:1480
+#: apps/files/src/ui/tab.rs:1529
 msgid "Browse the local network"
 msgstr "Parcourir le réseau local"
 
-#: apps/files/src/ui/tab.rs:1505
+#: apps/files/src/ui/tab.rs:1554
 msgid "Not mounted"
 msgstr "Non monté"
 
-#: apps/files/src/ui/tab.rs:1518
+#: apps/files/src/ui/tab.rs:1567
 msgid "Connect to Server"
 msgstr "Se connecter à un serveur"
 
-#: apps/files/src/ui/tab.rs:1522
+#: apps/files/src/ui/tab.rs:1571
 msgid "Server Address"
 msgstr "Adresse du serveur"
 
@@ -7926,7 +7926,7 @@ msgid "Enter a location"
 msgstr "Saisissez un emplacement"
 
 #: apps/files/src/ui/window.rs:226 apps/terminal/src/window.rs:744
-#: apps/text-editor/src/window.rs:47
+#: apps/text-editor/src/window.rs:50
 msgid "New _Tab"
 msgstr "Nouvel _onglet"
 
@@ -8612,7 +8612,7 @@ msgstr "{} : aucune page Mallard"
 msgid "More Information"
 msgstr "Plus d’informations"
 
-#: apps/help/src/sandbox.rs:182
+#: apps/help/src/sandbox.rs:27
 msgid ""
 "{app_name} shows help pages only inside WebKit’s sandbox, which needs "
 "unprivileged user namespaces."
@@ -8620,7 +8620,7 @@ msgstr ""
 "{app_name} n’affiche les pages d’aide que dans le bac à sable de WebKit, qui "
 "nécessite les espaces de noms utilisateur non privilégiés."
 
-#: apps/help/src/sandbox.rs:184 apps/web/src/sandbox.rs:184
+#: apps/help/src/sandbox.rs:29 apps/web/src/sandbox.rs:29
 msgid ""
 "This system’s AppArmor policy restricts them "
 "(kernel.apparmor_restrict_unprivileged_userns = 1). An AppArmor profile for "
@@ -8632,7 +8632,7 @@ msgstr ""
 "{app_name} est installé mais ne s’applique pas à ce programme ({exe}) : "
 "chargez-le, ou ajoutez-y ce chemin, puis relancez {app_name}."
 
-#: apps/help/src/sandbox.rs:191 apps/web/src/sandbox.rs:191
+#: apps/help/src/sandbox.rs:36 apps/web/src/sandbox.rs:36
 msgid ""
 "This system’s AppArmor policy restricts them "
 "(kernel.apparmor_restrict_unprivileged_userns = 1), and no AppArmor profile "
@@ -8644,7 +8644,7 @@ msgstr ""
 "ne les accorde à {app_name}. Enregistrez le profil ci-dessous dans un "
 "fichier, installez-le avec les commandes indiquées, puis relancez {app_name}."
 
-#: apps/help/src/sandbox.rs:197 apps/web/src/sandbox.rs:197
+#: apps/help/src/sandbox.rs:42 apps/web/src/sandbox.rs:42
 msgid ""
 "They are disabled on this system (kernel.unprivileged_userns_clone or "
 "user.max_user_namespaces is 0). Ask your administrator to enable them, then "
@@ -8654,7 +8654,7 @@ msgstr ""
 "user.max_user_namespaces vaut 0). Demandez à votre administrateur de les "
 "activer, puis relancez {app_name}."
 
-#: apps/help/src/sandbox.rs:202
+#: apps/help/src/sandbox.rs:47
 msgid ""
 "Creating one failed on this system, so help pages cannot be shown safely. "
 "Check your security policy (AppArmor, SELinux, seccomp), then start "
@@ -8665,51 +8665,52 @@ msgstr ""
 "politique de sécurité (AppArmor, SELinux, seccomp), puis relancez {app_name}."
 
 #. Translators: two sentences of the sandbox explanation; swap them if your language needs it.
-#: apps/help/src/sandbox.rs:209 apps/web/src/sandbox.rs:209
+#: apps/help/src/sandbox.rs:54 apps/web/src/sandbox.rs:54
 msgid "{lead} {rest}"
 msgstr "{lead} {rest}"
 
-#: apps/help/src/sandbox.rs:236 apps/web/src/sandbox.rs:236
+#: apps/help/src/sandbox.rs:81 apps/web/src/sandbox.rs:81
 msgid "Copied"
 msgstr "Copié"
 
-#: apps/help/src/sandbox.rs:254
+#: apps/help/src/sandbox.rs:99
 msgid "Help Content Sandbox Unavailable"
 msgstr "Bac à sable du contenu d’aide indisponible"
 
-#: apps/help/src/sandbox.rs:269 apps/web/src/sandbox.rs:269
+#: apps/help/src/sandbox.rs:114 apps/web/src/sandbox.rs:114
 msgid "Profile ({binary}.apparmor)"
 msgstr "Profil ({binary}.apparmor)"
 
-#: apps/help/src/sandbox.rs:275 apps/web/src/sandbox.rs:275
+#: apps/help/src/sandbox.rs:120 apps/web/src/sandbox.rs:120
 msgid "Show profile"
 msgstr "Afficher le profil"
 
-#: apps/help/src/sandbox.rs:281 apps/web/src/sandbox.rs:281
+#: apps/help/src/sandbox.rs:126 apps/web/src/sandbox.rs:126
 msgid "Commands"
 msgstr "Commandes"
 
-#: apps/help/src/sandbox.rs:294 apps/web/src/sandbox.rs:294
+#: apps/help/src/sandbox.rs:139 apps/web/src/sandbox.rs:139
 msgid "Copy Profile"
 msgstr "Copier le profil"
 
-#: apps/help/src/sandbox.rs:296 apps/web/src/sandbox.rs:296
+#: apps/help/src/sandbox.rs:141 apps/web/src/sandbox.rs:141
 msgid "Copy Commands"
 msgstr "Copier les commandes"
 
-#: apps/help/src/sandbox.rs:300 apps/web/src/sandbox.rs:300
+#: apps/help/src/sandbox.rs:145 apps/web/src/sandbox.rs:145
 msgid "_Quit"
 msgstr "_Quitter"
 
-#: apps/help/src/sandbox.rs:336 apps/web/src/sandbox.rs:338
+#: apps/help/src/sandbox.rs:181 apps/web/src/sandbox.rs:183
 msgid "The page used too much memory and was stopped."
 msgstr "La page utilisait trop de mémoire et a été arrêtée."
 
-#: apps/help/src/sandbox.rs:338 apps/web/src/sandbox.rs:340
+#: apps/help/src/sandbox.rs:183 apps/text-editor/src/preview.rs:456
+#: apps/web/src/sandbox.rs:185
 msgid "The process showing this page stopped unexpectedly."
 msgstr "Le processus affichant cette page s’est arrêté de manière inattendue."
 
-#: apps/help/src/sandbox.rs:342 apps/web/src/sandbox.rs:344
+#: apps/help/src/sandbox.rs:187 apps/web/src/sandbox.rs:189
 msgid "Page Crashed"
 msgstr "La page a planté"
 
@@ -8753,8 +8754,9 @@ msgstr "Ouvrir le lien ?"
 msgid "This help page wants to open “{uri}” in another application."
 msgstr "Cette page d’aide veut ouvrir « {uri} » dans une autre application."
 
-#: apps/help/src/ui.rs:317 apps/text-editor/src/doc.rs:149
-#: apps/web/src/tab.rs:204 apps/web/src/window.rs:2404
+#: apps/help/src/ui.rs:317 apps/text-editor/src/doc.rs:179
+#: apps/text-editor/src/preview.rs:152 apps/web/src/tab.rs:204
+#: apps/web/src/window.rs:2404
 msgid "_Reload"
 msgstr "_Recharger"
 
@@ -11063,7 +11065,7 @@ msgstr "Terminer l’annotation, désélectionner ou fermer"
 
 #: apps/screenshot/src/annotate/shortcuts.rs:64
 #: apps/screenshot/src/annotate/window.rs:1591
-#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
+#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:788
 msgid "Save As"
 msgstr "Enregistrer sous"
 
@@ -11131,7 +11133,7 @@ msgstr "Épaisseur du trait"
 msgid "Font Size"
 msgstr "Taille de police"
 
-#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:49
+#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:52
 msgid "Save _As…"
 msgstr "Enregistrer _sous…"
 
@@ -11188,7 +11190,7 @@ msgid "Copied to the clipboard"
 msgstr "Copié dans le presse-papiers"
 
 #: apps/screenshot/src/annotate/window.rs:1660
-#: apps/text-editor/src/window.rs:963
+#: apps/text-editor/src/window.rs:1004
 msgid "Save Changes?"
 msgstr "Enregistrer les modifications ?"
 
@@ -17420,7 +17422,7 @@ msgstr "Rechercher le précédent depuis la barre de recherche"
 msgid "Close Find Bar"
 msgstr "Fermer la barre de recherche"
 
-#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:65
 msgid "Ctrl + scroll"
 msgstr "Ctrl + défilement"
 
@@ -17428,7 +17430,7 @@ msgstr "Ctrl + défilement"
 msgid "A process"
 msgstr "Un processus"
 
-#: apps/terminal/src/window.rs:130 apps/text-editor/src/doc.rs:823
+#: apps/terminal/src/window.rs:130 apps/text-editor/src/doc.rs:988
 msgid "Invalid regular expression"
 msgstr "Expression régulière non valide"
 
@@ -17501,7 +17503,7 @@ msgstr "_Ouvrir le lien"
 msgid "Copy _Link"
 msgstr "Copier le _lien"
 
-#: apps/terminal/src/window.rs:743 apps/text-editor/src/window.rs:52
+#: apps/terminal/src/window.rs:743 apps/text-editor/src/window.rs:55
 #: apps/web/src/window.rs:207 apps/web/src/window.rs:248
 msgid "_Find…"
 msgstr "_Rechercher…"
@@ -17583,84 +17585,92 @@ msgstr "bloc-notes"
 msgid "text"
 msgstr "texte"
 
-#: apps/text-editor/src/app.rs:202 apps/text-editor/src/window.rs:89
-#: apps/text-editor/src/window.rs:174 apps/text-editor/src/window.rs:844
-#: apps/text-editor/src/window.rs:846
+#: apps/text-editor/src/app.rs:203 apps/text-editor/src/window.rs:97
+#: apps/text-editor/src/window.rs:192 apps/text-editor/src/window.rs:881
+#: apps/text-editor/src/window.rs:883
 msgid "Text Editor"
 msgstr "Éditeur de texte"
 
-#: apps/text-editor/src/app.rs:203
+#: apps/text-editor/src/app.rs:204
 msgid "Edit text files"
 msgstr "Modifier des fichiers texte"
 
-#: apps/text-editor/src/app.rs:330
+#: apps/text-editor/src/app.rs:331
 msgid "Zoom {z}%"
 msgstr "Zoom {z} %"
 
-#: apps/text-editor/src/doc.rs:152
+#: apps/text-editor/src/doc.rs:182
 msgid "_Ignore"
 msgstr "_Ignorer"
 
-#: apps/text-editor/src/doc.rs:175
+#: apps/text-editor/src/doc.rs:205
 msgid "_Case Sensitive"
 msgstr "_Respecter la casse"
 
-#: apps/text-editor/src/doc.rs:176
+#: apps/text-editor/src/doc.rs:206
 msgid "Match _Whole Words Only"
 msgstr "Mots _entiers uniquement"
 
-#: apps/text-editor/src/doc.rs:177
+#: apps/text-editor/src/doc.rs:207
 msgid "_Regular Expression"
 msgstr "Expression ré_gulière"
 
-#: apps/text-editor/src/doc.rs:183
+#: apps/text-editor/src/doc.rs:213
 msgid "Search Options"
 msgstr "Options de recherche"
 
-#: apps/text-editor/src/doc.rs:188 apps/text-editor/src/doc.rs:204
+#: apps/text-editor/src/doc.rs:218 apps/text-editor/src/doc.rs:234
 msgid "Replace"
 msgstr "Remplacer"
 
-#: apps/text-editor/src/doc.rs:208
+#: apps/text-editor/src/doc.rs:238
 msgid "Replace With"
 msgstr "Remplacer par"
 
-#: apps/text-editor/src/doc.rs:211
+#: apps/text-editor/src/doc.rs:241
 msgid "Replace _All"
 msgstr "_Tout remplacer"
 
-#: apps/text-editor/src/doc.rs:491
+#: apps/text-editor/src/doc.rs:526
 msgid "New Document {n}"
 msgstr "Nouveau document {n}"
 
-#: apps/text-editor/src/doc.rs:498
+#: apps/text-editor/src/doc.rs:533
 msgid "Draft"
 msgstr "Brouillon"
 
-#: apps/text-editor/src/doc.rs:865
+#: apps/text-editor/src/doc.rs:700
+msgid "“{}” is not a text file"
+msgstr "« {} » n’est pas un fichier texte"
+
+#: apps/text-editor/src/doc.rs:705
+msgid "This link can’t be opened from the preview"
+msgstr "Ce lien ne peut pas être ouvert depuis l’aperçu"
+
+#: apps/text-editor/src/doc.rs:1030
 msgid "Invalid expression"
 msgstr "Expression non valide"
 
 #. Translators: the current search match, "3 of 12".
-#: apps/text-editor/src/doc.rs:868
+#: apps/text-editor/src/doc.rs:1033
 msgid "{current} of {n}"
 msgstr "{current} sur {n}"
 
-#: apps/text-editor/src/doc.rs:961
+#: apps/text-editor/src/doc.rs:1126
 msgid "Replaced {n} occurrence"
 msgid_plural "Replaced {n} occurrences"
 msgstr[0] "{n} occurrence remplacée"
 msgstr[1] "{n} occurrences remplacées"
 
-#: apps/text-editor/src/doc.rs:1135
+#: apps/text-editor/src/doc.rs:1300
 msgid "The file has been deleted from disk. Saving will recreate it."
 msgstr "Le fichier a été supprimé du disque. L’enregistrement le recréera."
 
-#: apps/text-editor/src/doc.rs:1137
+#: apps/text-editor/src/doc.rs:1302
 msgid "The file has changed on disk."
 msgstr "Le fichier a été modifié sur le disque."
 
-#: apps/text-editor/src/doc.rs:1162
+#: apps/text-editor/src/doc.rs:1327
 msgid "Could not reload: {}"
 msgstr "Impossible de recharger : {}"
 
@@ -17755,6 +17765,38 @@ msgstr ""
 "Le schéma de paramètres org.gnome.TextEditor n’est pas installé ; les "
 "modifications ne durent que jusqu’à la fermeture de l’éditeur."
 
+#: apps/text-editor/src/preview.rs:149
+msgid "Pictures from the web are not shown"
+msgstr "Les images provenant du Web ne sont pas affichées"
+
+#: apps/text-editor/src/preview.rs:150
+msgid "_Show"
+msgstr "_Afficher"
+
+#: apps/text-editor/src/preview.rs:305 apps/text-editor/src/preview.rs:317
+msgid "Preview Unavailable"
+msgstr "Aperçu indisponible"
+
+#: apps/text-editor/src/preview.rs:306
+msgid ""
+"The preview is shown only inside WebKit’s sandbox, which this system does "
+"not allow Text Editor to start. See if its AppArmor profile is installed and "
+"loaded."
+msgstr "L’aperçu ne s’affiche que dans le bac à sable de WebKit, que ce système n’autorise pas l’Éditeur de texte à démarrer. Vérifiez que son profil AppArmor est installé et chargé."
+
+#: apps/text-editor/src/preview.rs:318
+msgid "This document could not be shown."
+msgstr "Ce document n’a pas pu être affiché."
+
+#: apps/text-editor/src/preview.rs:411 apps/text-editor/src/shortcuts.rs:64
+#: apps/text-editor/src/window.rs:189
+msgid "Markdown Preview"
+msgstr "Aperçu Markdown"
+
+#: apps/text-editor/src/preview.rs:455
+msgid "Preview Stopped"
+msgstr "Aperçu arrêté"
+
 #: apps/text-editor/src/shortcuts.rs:24
 msgid "Tabs"
 msgstr "Onglets"
@@ -17767,8 +17809,8 @@ msgstr "Indenter"
 msgid "Unindent"
 msgstr "Désindenter"
 
-#: apps/text-editor/src/shortcuts.rs:40 apps/text-editor/src/window.rs:202
-#: apps/text-editor/src/window.rs:222
+#: apps/text-editor/src/shortcuts.rs:40 apps/text-editor/src/window.rs:221
+#: apps/text-editor/src/window.rs:241
 msgid "Go to Line"
 msgstr "Aller à la ligne"
 
@@ -17784,67 +17826,71 @@ msgstr "Correspondance suivante depuis la barre de recherche"
 msgid "Previous Match from the Find Bar"
 msgstr "Correspondance précédente depuis la barre de recherche"
 
-#: apps/text-editor/src/window.rs:39
+#: apps/text-editor/src/window.rs:42
 msgid "Unsaved Changes"
 msgstr "Modifications non enregistrées"
 
-#: apps/text-editor/src/window.rs:42
+#: apps/text-editor/src/window.rs:45
 msgid "Enter a line number, or line:column"
 msgstr "Saisissez un numéro de ligne, ou ligne:colonne"
 
-#: apps/text-editor/src/window.rs:53
+#: apps/text-editor/src/window.rs:56
 msgid "Find and _Replace…"
 msgstr "Rechercher et _remplacer…"
 
-#: apps/text-editor/src/window.rs:54
+#: apps/text-editor/src/window.rs:57
 msgid "_Go to Line…"
 msgstr "_Aller à la ligne…"
 
-#: apps/text-editor/src/window.rs:68
+#: apps/text-editor/src/window.rs:60
+msgid "Markdown Pre_view"
+msgstr "Aperçu Mark_down"
+
+#: apps/text-editor/src/window.rs:76
 msgid "_About Text Editor"
 msgstr "À _propos d’Éditeur de texte"
 
-#: apps/text-editor/src/window.rs:81
+#: apps/text-editor/src/window.rs:89
 msgid "Line Ending"
 msgstr "Fin de ligne"
 
-#: apps/text-editor/src/window.rs:103
+#: apps/text-editor/src/window.rs:111
 msgid "Search documents"
 msgstr "Rechercher des documents"
 
-#: apps/text-editor/src/window.rs:105
+#: apps/text-editor/src/window.rs:113
 msgid "Search Recent Documents"
 msgstr "Rechercher dans les documents récents"
 
-#: apps/text-editor/src/window.rs:110
+#: apps/text-editor/src/window.rs:118
 msgid "No Recent Documents"
 msgstr "Aucun document récent"
 
-#: apps/text-editor/src/window.rs:123
+#: apps/text-editor/src/window.rs:131
 msgid "_Browse Files…"
 msgstr "_Parcourir les fichiers…"
 
-#: apps/text-editor/src/window.rs:197
+#: apps/text-editor/src/window.rs:216
 msgid "Line or Line:Column"
 msgstr "Ligne ou ligne:colonne"
 
-#: apps/text-editor/src/window.rs:220
+#: apps/text-editor/src/window.rs:239
 msgid "Ln 1, Col 1"
 msgstr "Ln 1, Col 1"
 
-#: apps/text-editor/src/window.rs:229
+#: apps/text-editor/src/window.rs:248
 msgid "Encoding and Line Ending"
 msgstr "Encodage et fin de ligne"
 
-#: apps/text-editor/src/window.rs:697
+#: apps/text-editor/src/window.rs:734
 msgid "Could not open “{name}”: {error}"
 msgstr "Impossible d’ouvrir « {name} » : {error}"
 
-#: apps/text-editor/src/window.rs:727
+#: apps/text-editor/src/window.rs:764
 msgid "Open Files"
 msgstr "Ouvrir des fichiers"
 
-#: apps/text-editor/src/window.rs:780
+#: apps/text-editor/src/window.rs:817
 msgid ""
 "The document could not be saved in its original encoding and was saved as "
 "UTF-8"
@@ -17852,47 +17898,47 @@ msgstr ""
 "Le document n’a pas pu être enregistré dans son encodage d’origine et a été "
 "enregistré en UTF-8"
 
-#: apps/text-editor/src/window.rs:787
+#: apps/text-editor/src/window.rs:824
 msgid "Could not save “{}”: {}"
 msgstr "Impossible d’enregistrer « {} » : {}"
 
-#: apps/text-editor/src/window.rs:832
+#: apps/text-editor/src/window.rs:869
 msgid "{} ({}) — Text Editor"
 msgstr "{} ({}) — Éditeur de texte"
 
-#: apps/text-editor/src/window.rs:840
+#: apps/text-editor/src/window.rs:877
 msgid "{} — Text Editor"
 msgstr "{} — Éditeur de texte"
 
-#: apps/text-editor/src/window.rs:855
+#: apps/text-editor/src/window.rs:892
 msgid "Spaces: {}"
 msgstr "Espaces : {}"
 
-#: apps/text-editor/src/window.rs:857
+#: apps/text-editor/src/window.rs:894
 msgid "Tab Width: {}"
 msgstr "Largeur des tabulations : {}"
 
-#: apps/text-editor/src/window.rs:864
+#: apps/text-editor/src/window.rs:901
 msgid "Reset Zoom, now {zoom}"
 msgstr "Réinitialiser le zoom, actuellement {zoom}"
 
-#: apps/text-editor/src/window.rs:869
+#: apps/text-editor/src/window.rs:910
 msgid "Ln {l}, Col {c}"
 msgstr "Ln {l}, Col {c}"
 
-#: apps/text-editor/src/window.rs:871
+#: apps/text-editor/src/window.rs:912
 msgid " (BOM)"
 msgstr " (BOM)"
 
-#: apps/text-editor/src/window.rs:957
+#: apps/text-editor/src/window.rs:998
 msgid "Save Changes to “{}”?"
 msgstr "Enregistrer les modifications de « {} » ?"
 
-#: apps/text-editor/src/window.rs:958
+#: apps/text-editor/src/window.rs:999
 msgid "Unsaved changes will be permanently lost."
 msgstr "Les modifications non enregistrées seront définitivement perdues."
 
-#: apps/text-editor/src/window.rs:964
+#: apps/text-editor/src/window.rs:1005
 msgid ""
 "These documents have unsaved changes:\n"
 "{documents}\n"
@@ -17902,11 +17948,11 @@ msgstr ""
 "{documents}\n"
 "Les modifications non enregistrées seront définitivement perdues."
 
-#: apps/text-editor/src/window.rs:977
+#: apps/text-editor/src/window.rs:1018
 msgid "_Discard All"
 msgstr "_Tout abandonner"
 
-#: apps/text-editor/src/window.rs:982
+#: apps/text-editor/src/window.rs:1023
 msgid "_Save All"
 msgstr "_Tout enregistrer"
 
@@ -19358,7 +19404,7 @@ msgstr "{host} souhaite utiliser votre microphone"
 msgid "{host} wants to use additional permissions"
 msgstr "{host} souhaite utiliser des permissions supplémentaires"
 
-#: apps/web/src/sandbox.rs:182
+#: apps/web/src/sandbox.rs:27
 msgid ""
 "{app_name} shows web content only inside WebKit’s sandbox, which needs "
 "unprivileged user namespaces."
@@ -19366,7 +19412,7 @@ msgstr ""
 "{app_name} n’affiche le contenu web que dans le bac à sable de WebKit, qui "
 "nécessite les espaces de noms utilisateur non privilégiés."
 
-#: apps/web/src/sandbox.rs:202
+#: apps/web/src/sandbox.rs:47
 msgid ""
 "Creating one failed on this system, so web content cannot be shown safely. "
 "Check your security policy (AppArmor, SELinux, seccomp), then start "
@@ -19376,7 +19422,7 @@ msgstr ""
 "peut donc pas être affiché en toute sécurité. Vérifiez votre politique de "
 "sécurité (AppArmor, SELinux, seccomp), puis relancez {app_name}."
 
-#: apps/web/src/sandbox.rs:254
+#: apps/web/src/sandbox.rs:99
 msgid "Web Content Sandbox Unavailable"
 msgstr "Bac à sable du contenu web indisponible"
 

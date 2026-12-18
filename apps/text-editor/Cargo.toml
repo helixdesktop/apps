@@ -20,3 +20,6 @@ serde_json.workspace = true
 encoding_rs = "0.8"
 chardetng = "0.1"
 regex = "1"
+comrak = { version = "1", default-features = false, features = ["shortcodes"] }
+ammonia = "4"
+webkit6 = "0.4"
