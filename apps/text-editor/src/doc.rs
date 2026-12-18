@@ -8,6 +8,8 @@ use std::rc::{Rc, Weak};
 
 use crate::app::App;
 use crate::encoding::{self, TextFormat};
+use crate::markdown::{self, Link};
+use crate::preview::{self, Preview};
 use crate::search::{self, Matcher, SearchOptions};
 use crate::settings::Settings;
 use crate::textops::{self, Indent};
@@ -37,6 +39,10 @@ pub struct Doc {
     pub buffer: gtk::TextBuffer,
     pub view: EditorView,
     pub gutter: LineGutter,
+    /// The editor and, beside it, the Markdown preview when shown.
+    panes: gtk::Paned,
+    scroller: gtk::ScrolledWindow,
+    preview: RefCell<Option<Rc<Preview>>>,
     /// The tab's content; a breakpoint bin so the find bar can adapt to
     /// the tab's width.
     pub root: adw::BreakpointBin,
@@ -116,6 +122,30 @@ fn style_match_tags(match_tag: &gtk::TextTag, current_tag: &gtk::TextTag) {
         });
         *id.borrow_mut() = Some(handler);
     }
+}
+
+/// Ctrl+scroll over `widget` zooms all editors.
+pub fn zoom_on_scroll(widget: &impl IsA<gtk::Widget>) {
+    let scroll = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);
+    scroll.set_propagation_phase(gtk::PropagationPhase::Capture);
+    scroll.connect_scroll(|c, _, dy| {
+        let ctrl = c
+            .current_event_state()
+            .contains(gdk::ModifierType::CONTROL_MASK);
+        if !ctrl || dy == 0.0 {
+            return glib::Propagation::Proceed;
+        }
+        let action = if dy < 0.0 {
+            "app.zoom-in"
+        } else {
+            "app.zoom-out"
+        };
+        if let Some(w) = c.widget() {
+            w.activate_action(action, None).ok();
+        }
+        glib::Propagation::Stop
+    });
+    widget.add_controller(scroll);
 }
 
 impl Doc {
@@ -224,7 +254,14 @@ impl Doc {
         let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
         content.append(&banner);
         content.append(&find_revealer);
-        content.append(&scroller);
+        let panes = gtk::Paned::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .start_child(&scroller)
+            .shrink_start_child(false)
+            .shrink_end_child(false)
+            .vexpand(true)
+            .build();
+        content.append(&panes);
         let root = adw::BreakpointBin::builder()
             .child(&content)
             .width_request(300)
@@ -238,6 +275,14 @@ impl Doc {
             adw::LengthUnit::Sp,
         ));
         narrow.add_setter(&count, "visible", Some(&false.to_value()));
+        // No room for two panes: the preview takes the editor's place
+        // (`arrange`). Of the breakpoints that match, the last one added
+        // applies.
+        root.add_breakpoint(adw::Breakpoint::new(adw::BreakpointCondition::new_length(
+            adw::BreakpointConditionLengthType::MaxWidth,
+            640.0,
+            adw::LengthUnit::Sp,
+        )));
         root.add_breakpoint(narrow);
         view.set_gutter(gtk::TextWindowType::Left, Some(&gutter));
 
@@ -248,6 +293,9 @@ impl Doc {
             buffer,
             view,
             gutter,
+            panes,
+            scroller: scroller.clone(),
+            preview: RefCell::default(),
             root,
             file: RefCell::default(),
             format: Cell::default(),
@@ -333,7 +381,14 @@ impl Doc {
             move |_, _| f()
         });
         scroller.vadjustment().connect_value_changed({
-            let f = with_doc!(w, |d| d.gutter.queue_draw());
+            let f = with_doc!(w, |d| {
+                d.gutter.queue_draw();
+                d.scroll_preview();
+            });
+            move |_| f()
+        });
+        self.root.connect_current_breakpoint_notify({
+            let f = with_doc!(w, |d| d.arrange());
             move |_| f()
         });
         self.view.connect_notify_local(Some("wrap-mode"), {
@@ -364,27 +419,7 @@ impl Doc {
         self.view.add_controller(keys);
         helix_app_common::ime::track_composition(&self.view);
 
-        // Ctrl+scroll zooms.
-        let scroll = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);
-        scroll.set_propagation_phase(gtk::PropagationPhase::Capture);
-        scroll.connect_scroll(|c, _, dy| {
-            let ctrl = c
-                .current_event_state()
-                .contains(gdk::ModifierType::CONTROL_MASK);
-            if !ctrl || dy == 0.0 {
-                return glib::Propagation::Proceed;
-            }
-            let action = if dy < 0.0 {
-                "app.zoom-in"
-            } else {
-                "app.zoom-out"
-            };
-            if let Some(w) = c.widget() {
-                w.activate_action(action, None).ok();
-            }
-            glib::Propagation::Stop
-        });
-        self.view.add_controller(scroll);
+        zoom_on_scroll(&self.view);
 
         // Find bar.
         let find = &self.find;
@@ -552,7 +587,132 @@ impl Doc {
         )
     }
 
+    /// Whether this is a Markdown file, which can be previewed.
+    pub fn is_markdown(&self) -> bool {
+        self.file
+            .borrow()
+            .as_ref()
+            .and_then(|f| f.basename())
+            .is_some_and(|n| markdown::is_markdown_name(&n.to_string_lossy()))
+    }
+
+    pub fn has_preview(&self) -> bool {
+        self.preview.borrow().is_some()
+    }
+
+    /// Shows or closes the Markdown preview.
+    pub fn set_preview(self: &Rc<Self>, show: bool) {
+        if show == self.has_preview() {
+            return;
+        }
+        if show {
+            let w = self.weak();
+            let zoom = self
+                .app
+                .upgrade()
+                .map_or(1.0, |a| a.zoom_percent() as f64 / 100.0);
+            let p = Preview::new(zoom, move |link| {
+                if let Some(d) = w.upgrade() {
+                    d.follow(link);
+                }
+            });
+            p.show(self.text(), self.path());
+            self.panes.set_end_child(Some(&p.root));
+            let width = self.root.width();
+            if width > 0 {
+                self.panes.set_position(width / 2);
+            }
+            *self.preview.borrow_mut() = Some(p);
+            self.scroll_preview();
+        } else {
+            self.panes.set_end_child(gtk::Widget::NONE);
+            self.preview.take();
+        }
+        self.arrange();
+        if !show {
+            self.grab_focus();
+        }
+        self.notify_state();
+    }
+
+    /// Shows the editor, unless the preview needs its room.
+    fn arrange(&self) {
+        let narrow = self.root.current_breakpoint().is_some();
+        self.scroller.set_visible(!(narrow && self.has_preview()));
+    }
+
+    /// Closes a preview that covers the editor, for something that
+    /// happens in the editor.
+    pub fn uncover_editor(self: &Rc<Self>) {
+        if !self.scroller.is_visible() {
+            self.set_preview(false);
+        }
+    }
+
+    fn path(&self) -> Option<std::path::PathBuf> {
+        self.file.borrow().as_ref().and_then(|f| f.path())
+    }
+
+    fn update_preview(self: &Rc<Self>) {
+        if let Some(p) = self.preview.borrow().as_ref() {
+            let w = self.weak();
+            p.queue_update(move || w.upgrade().map(|d| (d.text(), d.path())));
+        }
+    }
+
+    /// Scrolls the preview to the editor's first line shown.
+    fn scroll_preview(&self) {
+        let preview = self.preview.borrow();
+        let Some(p) = preview.as_ref() else { return };
+        let v = self.scroller.vadjustment();
+        let y = v.value();
+        p.scroll_to_line(if y <= 0.0 {
+            0.0
+        } else if y + v.page_size() >= v.upper() - 1.0 {
+            -1.0
+        } else {
+            let (it, top) = self.view.line_at_y(y as i32);
+            let (_, height) = self.view.line_yrange(&it);
+            let part = (y - top as f64) / height.max(1) as f64;
+            it.line() as f64 + 1.0 + part.clamp(0.0, 1.0)
+        });
+    }
+
+    /// Follows a link in the preview.
+    fn follow(self: &Rc<Self>, link: Link) {
+        let Some(app) = self.app.upgrade() else {
+            return;
+        };
+        match link {
+            Link::Web(uri) => helix_app_common::links::launch(&self.root, &uri),
+            Link::File(path) => {
+                let w = self.weak();
+                glib::spawn_future_local(async move {
+                    let p = path.clone();
+                    let text = gio::spawn_blocking(move || !p.exists() || preview::is_text(&p))
+                        .await
+                        .unwrap_or(false);
+                    let Some(d) = w.upgrade() else { return };
+                    let name = path.file_name().unwrap_or_default().to_string_lossy();
+                    match app.window_of(&d) {
+                        // Says so itself if there is no such file.
+                        Some(win) if text => win.open_file(gio::File::for_path(&path)),
+                        _ => app.toast_for(&d, &trf!("“{}” is not a text file", name)),
+                    }
+                });
+            }
+            Link::Here => {}
+            Link::Refused => app.toast_for(self, tr("This link can’t be opened from the preview")),
+        }
+    }
+
     fn notify_state(self: &Rc<Self>) {
+        // Saved under another name.
+        if self.has_preview() && !self.is_markdown() {
+            self.set_preview(false);
+            return;
+        }
+        self.update_preview();
         if let Some(app) = self.app.upgrade() {
             app.doc_state_changed(self);
         }
@@ -565,6 +725,7 @@ impl Doc {
         if self.find.revealer.reveals_child() {
             self.queue_search_refresh();
         }
+        self.update_preview();
         if let Some(app) = self.app.upgrade() {
             app.schedule_autosave();
         }
@@ -582,6 +743,9 @@ impl Doc {
     }
 
     pub fn apply_settings(&self, s: &Settings) {
+        if let (Some(p), Some(app)) = (self.preview.borrow().as_ref(), self.app.upgrade()) {
+            p.set_zoom(app.zoom_percent() as f64 / 100.0);
+        }
         self.indent.set(s.indent());
         self.auto_indent.set(s.auto_indent);
         self.view.set_wrap_mode(if s.wrap_text {
@@ -757,6 +921,7 @@ impl Doc {
     // ---------------------------------------------------------------- find
 
     pub fn show_find(self: &Rc<Self>, replace: bool) {
+        self.uncover_editor();
         if let Some((s, e)) = self.buffer.selection_bounds() {
             if s.line() == e.line() {
                 self.find.entry.set_text(&self.buffer.text(&s, &e, true));
@@ -1168,6 +1333,7 @@ impl Doc {
 
     /// Stops monitoring (document closed).
     pub fn dispose(&self) {
+        self.preview.take();
         if let Some(m) = self.monitor.take() {
             m.cancel();
         }

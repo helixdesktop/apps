@@ -12,6 +12,7 @@ Simple text editor.
 ## Main windows
 - Editor window with tabs, search, and basic preferences.
 - Open / save dialogs.
+- A live preview of Markdown files beside the editor.
 
 ## Contracts used
 - XDG portals: FileChooser, OpenURI.
@@ -140,6 +141,37 @@ Simple text editor.
 - *Replace* replaces the current match and moves to the next; *Replace All*
   is a single undo step.
 
+### Markdown preview
+- For files named `*.md`, `.markdown`, `.mdown`, `.mkd`, `.mkdn`, `.mdwn` or
+  `.markdn` the header bar has a **Markdown Preview** toggle (also in the main
+  menu, and `Ctrl+Shift+P`). It is per document and not remembered; saving
+  under another kind of name closes it.
+- The preview is beside the editor, with a movable divider. In tabs narrower
+  than 640sp it takes the editor's place; *Find*, *Replace* and *Go to Line*
+  then close it.
+- It follows the text 200 ms after typing pauses, and scrolls so that its top
+  is the editor's first visible line (not the other way round).
+- **GitHub Flavored Markdown** (comrak, a port of cmark-gfm): tables, task
+  lists, strikethrough, autolinks, footnotes, alerts (`> [!NOTE]`), emoji
+  short codes, heading anchors, and raw HTML limited to the tags and
+  attributes GitHub allows. YAML front matter is left out. Not supported:
+  syntax colours in code blocks, math, Mermaid diagrams, and `@name`,
+  `#123` and commit links, which need a repository.
+- Looks like GitHub in the app's light, dark and high-contrast styles; the
+  editor's zoom and the desktop's text scaling apply.
+- **Pictures** are loaded from paths relative to the document (picture files
+  only). Pictures from the web are not loaded until *Show* is pressed in the
+  banner that says so, since loading them tells their servers that the
+  document was opened.
+- **Links**: within the page they scroll; web and mail links open in their
+  default application; text files open as tabs; other files are not opened.
+- **Security**: shown by WebKitGTK in its sandbox, with a content security
+  policy that allows no scripts, frames or forms, and an ephemeral network
+  session. As WebKit aborts the program when the sandbox can't start, that is
+  checked first (`helix_app_common::webkit_sandbox`) and the preview says so
+  instead. `/etc/apparmor.d/helix-text-editor` lets it start where user
+  namespaces are restricted.
+
 ### Go to line
 - `Ctrl+I` opens a popover with an entry accepting `LINE` or `LINE:COLUMN`;
   values are clamped to the document.
@@ -174,6 +206,7 @@ Without the schema installed, defaults are kept in memory.
 | `Ctrl+F` / `Ctrl+H` | Find / Replace |
 | `Ctrl+G` / `Ctrl+Shift+G` | Next / previous match |
 | `Ctrl+I` | Go to line |
+| `Ctrl+Shift+P` | Markdown preview |
 | `Ctrl++` / `Ctrl+-` / `Ctrl+0` | Zoom in / out / reset |
 | `Ctrl+PgUp` / `Ctrl+PgDn`, `Alt+1…9` | Switch tabs (TabView) |
 | `Ctrl+,` | Preferences |

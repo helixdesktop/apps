@@ -1,0 +1,56 @@
+/* The Markdown preview: GitHub's proportions in Helix's own rules (CC0).
+   The colours (--bg …) come from `palette` in markdown.rs. */
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 system-ui, "Adwaita Sans", "Cantarell", "Noto Sans", sans-serif;
+  overflow-wrap: break-word;
+}
+main { max-width: 980px; margin: 0 auto; padding: 24px 32px 48px; box-sizing: border-box; }
+main > :first-child { margin-top: 0; }
+p, blockquote, ul, ol, dl, table, pre, details, .markdown-alert { margin: 0 0 16px; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a.anchor { display: none; }
+h1, h2, h3, h4, h5, h6 { margin: 24px 0 16px; font-weight: 600; line-height: 1.25; }
+h1 { font-size: 2em; padding-bottom: .3em; border-bottom: 1px solid var(--rule); }
+h2 { font-size: 1.5em; padding-bottom: .3em; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1em; }
+h5 { font-size: .875em; }
+h6 { font-size: .85em; color: var(--muted); }
+hr { height: 4px; margin: 24px 0; border: 0; background: var(--rule); }
+ul, ol { padding-inline-start: 2em; }
+ul ul, ul ol, ol ul, ol ol { margin-bottom: 0; }
+li + li { margin-top: .25em; }
+li > p { margin-top: 16px; }
+.task-list-item { list-style: none; }
+.task-list-item > input, .task-list-item > p > input { margin: 0 .2em .25em -1.4em; vertical-align: middle; }
+blockquote { padding: 0 1em; color: var(--muted); border-inline-start: .25em solid var(--rule); }
+blockquote > :last-child, .markdown-alert > :last-child { margin-bottom: 0; }
+code, kbd, pre, samp, tt { font-family: ui-monospace, "Adwaita Mono", "Noto Sans Mono", monospace; }
+code, tt { font-size: 85%; padding: .2em .4em; border-radius: 6px; background: var(--code); white-space: break-spaces; }
+pre { padding: 16px; overflow: auto; font-size: 85%; line-height: 1.45; border-radius: 6px; background: var(--subtle); }
+pre code { font-size: 100%; padding: 0; background: none; white-space: pre; }
+kbd {
+  display: inline-block; padding: 4px 5px; font-size: 11px; line-height: 10px; vertical-align: middle;
+  color: var(--fg); background: var(--subtle); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 6px;
+}
+table { display: block; width: max-content; max-width: 100%; overflow: auto; border-spacing: 0; border-collapse: collapse; }
+th { font-weight: 600; }
+th, td { padding: 6px 13px; border: 1px solid var(--rule); }
+tbody tr:nth-child(2n) { background: var(--subtle); }
+img { max-width: 100%; box-sizing: content-box; }
+summary { cursor: pointer; }
+.markdown-alert { padding: 8px 16px; border-inline-start: .25em solid var(--kind); }
+.markdown-alert-title { font-weight: 500; color: var(--kind); }
+.markdown-alert-note { --kind: var(--note); }
+.markdown-alert-tip { --kind: var(--tip); }
+.markdown-alert-important { --kind: var(--important); }
+.markdown-alert-warning { --kind: var(--warning); }
+.markdown-alert-caution { --kind: var(--caution); }
+.footnotes { margin-top: 24px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+:target { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }

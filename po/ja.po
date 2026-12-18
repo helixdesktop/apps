@@ -235,7 +235,7 @@ msgstr "ミュートまたはミュート解除"
 #: apps/settings/src/ui/netedit.rs:232 apps/settings/src/ui/power.rs:154
 #: apps/settings/src/ui/shortcuts.rs:16 apps/system-monitor/src/shortcuts.rs:25
 #: apps/system-monitor/src/ui.rs:510 apps/terminal/src/prefs_dialog.rs:18
-#: apps/terminal/src/shortcuts.rs:60 apps/text-editor/src/shortcuts.rs:68
+#: apps/terminal/src/shortcuts.rs:60 apps/text-editor/src/shortcuts.rs:69
 #: apps/video-player/src/ui.rs:173 apps/weather/src/ui.rs:1858
 #: apps/web/src/dialogs.rs:45 apps/web/src/shortcuts.rs:74
 #: crates/helix-app-common/src/shortcuts.rs:40
@@ -253,7 +253,7 @@ msgstr "ファイルを開く"
 #: apps/help/src/shortcuts.rs:52 apps/maps/src/shortcuts.rs:14
 #: apps/music/src/shortcuts.rs:41 apps/settings/src/ui/shortcuts.rs:18
 #: apps/system-monitor/src/shortcuts.rs:33 apps/terminal/src/shortcuts.rs:63
-#: apps/text-editor/src/shortcuts.rs:71 apps/video-player/src/ui.rs:177
+#: apps/text-editor/src/shortcuts.rs:72 apps/video-player/src/ui.rs:177
 #: apps/weather/src/ui.rs:1863 apps/web/src/shortcuts.rs:77
 #: crates/helix-app-common/src/shortcuts.rs:42
 msgid "Keyboard Shortcuts"
@@ -291,7 +291,7 @@ msgstr "終了"
 msgid "Open"
 msgstr "開く"
 
-#: apps/audio-player/src/ui.rs:219 apps/text-editor/src/window.rs:135
+#: apps/audio-player/src/ui.rs:219 apps/text-editor/src/window.rs:143
 msgid "Open a File"
 msgstr "ファイルを開く"
 
@@ -327,8 +327,8 @@ msgstr "オーディオプレーヤーについて(_A)"
 #: apps/screenshot/src/annotate/window.rs:437 apps/settings/src/ui/mod.rs:220
 #: apps/settings/src/ui/mod.rs:222 apps/system-monitor/src/ui.rs:260
 #: apps/system-monitor/src/ui.rs:262 apps/terminal/src/window.rs:301
-#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:149
-#: apps/text-editor/src/window.rs:151 apps/tour/src/ui.rs:330
+#: apps/terminal/src/window.rs:305 apps/text-editor/src/window.rs:157
+#: apps/text-editor/src/window.rs:159 apps/tour/src/ui.rs:330
 #: apps/tour/src/ui.rs:332 apps/video-player/src/ui.rs:321
 #: apps/video-player/src/ui.rs:325 apps/weather/src/ui.rs:302
 #: apps/weather/src/ui.rs:304 apps/web/src/window.rs:435
@@ -1038,7 +1038,7 @@ msgstr "プログラミングモード"
 #: apps/music/src/shortcuts.rs:40 apps/system-monitor/src/shortcuts.rs:32
 #: apps/system-monitor/src/ui.rs:472 apps/terminal/src/prefs_dialog.rs:15
 #: apps/terminal/src/shortcuts.rs:62 apps/text-editor/src/prefs.rs:54
-#: apps/text-editor/src/shortcuts.rs:70 apps/web/src/dialogs.rs:40
+#: apps/text-editor/src/shortcuts.rs:71 apps/web/src/dialogs.rs:40
 #: apps/web/src/shortcuts.rs:76
 msgid "Preferences"
 msgstr "設定"
@@ -1071,7 +1071,7 @@ msgstr "履歴を消去(_C)"
 #: apps/document-scanner/src/ui.rs:174 apps/document-scanner/src/ui.rs:190
 #: apps/files/src/ui/window.rs:232 apps/maps/src/ui.rs:485
 #: apps/music/src/ui.rs:467 apps/system-monitor/src/ui.rs:247
-#: apps/terminal/src/window.rs:295 apps/text-editor/src/window.rs:63
+#: apps/terminal/src/window.rs:295 apps/text-editor/src/window.rs:71
 #: apps/web/src/window.rs:263
 msgid "_Preferences"
 msgstr "設定(_P)"
@@ -1146,7 +1146,7 @@ msgstr "計算(_A)"
 #: apps/settings/src/ui/printers.rs:606 apps/settings/src/ui/users.rs:642
 #: apps/settings/src/ui/wifi.rs:587 apps/system-monitor/src/dialogs.rs:142
 #: apps/system-monitor/src/dialogs.rs:290 apps/terminal/src/window.rs:1306
-#: apps/text-editor/src/window.rs:973 apps/web/src/app.rs:954
+#: apps/text-editor/src/window.rs:1014 apps/web/src/app.rs:954
 #: apps/web/src/dialogs.rs:426 apps/web/src/dialogs.rs:464
 #: apps/web/src/dialogs.rs:720 apps/web/src/dialogs.rs:941
 #: apps/web/src/dialogs.rs:1143 apps/web/src/tab.rs:1163
@@ -1400,14 +1400,14 @@ msgstr "キャンセル"
 #: apps/calendar/src/editor.rs:467 apps/document-scanner/src/shortcuts.rs:21
 #: apps/document-scanner/src/ui.rs:323
 #: apps/screenshot/src/annotate/shortcuts.rs:63
-#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:144
-#: apps/text-editor/src/window.rs:181 apps/text-editor/src/window.rs:183
+#: apps/text-editor/src/shortcuts.rs:16 apps/text-editor/src/window.rs:152
+#: apps/text-editor/src/window.rs:199 apps/text-editor/src/window.rs:201
 #: apps/web/src/tab.rs:196
 msgid "Save"
 msgstr "保存"
 
 #: apps/calendar/src/editor.rs:478 apps/maps/src/ui.rs:2237
-#: apps/maps/src/ui.rs:2341 apps/text-editor/src/doc.rs:190
+#: apps/maps/src/ui.rs:2341 apps/text-editor/src/doc.rs:220
 #: apps/tour/src/ui.rs:267
 msgid "Close"
 msgstr "閉じる"
@@ -1661,7 +1661,7 @@ msgstr "{display} を表示"
 #: apps/calendar/src/manage.rs:297 apps/clocks/src/ui.rs:1460
 #: apps/contacts/src/editor.rs:302 apps/disk-usage/src/ui.rs:1005
 #: apps/disks/src/ui.rs:1640 apps/files/src/sorting.rs:43
-#: apps/files/src/ui/tab.rs:269 apps/settings/src/ui/netedit.rs:235
+#: apps/files/src/ui/tab.rs:281 apps/settings/src/ui/netedit.rs:235
 #: apps/settings/src/ui/users.rs:81
 msgid "Name"
 msgstr "名前"
@@ -1918,7 +1918,7 @@ msgstr "時刻カーソルの位置に新しい予定"
 #: apps/image-viewer/src/shortcuts.rs:42 apps/image-viewer/src/ui.rs:443
 #: apps/maps/src/shortcuts.rs:24 apps/screenshot/src/annotate/shortcuts.rs:67
 #: apps/terminal/src/shortcuts.rs:51 apps/terminal/src/window.rs:195
-#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:161
+#: apps/text-editor/src/shortcuts.rs:59 apps/text-editor/src/window.rs:169
 #: apps/web/src/shortcuts.rs:62 apps/web/src/window.rs:417
 msgid "Zoom In"
 msgstr "拡大"
@@ -1928,14 +1928,14 @@ msgstr "拡大"
 #: apps/image-viewer/src/shortcuts.rs:45 apps/image-viewer/src/ui.rs:425
 #: apps/maps/src/shortcuts.rs:28 apps/screenshot/src/annotate/shortcuts.rs:70
 #: apps/terminal/src/shortcuts.rs:54 apps/terminal/src/window.rs:193
-#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:152
+#: apps/text-editor/src/shortcuts.rs:62 apps/text-editor/src/window.rs:160
 #: apps/web/src/shortcuts.rs:66 apps/web/src/window.rs:416
 msgid "Zoom Out"
 msgstr "縮小"
 
 #: apps/calendar/src/shortcuts.rs:47 apps/terminal/src/shortcuts.rs:55
 #: apps/terminal/src/window.rs:309 apps/text-editor/src/shortcuts.rs:63
-#: apps/text-editor/src/window.rs:157 apps/web/src/shortcuts.rs:69
+#: apps/text-editor/src/window.rs:165 apps/web/src/shortcuts.rs:69
 #: apps/web/src/window.rs:421 apps/web/src/window.rs:423
 msgid "Reset Zoom"
 msgstr "ズームをリセット"
@@ -1986,7 +1986,7 @@ msgstr "インポート(_I)…"
 #: apps/calendar/src/ui.rs:291 apps/contacts/src/ui.rs:206
 #: apps/files/src/ui/window.rs:233 apps/maps/src/ui.rs:486
 #: apps/settings/src/ui/mod.rs:214 apps/terminal/src/window.rs:296
-#: apps/text-editor/src/window.rs:65 apps/web/src/window.rs:222
+#: apps/text-editor/src/window.rs:73 apps/web/src/window.rs:222
 #: apps/web/src/window.rs:265 crates/helix-app-common/src/shortcuts.rs:25
 msgid "_Keyboard Shortcuts"
 msgstr "キーボードショートカット(_K)"
@@ -2004,7 +2004,7 @@ msgid "Search Events"
 msgstr "予定を検索"
 
 #: apps/calendar/src/ui.rs:371 apps/files/src/ui/dialogs.rs:539
-#: apps/files/src/ui/tab.rs:1170 apps/settings/src/ui/mod.rs:246
+#: apps/files/src/ui/tab.rs:1219 apps/settings/src/ui/mod.rs:246
 #: apps/settings/src/ui/picker.rs:115 apps/web/src/dialogs.rs:752
 #: apps/web/src/window.rs:2378
 msgid "No Results Found"
@@ -2396,7 +2396,7 @@ msgstr "カウントダウンをキャンセルしました"
 
 #: apps/camera/src/ui.rs:859 apps/files/src/ui/dialogs.rs:565
 #: apps/files/src/ui/sidebar.rs:564 apps/files/src/ui/window.rs:1760
-#: apps/help/src/ui.rs:197 apps/text-editor/src/window.rs:131
+#: apps/help/src/ui.rs:197 apps/text-editor/src/window.rs:139
 msgid "_Open"
 msgstr "開く(_O)"
 
@@ -2600,8 +2600,8 @@ msgid "Character map and emoji picker"
 msgstr "文字マップと絵文字ピッカー"
 
 #: apps/characters/src/ui.rs:199 apps/contacts/src/ui.rs:1102
-#: apps/files/src/ui/tab.rs:1415 apps/logs/src/ui.rs:719
-#: apps/text-editor/src/doc.rs:866
+#: apps/files/src/ui/tab.rs:1464 apps/logs/src/ui.rs:719
+#: apps/text-editor/src/doc.rs:1031
 msgid "No results"
 msgstr "結果なし"
 
@@ -3829,7 +3829,7 @@ msgstr "この連絡先への変更は保存されていません。"
 #: apps/contacts/src/ui.rs:1511 apps/document-scanner/src/ui.rs:1265
 #: apps/document-scanner/src/ui.rs:1379
 #: apps/screenshot/src/annotate/window.rs:1667
-#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:979
+#: apps/settings/src/ui/greeter.rs:143 apps/text-editor/src/window.rs:1020
 msgid "_Discard"
 msgstr "破棄(_D)"
 
@@ -3988,7 +3988,7 @@ msgid "storage"
 msgstr "ストレージ"
 
 #: apps/disk-usage/src/mounts.rs:155 apps/files/src/pathbar.rs:25
-#: apps/files/src/pathbar.rs:112 apps/files/src/ui/tab.rs:1469
+#: apps/files/src/pathbar.rs:112 apps/files/src/ui/tab.rs:1518
 #: apps/files/src/ui/window.rs:140 apps/settings/src/bluez.rs:229
 msgid "Computer"
 msgstr "コンピューター"
@@ -4185,7 +4185,7 @@ msgstr[0] "{n} 項目"
 
 #: apps/disk-usage/src/ui.rs:1006 apps/disks/src/ui.rs:358
 #: apps/disks/src/ui.rs:453 apps/files/src/sorting.rs:44
-#: apps/files/src/ui/properties.rs:185 apps/files/src/ui/tab.rs:270
+#: apps/files/src/ui/properties.rs:185 apps/files/src/ui/tab.rs:282
 #: apps/fonts/src/fontinfo.rs:314 apps/music/src/details.rs:137
 msgid "Size"
 msgstr "サイズ"
@@ -4198,7 +4198,7 @@ msgstr "内容"
 
 #: apps/disk-usage/src/ui.rs:1008 apps/document-viewer/src/dialogs.rs:104
 #: apps/files/src/sorting.rs:46 apps/files/src/ui/properties.rs:234
-#: apps/files/src/ui/tab.rs:272 apps/image-viewer/src/ui.rs:585
+#: apps/files/src/ui/tab.rs:284 apps/image-viewer/src/ui.rs:585
 msgid "Modified"
 msgstr "更新日時"
 
@@ -5301,7 +5301,7 @@ msgstr "ボリューム名"
 
 #: apps/disks/src/ui.rs:1365 apps/disks/src/ui.rs:1634
 #: apps/disks/src/ui.rs:1906 apps/files/src/sorting.rs:45
-#: apps/files/src/ui/properties.rs:177 apps/files/src/ui/tab.rs:271
+#: apps/files/src/ui/properties.rs:177 apps/files/src/ui/tab.rs:283
 #: apps/settings/src/ui/bluetooth.rs:513 apps/settings/src/ui/network.rs:529
 #: apps/system-monitor/src/fs_view.rs:25
 msgid "Type"
@@ -5871,7 +5871,7 @@ msgstr "スキャナーを再検出"
 msgid "Document"
 msgstr "ドキュメント"
 
-#: apps/document-scanner/src/shortcuts.rs:20 apps/text-editor/src/doc.rs:490
+#: apps/document-scanner/src/shortcuts.rs:20 apps/text-editor/src/doc.rs:525
 msgid "New Document"
 msgstr "新しいドキュメント"
 
@@ -6131,7 +6131,7 @@ msgstr "保存されていないドキュメントは完全に失われます。
 #: apps/document-scanner/src/ui.rs:1266
 #: apps/screenshot/src/annotate/window.rs:440
 #: apps/screenshot/src/annotate/window.rs:1668
-#: apps/text-editor/src/window.rs:142 apps/text-editor/src/window.rs:982
+#: apps/text-editor/src/window.rs:150 apps/text-editor/src/window.rs:1023
 msgid "_Save"
 msgstr "保存(_S)"
 
@@ -6554,18 +6554,18 @@ msgstr "検索と選択"
 #: apps/document-viewer/src/shortcuts.rs:20 apps/terminal/src/shortcuts.rs:37
 #: apps/terminal/src/shortcuts.rs:39 apps/terminal/src/window.rs:325
 #: apps/terminal/src/window.rs:443 apps/terminal/src/window.rs:446
-#: apps/text-editor/src/doc.rs:164 apps/text-editor/src/doc.rs:168
+#: apps/text-editor/src/doc.rs:194 apps/text-editor/src/doc.rs:198
 #: apps/text-editor/src/shortcuts.rs:46 apps/web/src/shortcuts.rs:48
 msgid "Find"
 msgstr "検索"
 
-#: apps/document-viewer/src/shortcuts.rs:21 apps/text-editor/src/doc.rs:173
+#: apps/document-viewer/src/shortcuts.rs:21 apps/text-editor/src/doc.rs:203
 #: apps/text-editor/src/shortcuts.rs:48 apps/web/src/shortcuts.rs:49
 #: apps/web/src/window.rs:557
 msgid "Next Match"
 msgstr "次の一致"
 
-#: apps/document-viewer/src/shortcuts.rs:22 apps/text-editor/src/doc.rs:172
+#: apps/document-viewer/src/shortcuts.rs:22 apps/text-editor/src/doc.rs:202
 #: apps/text-editor/src/shortcuts.rs:49 apps/web/src/shortcuts.rs:50
 #: apps/web/src/window.rs:556
 msgid "Previous Match"
@@ -6650,7 +6650,7 @@ msgid "Current Page"
 msgstr "現在のページ"
 
 #: apps/document-viewer/src/ui.rs:283 apps/files/src/ui/window.rs:225
-#: apps/text-editor/src/window.rs:48 apps/web/src/window.rs:234
+#: apps/text-editor/src/window.rs:51 apps/web/src/window.rs:234
 msgid "New _Window"
 msgstr "新しいウィンドウ(_W)"
 
@@ -6706,7 +6706,7 @@ msgstr "ズームレベル"
 #: apps/document-viewer/src/ui.rs:364
 #: apps/screenshot/src/annotate/shortcuts.rs:72
 #: apps/settings/src/ui/access.rs:100 apps/settings/src/ui/access.rs:450
-#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:65
 msgid "Zoom"
 msgstr "ズーム"
 
@@ -6718,7 +6718,7 @@ msgstr "ドキュメントを開く"
 msgid "Drag and drop a PDF here, or choose one"
 msgstr "ここに PDF をドラッグ＆ドロップするか、ファイルを選択してください"
 
-#: apps/document-viewer/src/ui.rs:399 apps/text-editor/src/window.rs:136
+#: apps/document-viewer/src/ui.rs:399 apps/text-editor/src/window.rs:144
 msgid "Recent Documents"
 msgstr "最近使ったドキュメント"
 
@@ -6800,7 +6800,7 @@ msgid "No results found"
 msgstr "結果が見つかりません"
 
 #: apps/document-viewer/src/ui.rs:1645 apps/settings/src/ui/picker.rs:35
-#: apps/text-editor/src/doc.rs:869 apps/web/src/window.rs:2386
+#: apps/text-editor/src/doc.rs:1034 apps/web/src/window.rs:2386
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} 件の結果"
@@ -7139,13 +7139,13 @@ msgid "Recent"
 msgstr "最近使用したもの"
 
 #: apps/files/src/pathbar.rs:110 apps/files/src/ui/sidebar.rs:122
-#: apps/files/src/ui/tab.rs:1479 apps/settings/src/bluez.rs:235
+#: apps/files/src/ui/tab.rs:1528 apps/settings/src/bluez.rs:235
 #: apps/settings/src/panels.rs:64 apps/system-monitor/src/res_view.rs:385
 msgid "Network"
 msgstr "ネットワーク"
 
 #: apps/files/src/pathbar.rs:111 apps/files/src/ui/properties.rs:95
-#: apps/files/src/ui/sidebar.rs:87 apps/files/src/ui/tab.rs:135
+#: apps/files/src/ui/sidebar.rs:87 apps/files/src/ui/tab.rs:145
 #: apps/files/src/ui/window.rs:759
 msgid "Starred"
 msgstr "星付き"
@@ -7261,7 +7261,7 @@ msgstr "両方を残す(_B)"
 msgid "_Merge"
 msgstr "統合(_M)"
 
-#: apps/files/src/ui/dialogs.rs:333 apps/text-editor/src/doc.rs:209
+#: apps/files/src/ui/dialogs.rs:333 apps/text-editor/src/doc.rs:239
 msgid "_Replace"
 msgstr "置き換え(_R)"
 
@@ -7600,7 +7600,7 @@ msgstr "ウィンドウとタブ"
 
 #: apps/files/src/ui/shortcuts.rs:14 apps/terminal/src/shortcuts.rs:13
 #: apps/terminal/src/window.rs:275 apps/terminal/src/window.rs:278
-#: apps/text-editor/src/shortcuts.rs:13 apps/text-editor/src/window.rs:141
+#: apps/text-editor/src/shortcuts.rs:13 apps/text-editor/src/window.rs:149
 #: apps/web/src/overview.rs:91 apps/web/src/shortcuts.rs:10
 #: apps/web/src/tab.rs:359
 msgid "New Tab"
@@ -7677,7 +7677,7 @@ msgstr "編集"
 msgid "Invert Selection"
 msgstr "選択の切り替え"
 
-#: apps/files/src/ui/shortcuts.rs:71 apps/files/src/ui/tab.rs:169
+#: apps/files/src/ui/shortcuts.rs:71 apps/files/src/ui/tab.rs:179
 msgid "Cut"
 msgstr "切り取り"
 
@@ -7759,80 +7759,80 @@ msgstr "星を変更できませんでした: {}"
 msgid "Folder"
 msgstr "フォルダー"
 
-#: apps/files/src/ui/tab.rs:312
+#: apps/files/src/ui/tab.rs:324
 msgid "_Try Again"
 msgstr "再試行(_T)"
 
-#: apps/files/src/ui/tab.rs:322
+#: apps/files/src/ui/tab.rs:334
 msgid "Loading folder"
 msgstr "フォルダーを読み込み中"
 
-#: apps/files/src/ui/tab.rs:1114
+#: apps/files/src/ui/tab.rs:1163
 msgid "Unable to access location: {}"
 msgstr "場所にアクセスできません: {}"
 
-#: apps/files/src/ui/tab.rs:1147
+#: apps/files/src/ui/tab.rs:1196
 msgid "Unable to Open Folder"
 msgstr "フォルダーを開けません"
 
-#: apps/files/src/ui/tab.rs:1155
+#: apps/files/src/ui/tab.rs:1204
 msgid "Unable to open folder: {}"
 msgstr "フォルダーを開けません: {}"
 
-#: apps/files/src/ui/tab.rs:1172
+#: apps/files/src/ui/tab.rs:1221
 msgid "Try a different search."
 msgstr "別の検索語を試してください。"
 
-#: apps/files/src/ui/tab.rs:1175
+#: apps/files/src/ui/tab.rs:1224
 msgid "Starred Files Unavailable"
 msgstr "星付きファイルを利用できません"
 
-#: apps/files/src/ui/tab.rs:1177
+#: apps/files/src/ui/tab.rs:1226
 msgid "The stars GNOME Files keeps could not be read."
 msgstr "GNOME ファイルが保存している星を読み込めませんでした。"
 
-#: apps/files/src/ui/tab.rs:1180
+#: apps/files/src/ui/tab.rs:1229
 msgid "No Starred Files"
 msgstr "星付きファイルはありません"
 
-#: apps/files/src/ui/tab.rs:1182
+#: apps/files/src/ui/tab.rs:1231
 msgid "Files and folders you star appear here."
 msgstr "星を付けたファイルとフォルダーがここに表示されます。"
 
-#: apps/files/src/ui/tab.rs:1185
+#: apps/files/src/ui/tab.rs:1234
 msgid "Trash is Empty"
 msgstr "ゴミ箱は空です"
 
-#: apps/files/src/ui/tab.rs:1189
+#: apps/files/src/ui/tab.rs:1238
 msgid "Folder is Empty"
 msgstr "フォルダーは空です"
 
-#: apps/files/src/ui/tab.rs:1417
+#: apps/files/src/ui/tab.rs:1466
 msgid "Search finished: {n} item found"
 msgid_plural "Search finished: {n} items found"
 msgstr[0] "検索終了: {n} 個の項目が見つかりました"
 
-#: apps/files/src/ui/tab.rs:1443
+#: apps/files/src/ui/tab.rs:1492
 msgid "On This Computer"
 msgstr "このコンピューター"
 
-#: apps/files/src/ui/tab.rs:1475
+#: apps/files/src/ui/tab.rs:1524
 msgid "Networks"
 msgstr "ネットワーク"
 
-#: apps/files/src/ui/tab.rs:1480
+#: apps/files/src/ui/tab.rs:1529
 msgid "Browse the local network"
 msgstr "ローカルネットワークを閲覧します"
 
-#: apps/files/src/ui/tab.rs:1505
+#: apps/files/src/ui/tab.rs:1554
 msgid "Not mounted"
 msgstr "未マウント"
 
-#: apps/files/src/ui/tab.rs:1518
+#: apps/files/src/ui/tab.rs:1567
 msgid "Connect to Server"
 msgstr "サーバーへ接続"
 
-#: apps/files/src/ui/tab.rs:1522
+#: apps/files/src/ui/tab.rs:1571
 msgid "Server Address"
 msgstr "サーバーアドレス"
 
@@ -7841,7 +7841,7 @@ msgid "Enter a location"
 msgstr "場所を入力"
 
 #: apps/files/src/ui/window.rs:226 apps/terminal/src/window.rs:744
-#: apps/text-editor/src/window.rs:47
+#: apps/text-editor/src/window.rs:50
 msgid "New _Tab"
 msgstr "新しいタブ(_T)"
 
@@ -8522,7 +8522,7 @@ msgstr "{}: Mallard ページがありません"
 msgid "More Information"
 msgstr "詳細情報"
 
-#: apps/help/src/sandbox.rs:182
+#: apps/help/src/sandbox.rs:27
 msgid ""
 "{app_name} shows help pages only inside WebKit’s sandbox, which needs "
 "unprivileged user namespaces."
@@ -8530,7 +8530,7 @@ msgstr ""
 "{app_name} はヘルプページを WebKit のサンドボックス内でのみ表示します。これに"
 "は非特権ユーザー名前空間が必要です。"
 
-#: apps/help/src/sandbox.rs:184 apps/web/src/sandbox.rs:184
+#: apps/help/src/sandbox.rs:29 apps/web/src/sandbox.rs:29
 msgid ""
 "This system’s AppArmor policy restricts them "
 "(kernel.apparmor_restrict_unprivileged_userns = 1). An AppArmor profile for "
@@ -8543,7 +8543,7 @@ msgstr ""
 "ていません。プロファイルを読み込むか、このパスをプロファイルに追加してから、"
 "{app_name} を再起動してください。"
 
-#: apps/help/src/sandbox.rs:191 apps/web/src/sandbox.rs:191
+#: apps/help/src/sandbox.rs:36 apps/web/src/sandbox.rs:36
 msgid ""
 "This system’s AppArmor policy restricts them "
 "(kernel.apparmor_restrict_unprivileged_userns = 1), and no AppArmor profile "
@@ -8556,7 +8556,7 @@ msgstr ""
 "し、表示されているコマンドでインストールしてから、{app_name} を再起動してくだ"
 "さい。"
 
-#: apps/help/src/sandbox.rs:197 apps/web/src/sandbox.rs:197
+#: apps/help/src/sandbox.rs:42 apps/web/src/sandbox.rs:42
 msgid ""
 "They are disabled on this system (kernel.unprivileged_userns_clone or "
 "user.max_user_namespaces is 0). Ask your administrator to enable them, then "
@@ -8566,7 +8566,7 @@ msgstr ""
 "user.max_user_namespaces が 0)。管理者に有効にするよう依頼してから、"
 "{app_name} を再起動してください。"
 
-#: apps/help/src/sandbox.rs:202
+#: apps/help/src/sandbox.rs:47
 msgid ""
 "Creating one failed on this system, so help pages cannot be shown safely. "
 "Check your security policy (AppArmor, SELinux, seccomp), then start "
@@ -8577,51 +8577,52 @@ msgstr ""
 "再起動してください。"
 
 #. Translators: two sentences of the sandbox explanation; swap them if your language needs it.
-#: apps/help/src/sandbox.rs:209 apps/web/src/sandbox.rs:209
+#: apps/help/src/sandbox.rs:54 apps/web/src/sandbox.rs:54
 msgid "{lead} {rest}"
 msgstr "{lead}{rest}"
 
-#: apps/help/src/sandbox.rs:236 apps/web/src/sandbox.rs:236
+#: apps/help/src/sandbox.rs:81 apps/web/src/sandbox.rs:81
 msgid "Copied"
 msgstr "コピーしました"
 
-#: apps/help/src/sandbox.rs:254
+#: apps/help/src/sandbox.rs:99
 msgid "Help Content Sandbox Unavailable"
 msgstr "ヘルプコンテンツのサンドボックスを利用できません"
 
-#: apps/help/src/sandbox.rs:269 apps/web/src/sandbox.rs:269
+#: apps/help/src/sandbox.rs:114 apps/web/src/sandbox.rs:114
 msgid "Profile ({binary}.apparmor)"
 msgstr "プロファイル ({binary}.apparmor)"
 
-#: apps/help/src/sandbox.rs:275 apps/web/src/sandbox.rs:275
+#: apps/help/src/sandbox.rs:120 apps/web/src/sandbox.rs:120
 msgid "Show profile"
 msgstr "プロファイルを表示"
 
-#: apps/help/src/sandbox.rs:281 apps/web/src/sandbox.rs:281
+#: apps/help/src/sandbox.rs:126 apps/web/src/sandbox.rs:126
 msgid "Commands"
 msgstr "コマンド"
 
-#: apps/help/src/sandbox.rs:294 apps/web/src/sandbox.rs:294
+#: apps/help/src/sandbox.rs:139 apps/web/src/sandbox.rs:139
 msgid "Copy Profile"
 msgstr "プロファイルをコピー"
 
-#: apps/help/src/sandbox.rs:296 apps/web/src/sandbox.rs:296
+#: apps/help/src/sandbox.rs:141 apps/web/src/sandbox.rs:141
 msgid "Copy Commands"
 msgstr "コマンドをコピー"
 
-#: apps/help/src/sandbox.rs:300 apps/web/src/sandbox.rs:300
+#: apps/help/src/sandbox.rs:145 apps/web/src/sandbox.rs:145
 msgid "_Quit"
 msgstr "終了(_Q)"
 
-#: apps/help/src/sandbox.rs:336 apps/web/src/sandbox.rs:338
+#: apps/help/src/sandbox.rs:181 apps/web/src/sandbox.rs:183
 msgid "The page used too much memory and was stopped."
 msgstr "ページがメモリを使いすぎたため停止しました。"
 
-#: apps/help/src/sandbox.rs:338 apps/web/src/sandbox.rs:340
+#: apps/help/src/sandbox.rs:183 apps/text-editor/src/preview.rs:456
+#: apps/web/src/sandbox.rs:185
 msgid "The process showing this page stopped unexpectedly."
 msgstr "このページを表示しているプロセスが予期せず停止しました。"
 
-#: apps/help/src/sandbox.rs:342 apps/web/src/sandbox.rs:344
+#: apps/help/src/sandbox.rs:187 apps/web/src/sandbox.rs:189
 msgid "Page Crashed"
 msgstr "ページがクラッシュしました"
 
@@ -8666,8 +8667,9 @@ msgid "This help page wants to open “{uri}” in another application."
 msgstr ""
 "このヘルプページは「{uri}」を別のアプリケーションで開こうとしています。"
 
-#: apps/help/src/ui.rs:317 apps/text-editor/src/doc.rs:149
-#: apps/web/src/tab.rs:204 apps/web/src/window.rs:2404
+#: apps/help/src/ui.rs:317 apps/text-editor/src/doc.rs:179
+#: apps/text-editor/src/preview.rs:152 apps/web/src/tab.rs:204
+#: apps/web/src/window.rs:2404
 msgid "_Reload"
 msgstr "再読み込み(_R)"
 
@@ -10960,7 +10962,7 @@ msgstr "マークを確定、選択解除、または閉じる"
 
 #: apps/screenshot/src/annotate/shortcuts.rs:64
 #: apps/screenshot/src/annotate/window.rs:1591
-#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:751
+#: apps/text-editor/src/shortcuts.rs:17 apps/text-editor/src/window.rs:788
 msgid "Save As"
 msgstr "名前を付けて保存"
 
@@ -11028,7 +11030,7 @@ msgstr "線の太さ"
 msgid "Font Size"
 msgstr "フォントサイズ"
 
-#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:49
+#: apps/screenshot/src/annotate/window.rs:416 apps/text-editor/src/window.rs:52
 msgid "Save _As…"
 msgstr "名前を付けて保存(_A)…"
 
@@ -11084,7 +11086,7 @@ msgid "Copied to the clipboard"
 msgstr "クリップボードにコピーしました"
 
 #: apps/screenshot/src/annotate/window.rs:1660
-#: apps/text-editor/src/window.rs:963
+#: apps/text-editor/src/window.rs:1004
 msgid "Save Changes?"
 msgstr "変更を保存しますか?"
 
@@ -17246,7 +17248,7 @@ msgstr "検索バーから前を検索"
 msgid "Close Find Bar"
 msgstr "検索バーを閉じる"
 
-#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:64
+#: apps/terminal/src/shortcuts.rs:56 apps/text-editor/src/shortcuts.rs:65
 msgid "Ctrl + scroll"
 msgstr "Ctrl + スクロール"
 
@@ -17254,7 +17256,7 @@ msgstr "Ctrl + スクロール"
 msgid "A process"
 msgstr "プロセス"
 
-#: apps/terminal/src/window.rs:130 apps/text-editor/src/doc.rs:823
+#: apps/terminal/src/window.rs:130 apps/text-editor/src/doc.rs:988
 msgid "Invalid regular expression"
 msgstr "無効な正規表現"
 
@@ -17327,7 +17329,7 @@ msgstr "リンクを開く(_O)"
 msgid "Copy _Link"
 msgstr "リンクをコピー(_L)"
 
-#: apps/terminal/src/window.rs:743 apps/text-editor/src/window.rs:52
+#: apps/terminal/src/window.rs:743 apps/text-editor/src/window.rs:55
 #: apps/web/src/window.rs:207 apps/web/src/window.rs:248
 msgid "_Find…"
 msgstr "検索(_F)…"
@@ -17409,83 +17411,91 @@ msgstr "メモ帳"
 msgid "text"
 msgstr "テキスト"
 
-#: apps/text-editor/src/app.rs:202 apps/text-editor/src/window.rs:89
-#: apps/text-editor/src/window.rs:174 apps/text-editor/src/window.rs:844
-#: apps/text-editor/src/window.rs:846
+#: apps/text-editor/src/app.rs:203 apps/text-editor/src/window.rs:97
+#: apps/text-editor/src/window.rs:192 apps/text-editor/src/window.rs:881
+#: apps/text-editor/src/window.rs:883
 msgid "Text Editor"
 msgstr "テキストエディター"
 
-#: apps/text-editor/src/app.rs:203
+#: apps/text-editor/src/app.rs:204
 msgid "Edit text files"
 msgstr "テキストファイルを編集します"
 
-#: apps/text-editor/src/app.rs:330
+#: apps/text-editor/src/app.rs:331
 msgid "Zoom {z}%"
 msgstr "ズーム {z}%"
 
-#: apps/text-editor/src/doc.rs:152
+#: apps/text-editor/src/doc.rs:182
 msgid "_Ignore"
 msgstr "無視(_I)"
 
-#: apps/text-editor/src/doc.rs:175
+#: apps/text-editor/src/doc.rs:205
 msgid "_Case Sensitive"
 msgstr "大文字と小文字を区別(_C)"
 
-#: apps/text-editor/src/doc.rs:176
+#: apps/text-editor/src/doc.rs:206
 msgid "Match _Whole Words Only"
 msgstr "単語単位で一致(_W)"
 
-#: apps/text-editor/src/doc.rs:177
+#: apps/text-editor/src/doc.rs:207
 msgid "_Regular Expression"
 msgstr "正規表現(_R)"
 
-#: apps/text-editor/src/doc.rs:183
+#: apps/text-editor/src/doc.rs:213
 msgid "Search Options"
 msgstr "検索オプション"
 
-#: apps/text-editor/src/doc.rs:188 apps/text-editor/src/doc.rs:204
+#: apps/text-editor/src/doc.rs:218 apps/text-editor/src/doc.rs:234
 msgid "Replace"
 msgstr "置換"
 
-#: apps/text-editor/src/doc.rs:208
+#: apps/text-editor/src/doc.rs:238
 msgid "Replace With"
 msgstr "置換後の文字列"
 
-#: apps/text-editor/src/doc.rs:211
+#: apps/text-editor/src/doc.rs:241
 msgid "Replace _All"
 msgstr "すべて置換(_A)"
 
-#: apps/text-editor/src/doc.rs:491
+#: apps/text-editor/src/doc.rs:526
 msgid "New Document {n}"
 msgstr "新しいドキュメント {n}"
 
-#: apps/text-editor/src/doc.rs:498
+#: apps/text-editor/src/doc.rs:533
 msgid "Draft"
 msgstr "下書き"
 
-#: apps/text-editor/src/doc.rs:865
+#: apps/text-editor/src/doc.rs:700
+msgid "“{}” is not a text file"
+msgstr "“{}”はテキストファイルではありません"
+
+#: apps/text-editor/src/doc.rs:705
+msgid "This link can’t be opened from the preview"
+msgstr "このリンクはプレビューからは開けません"
+
+#: apps/text-editor/src/doc.rs:1030
 msgid "Invalid expression"
 msgstr "無効な式"
 
 #. Translators: the current search match, "3 of 12".
-#: apps/text-editor/src/doc.rs:868
+#: apps/text-editor/src/doc.rs:1033
 msgid "{current} of {n}"
 msgstr "{current} / {n}"
 
-#: apps/text-editor/src/doc.rs:961
+#: apps/text-editor/src/doc.rs:1126
 msgid "Replaced {n} occurrence"
 msgid_plural "Replaced {n} occurrences"
 msgstr[0] "{n} 箇所を置換しました"
 
-#: apps/text-editor/src/doc.rs:1135
+#: apps/text-editor/src/doc.rs:1300
 msgid "The file has been deleted from disk. Saving will recreate it."
 msgstr "ファイルはディスクから削除されています。保存すると再作成されます。"
 
-#: apps/text-editor/src/doc.rs:1137
+#: apps/text-editor/src/doc.rs:1302
 msgid "The file has changed on disk."
 msgstr "ディスク上のファイルが変更されました。"
 
-#: apps/text-editor/src/doc.rs:1162
+#: apps/text-editor/src/doc.rs:1327
 msgid "Could not reload: {}"
 msgstr "再読み込みできませんでした: {}"
 
@@ -17578,6 +17588,38 @@ msgstr ""
 "org.gnome.TextEditor の設定スキーマがインストールされていません。変更はエディ"
 "ターを終了するまでしか保持されません。"
 
+#: apps/text-editor/src/preview.rs:149
+msgid "Pictures from the web are not shown"
+msgstr "ウェブ上の画像は表示されていません"
+
+#: apps/text-editor/src/preview.rs:150
+msgid "_Show"
+msgstr "表示(_S)"
+
+#: apps/text-editor/src/preview.rs:305 apps/text-editor/src/preview.rs:317
+msgid "Preview Unavailable"
+msgstr "プレビューを利用できません"
+
+#: apps/text-editor/src/preview.rs:306
+msgid ""
+"The preview is shown only inside WebKit’s sandbox, which this system does "
+"not allow Text Editor to start. See if its AppArmor profile is installed and "
+"loaded."
+msgstr "プレビューは WebKit のサンドボックス内でのみ表示されますが、このシステムではテキストエディターによるサンドボックスの起動が許可されていません。AppArmor プロファイルがインストールされ、読み込まれているか確認してください。"
+
+#: apps/text-editor/src/preview.rs:318
+msgid "This document could not be shown."
+msgstr "このドキュメントを表示できませんでした。"
+
+#: apps/text-editor/src/preview.rs:411 apps/text-editor/src/shortcuts.rs:64
+#: apps/text-editor/src/window.rs:189
+msgid "Markdown Preview"
+msgstr "Markdown プレビュー"
+
+#: apps/text-editor/src/preview.rs:455
+msgid "Preview Stopped"
+msgstr "プレビューが停止しました"
+
 #: apps/text-editor/src/shortcuts.rs:24
 msgid "Tabs"
 msgstr "タブ"
@@ -17590,8 +17632,8 @@ msgstr "インデント"
 msgid "Unindent"
 msgstr "インデント解除"
 
-#: apps/text-editor/src/shortcuts.rs:40 apps/text-editor/src/window.rs:202
-#: apps/text-editor/src/window.rs:222
+#: apps/text-editor/src/shortcuts.rs:40 apps/text-editor/src/window.rs:221
+#: apps/text-editor/src/window.rs:241
 msgid "Go to Line"
 msgstr "行へ移動"
 
@@ -17607,114 +17649,118 @@ msgstr "検索バーから次の一致へ"
 msgid "Previous Match from the Find Bar"
 msgstr "検索バーから前の一致へ"
 
-#: apps/text-editor/src/window.rs:39
+#: apps/text-editor/src/window.rs:42
 msgid "Unsaved Changes"
 msgstr "保存されていない変更"
 
-#: apps/text-editor/src/window.rs:42
+#: apps/text-editor/src/window.rs:45
 msgid "Enter a line number, or line:column"
 msgstr "行番号または 行:列 を入力してください"
 
-#: apps/text-editor/src/window.rs:53
+#: apps/text-editor/src/window.rs:56
 msgid "Find and _Replace…"
 msgstr "検索と置換(_R)…"
 
-#: apps/text-editor/src/window.rs:54
+#: apps/text-editor/src/window.rs:57
 msgid "_Go to Line…"
 msgstr "行へ移動(_G)…"
 
-#: apps/text-editor/src/window.rs:68
+#: apps/text-editor/src/window.rs:60
+msgid "Markdown Pre_view"
+msgstr "Markdown プレビュー(_V)"
+
+#: apps/text-editor/src/window.rs:76
 msgid "_About Text Editor"
 msgstr "テキストエディターについて(_A)"
 
-#: apps/text-editor/src/window.rs:81
+#: apps/text-editor/src/window.rs:89
 msgid "Line Ending"
 msgstr "改行コード"
 
-#: apps/text-editor/src/window.rs:103
+#: apps/text-editor/src/window.rs:111
 msgid "Search documents"
 msgstr "ドキュメントを検索"
 
-#: apps/text-editor/src/window.rs:105
+#: apps/text-editor/src/window.rs:113
 msgid "Search Recent Documents"
 msgstr "最近使ったドキュメントを検索"
 
-#: apps/text-editor/src/window.rs:110
+#: apps/text-editor/src/window.rs:118
 msgid "No Recent Documents"
 msgstr "最近使ったドキュメントはありません"
 
-#: apps/text-editor/src/window.rs:123
+#: apps/text-editor/src/window.rs:131
 msgid "_Browse Files…"
 msgstr "ファイルを参照(_B)…"
 
-#: apps/text-editor/src/window.rs:197
+#: apps/text-editor/src/window.rs:216
 msgid "Line or Line:Column"
 msgstr "行 または 行:列"
 
-#: apps/text-editor/src/window.rs:220
+#: apps/text-editor/src/window.rs:239
 msgid "Ln 1, Col 1"
 msgstr "1 行、1 列"
 
-#: apps/text-editor/src/window.rs:229
+#: apps/text-editor/src/window.rs:248
 msgid "Encoding and Line Ending"
 msgstr "文字コードと改行コード"
 
-#: apps/text-editor/src/window.rs:697
+#: apps/text-editor/src/window.rs:734
 msgid "Could not open “{name}”: {error}"
 msgstr "「{name}」を開けませんでした: {error}"
 
-#: apps/text-editor/src/window.rs:727
+#: apps/text-editor/src/window.rs:764
 msgid "Open Files"
 msgstr "ファイルを開く"
 
-#: apps/text-editor/src/window.rs:780
+#: apps/text-editor/src/window.rs:817
 msgid ""
 "The document could not be saved in its original encoding and was saved as "
 "UTF-8"
 msgstr ""
 "ドキュメントを元の文字コードで保存できなかったため、UTF-8 で保存しました"
 
-#: apps/text-editor/src/window.rs:787
+#: apps/text-editor/src/window.rs:824
 msgid "Could not save “{}”: {}"
 msgstr "「{}」を保存できませんでした: {}"
 
-#: apps/text-editor/src/window.rs:832
+#: apps/text-editor/src/window.rs:869
 msgid "{} ({}) — Text Editor"
 msgstr "{} ({}) — テキストエディター"
 
-#: apps/text-editor/src/window.rs:840
+#: apps/text-editor/src/window.rs:877
 msgid "{} — Text Editor"
 msgstr "{} — テキストエディター"
 
-#: apps/text-editor/src/window.rs:855
+#: apps/text-editor/src/window.rs:892
 msgid "Spaces: {}"
 msgstr "スペース: {}"
 
-#: apps/text-editor/src/window.rs:857
+#: apps/text-editor/src/window.rs:894
 msgid "Tab Width: {}"
 msgstr "タブの幅: {}"
 
-#: apps/text-editor/src/window.rs:864
+#: apps/text-editor/src/window.rs:901
 msgid "Reset Zoom, now {zoom}"
 msgstr "ズームをリセット、現在 {zoom}"
 
-#: apps/text-editor/src/window.rs:869
+#: apps/text-editor/src/window.rs:910
 msgid "Ln {l}, Col {c}"
 msgstr "{l} 行、{c} 列"
 
-#: apps/text-editor/src/window.rs:871
+#: apps/text-editor/src/window.rs:912
 msgid " (BOM)"
 msgstr " (BOM)"
 
-#: apps/text-editor/src/window.rs:957
+#: apps/text-editor/src/window.rs:998
 msgid "Save Changes to “{}”?"
 msgstr "「{}」への変更を保存しますか?"
 
-#: apps/text-editor/src/window.rs:958
+#: apps/text-editor/src/window.rs:999
 msgid "Unsaved changes will be permanently lost."
 msgstr "保存されていない変更は完全に失われます。"
 
-#: apps/text-editor/src/window.rs:964
+#: apps/text-editor/src/window.rs:1005
 msgid ""
 "These documents have unsaved changes:\n"
 "{documents}\n"
@@ -17724,11 +17770,11 @@ msgstr ""
 "{documents}\n"
 "保存されていない変更は完全に失われます。"
 
-#: apps/text-editor/src/window.rs:977
+#: apps/text-editor/src/window.rs:1018
 msgid "_Discard All"
 msgstr "すべて破棄(_D)"
 
-#: apps/text-editor/src/window.rs:982
+#: apps/text-editor/src/window.rs:1023
 msgid "_Save All"
 msgstr "すべて保存(_S)"
 
@@ -19167,7 +19213,7 @@ msgstr "{host} がマイクの使用を求めています"
 msgid "{host} wants to use additional permissions"
 msgstr "{host} が追加の権限の使用を求めています"
 
-#: apps/web/src/sandbox.rs:182
+#: apps/web/src/sandbox.rs:27
 msgid ""
 "{app_name} shows web content only inside WebKit’s sandbox, which needs "
 "unprivileged user namespaces."
@@ -19175,7 +19221,7 @@ msgstr ""
 "{app_name} はウェブコンテンツを WebKit のサンドボックス内でのみ表示します。こ"
 "れには非特権ユーザー名前空間が必要です。"
 
-#: apps/web/src/sandbox.rs:202
+#: apps/web/src/sandbox.rs:47
 msgid ""
 "Creating one failed on this system, so web content cannot be shown safely. "
 "Check your security policy (AppArmor, SELinux, seccomp), then start "
@@ -19185,7 +19231,7 @@ msgstr ""
 "セキュリティポリシー (AppArmor、SELinux、seccomp) を確認してから、{app_name} "
 "を再起動してください。"
 
-#: apps/web/src/sandbox.rs:254
+#: apps/web/src/sandbox.rs:99
 msgid "Web Content Sandbox Unavailable"
 msgstr "ウェブコンテンツのサンドボックスを利用できません"
 

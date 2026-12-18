@@ -200,6 +200,7 @@ apps/text-editor/src/app.rs
 apps/text-editor/src/doc.rs
 apps/text-editor/src/encoding.rs
 apps/text-editor/src/prefs.rs
+apps/text-editor/src/preview.rs
 apps/text-editor/src/shortcuts.rs
 apps/text-editor/src/window.rs
 apps/tour/src/pages.rs

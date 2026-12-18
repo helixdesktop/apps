@@ -20,6 +20,7 @@ pub mod style;
 pub mod test_bus;
 #[doc(hidden)]
 pub mod testing;
+pub mod webkit_sandbox;
 pub mod window_state;
 
 pub use a11y::{

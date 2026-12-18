@@ -3,7 +3,9 @@
 mod app;
 mod doc;
 mod encoding;
+mod markdown;
 mod prefs;
+mod preview;
 mod search;
 mod session;
 mod settings;
@@ -23,6 +25,10 @@ Options:
 
 fn main() -> glib::ExitCode {
     helix_app_common::i18n::init();
+    // Must run before anything starts threads.
+    if let Some(code) = helix_app_common::webkit_sandbox::probe_if_requested() {
+        std::process::exit(code);
+    }
     let mut standalone = false;
     let mut files = Vec::new();
     let mut only_files = false;
