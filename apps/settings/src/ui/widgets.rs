@@ -297,6 +297,11 @@ pub fn preset_combo(
     mark(&row, prefs, key);
     let choices: Rc<std::cell::RefCell<Vec<Choice<i64>>>> = Rc::default();
     let updating = Rc::new(Cell::new(false));
+    // Set while the row saves a pick: GSettings reports the change at
+    // once, inside GTK's notification of the pick, and replacing the row's
+    // model there frees the selection GTK is still notifying from
+    // (apps#231). The row reloads once GTK is done instead.
+    let saving = Rc::new(Cell::new(false));
     let load = {
         let row = row.downgrade();
         let choices = choices.clone();
@@ -307,7 +312,15 @@ pub fn preset_combo(
             let current = get_num(&prefs, key, kind, default as f64) as i64;
             let (list, idx) = values::with_current(presets(), current, custom_label);
             updating.set(true);
-            row.set_model(Some(&string_list(list.iter().map(|c| c.label.clone()))));
+            let same = row.model().is_some()
+                && choices
+                    .borrow()
+                    .iter()
+                    .map(|c| c.value)
+                    .eq(list.iter().map(|c| c.value));
+            if !same {
+                row.set_model(Some(&string_list(list.iter().map(|c| c.label.clone()))));
+            }
             row.set_selected(idx as u32);
             updating.set(false);
             *choices.borrow_mut() = list;
@@ -321,16 +334,28 @@ pub fn preset_combo(
         choices,
         #[strong]
         updating,
+        #[strong]
+        saving,
+        #[strong]
+        load,
         move |r| {
             if updating.get() {
                 return;
             }
-            if let Some(c) = choices.borrow().get(r.selected() as usize) {
-                set_num(&prefs, key, kind, c.value as f64);
+            let value = choices.borrow().get(r.selected() as usize).map(|c| c.value);
+            if let Some(value) = value {
+                saving.set(true);
+                set_num(&prefs, key, kind, value as f64);
+                saving.set(false);
+                glib::idle_add_local_once(load.clone());
             }
         }
     ));
-    watch(prefs, key, load);
+    watch(prefs, key, move || {
+        if !saving.get() {
+            load();
+        }
+    });
     row
 }
 
@@ -546,4 +571,108 @@ pub fn replace_rows(
         group.add(r);
     }
     *rows.borrow_mut() = new;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gtk::gio;
+
+    const SCHEMA: &str = r#"<schemalist><schema id="org.helixdesktop.SettingsTest" path="/org/helixdesktop/settings-test/">
+        <key name="delay" type="u"><default>300</default></key>
+        </schema></schemalist>"#;
+
+    /// The test schema, compiled in a scratch directory, on a memory
+    /// backend; `None` when glib-compile-schemas is unavailable.
+    fn test_prefs() -> Option<Prefs> {
+        let dir =
+            std::env::temp_dir().join(format!("helix-settings-widgets-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join("org.helixdesktop.SettingsTest.gschema.xml"),
+            SCHEMA,
+        )
+        .unwrap();
+        let compiled = std::process::Command::new("glib-compile-schemas")
+            .arg("--strict")
+            .arg(&dir)
+            .status();
+        let source = matches!(compiled, Ok(s) if s.success())
+            .then(|| gio::SettingsSchemaSource::from_directory(&dir, None, false).ok())
+            .flatten();
+        std::fs::remove_dir_all(&dir).ok();
+        let Some(schema) = source.and_then(|s| s.lookup("org.helixdesktop.SettingsTest", false))
+        else {
+            eprintln!("glib-compile-schemas unavailable; skipping");
+            return None;
+        };
+        let backend = gio::memory_settings_backend_new();
+        let settings = gio::Settings::new_full(&schema, Some(&backend), None);
+        Some(Prefs::from_settings(settings))
+    }
+
+    fn presets() -> Vec<Choice<i64>> {
+        [60, 300, 600]
+            .into_iter()
+            .map(|value| Choice {
+                value,
+                label: format!("{value} s"),
+            })
+            .collect()
+    }
+
+    /// Picking a preset saves it; GSettings reports the change at once,
+    /// while the row is still handling the pick (apps#231: this aborted
+    /// with "RefCell already borrowed"). Values set elsewhere show up in
+    /// the row, a non-preset one as an extra entry.
+    #[test]
+    fn preset_combo_saves_and_follows_the_key() {
+        let Some(_display) = helix_app_common::testing::headless_gtk() else {
+            return;
+        };
+        adw::init().unwrap();
+        let Some(prefs) = test_prefs() else {
+            return;
+        };
+        let s = prefs.gsettings().unwrap().clone();
+        let row = preset_combo(
+            &prefs,
+            "delay",
+            Num::U32,
+            300,
+            presets,
+            |v| format!("{v} custom"),
+            "Delay",
+        );
+        assert_eq!(row.selected(), 1);
+
+        row.set_selected(2);
+        assert_eq!(s.uint("delay"), 600);
+        assert_eq!(row.selected(), 2);
+        row.set_selected(0);
+        assert_eq!(s.uint("delay"), 60);
+
+        s.set_uint("delay", 450).unwrap();
+        let labels = |row: &adw::ComboRow| {
+            let model = row.model().unwrap();
+            (0..model.n_items())
+                .map(|i| {
+                    model
+                        .item(i)
+                        .and_downcast::<gtk::StringObject>()
+                        .unwrap()
+                        .string()
+                        .to_string()
+                })
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(labels(&row), ["60 s", "300 s", "450 custom", "600 s"]);
+        assert_eq!(row.selected(), 2);
+        // Picking a preset again drops the extra entry.
+        row.set_selected(3);
+        assert_eq!(s.uint("delay"), 600);
+        while glib::MainContext::default().iteration(false) {}
+        assert_eq!(labels(&row), ["60 s", "300 s", "600 s"]);
+        assert_eq!(row.selected(), 2);
+    }
 }
