@@ -37,6 +37,17 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.0" date="2027-01-01">
+      <description>
+        <p>New features and fixes across the Helix apps.</p>
+        <ul>
+          <li>Settings has a Printers panel</li>
+          <li>Screenshot can draw on, mark up and redact captures</li>
+          <li>Files opens large folders quickly, and creates and extracts archives</li>
+          <li>Text Editor shows a live preview of Markdown files</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.8.0" date="2026-11-21">
       <description>
         <p>The first release of the Helix apps.</p>

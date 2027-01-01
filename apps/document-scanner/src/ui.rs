@@ -921,7 +921,7 @@ impl Win {
             kind,
             color: private.color_mode.resolve(text),
             dpi,
-            paper: (pw > 0 && ph > 0).then(|| (pw as f64 / 10.0, ph as f64 / 10.0)),
+            paper: (pw > 0 && ph > 0).then_some((pw as f64 / 10.0, ph as f64 / 10.0)),
             brightness: self.prefs.get("brightness", 0),
             contrast: self.prefs.get("contrast", 0),
             page_delay_ms: self.prefs.get("page-delay", 1000).clamp(0, 15000) as u32,
