@@ -53,6 +53,8 @@ pub struct Window {
     split: adw::OverlaySplitView,
     tab_view: adw::TabView,
     tabs: RefCell<Vec<(adw::TabPage, Rc<Tab>)>>,
+    /// The clipboard's `changed` handler, removed with the window.
+    clipboard_watch: RefCell<Option<glib::SignalHandlerId>>,
     path_stack: gtk::Stack,
     crumbs: gtk::Box,
     crumbs_scroll: gtk::ScrolledWindow,
@@ -450,6 +452,7 @@ impl Window {
             sidebar: RefCell::default(),
             updating_search: Cell::new(false),
             crumbs_uri: RefCell::default(),
+            clipboard_watch: RefCell::default(),
         });
         let sidebar = Sidebar::new(&win);
         let sidebar_page = adw::ToolbarView::new();
@@ -490,9 +493,24 @@ impl Window {
             }
             glib::Propagation::Proceed
         });
+        // Whatever else takes the clipboard (another app, or Copy
+        // Location) ends the cut or copy Files put there: the dimming
+        // goes (#213). Paste already reads the new owner's content.
+        let weak = Rc::downgrade(self);
+        let id = self.window.clipboard().connect_changed(move |c| {
+            let Some(w) = weak.upgrade() else { return };
+            if w.shared.clipboard.borrow().is_some() && !holds_files_clip(c) {
+                *w.shared.clipboard.borrow_mut() = None;
+                w.cut_changed();
+            }
+        });
+        *self.clipboard_watch.borrow_mut() = Some(id);
         let weak = Rc::downgrade(self);
         self.window.connect_close_request(move |_| {
             if let Some(w) = weak.upgrade() {
+                if let Some(id) = w.clipboard_watch.borrow_mut().take() {
+                    w.window.clipboard().disconnect(id);
+                }
                 if let Some(s) = w.sidebar.borrow_mut().take() {
                     s.shutdown();
                 }
@@ -2280,6 +2298,15 @@ fn expand_tilde(text: &str) -> String {
     }
 }
 
+/// Whether the clipboard still holds files Files put there (from any of
+/// its windows): its own content, with the file list it offers.
+fn holds_files_clip(clipboard: &gdk::Clipboard) -> bool {
+    clipboard.is_local()
+        && clipboard
+            .formats()
+            .contain_mime_type("x-special/gnome-copied-files")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2395,6 +2422,143 @@ mod tests {
             }
         }
         out
+    }
+
+    /// The widgets under `root` that show the cut dimming.
+    fn dimmed(root: &gtk::Widget) -> Vec<gtk::Widget> {
+        let mut out = Vec::new();
+        let mut stack = vec![root.clone()];
+        while let Some(w) = stack.pop() {
+            if w.has_css_class("cut-item") {
+                out.push(w.clone());
+            }
+            let mut child = w.first_child();
+            while let Some(c) = child {
+                child = c.next_sibling();
+                stack.push(c);
+            }
+        }
+        out
+    }
+
+    /// Another owner taking the clipboard ends a cut: the items aren't
+    /// dimmed any more, in place, and Files forgets the cut (#213). Files'
+    /// own Copy keeps its clipboard state. Runs
+    /// [`clipboard_taken_ends_the_cut_child`] in a child process, as GTK
+    /// can be set up once per process.
+    #[test]
+    fn clipboard_taken_ends_the_cut() {
+        let scratch = crate::ops::tests::TempDir::new("clipboard-taken");
+        let mut cmd = std::process::Command::new(std::env::current_exe().unwrap());
+        cmd.args([
+            "--exact",
+            "ui::window::tests::clipboard_taken_ends_the_cut_child",
+        ])
+        .args(["--ignored", "--nocapture"])
+        .env("HELIX_FILES_CLIPBOARD_CHILD", &scratch.0)
+        .env("GSETTINGS_BACKEND", "memory")
+        .env("GDK_DEBUG", "no-portals")
+        .env("GIO_USE_VOLUME_MONITOR", "unix");
+        for (var, dir) in [
+            ("XDG_CONFIG_HOME", "config"),
+            ("XDG_DATA_HOME", "data"),
+            ("XDG_CACHE_HOME", "cache"),
+            ("XDG_STATE_HOME", "state"),
+        ] {
+            std::fs::create_dir_all(scratch.path(dir)).unwrap();
+            cmd.env(var, scratch.path(dir));
+        }
+        assert!(cmd.status().unwrap().success());
+    }
+
+    #[test]
+    #[ignore = "run by clipboard_taken_ends_the_cut"]
+    fn clipboard_taken_ends_the_cut_child() {
+        let Some(root) = std::env::var_os("HELIX_FILES_CLIPBOARD_CHILD") else {
+            return;
+        };
+        let root = std::path::PathBuf::from(root);
+        assert!(root.starts_with(std::env::temp_dir()));
+        let Some(_display) = helix_app_common::testing::headless_gtk() else {
+            return;
+        };
+        adw::init().unwrap();
+        let dir = root.join("folder");
+        std::fs::create_dir_all(&dir).unwrap();
+        for n in ["a.txt", "b.txt", "c.txt"] {
+            std::fs::write(dir.join(n), n).unwrap();
+        }
+        let shared = Rc::new(super::super::Shared {
+            app: adw::Application::builder()
+                .application_id("org.helixdesktop.Files.ClipboardTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build(),
+            prefs: helix_app_common::Prefs::new(super::super::PREFS),
+            window_state: helix_app_common::Prefs::new(super::super::WINDOW_STATE),
+            list_prefs: helix_app_common::Prefs::new(super::super::LIST_VIEW),
+            icon_prefs: helix_app_common::Prefs::new(super::super::ICON_VIEW),
+            chooser_prefs: helix_app_common::Prefs::new(super::super::CHOOSER),
+            clipboard: RefCell::default(),
+            undo: RefCell::default(),
+            windows: RefCell::default(),
+            stars: super::super::starred::Stars::new(),
+        });
+        shared.prefs.set_enum_nick("show-image-thumbnails", "never");
+        shared.app.register(None::<&gio::Cancellable>).unwrap();
+        let w = Window::new(&shared, Some(gio::File::for_path(&dir)), vec![]);
+        w.window.present();
+        let tab = w.current_tab().unwrap();
+        wait_for("the folder", || tab.n_items() == 3);
+        let root: gtk::Widget = w.window.clone().upcast();
+        let select = |names: &[&str]| {
+            let files: Vec<gio::File> = names
+                .iter()
+                .map(|n| gio::File::for_path(dir.join(n)))
+                .collect();
+            tab.select_when_listed(files.clone());
+            wait_for("the selection", || {
+                tab.selected_files().len() == files.len()
+            });
+        };
+        let clip = || {
+            shared
+                .clipboard
+                .borrow()
+                .as_ref()
+                .map(|c| (c.files.len(), c.cut))
+        };
+
+        // Cut two: they are dimmed, and Files' own content keeps its state.
+        select(&["a.txt", "b.txt"]);
+        gio::prelude::ActionGroupExt::activate_action(&w.window, "cut", None);
+        // (The grid's and the list's item widgets both show it.)
+        wait_for("dimmed items", || {
+            helix_app_common::testing::follow_default_size(&w.window);
+            !dimmed(&root).is_empty()
+        });
+        assert_eq!(clip(), Some((2, true)));
+        let cut = dimmed(&root);
+
+        // Another owner: the dimming goes from the same widgets.
+        w.window.clipboard().set_text("copied somewhere else");
+        wait_for("no dimmed items", || dimmed(&root).is_empty());
+        assert_eq!(clip(), None, "the cut is forgotten");
+        for item in &cut {
+            assert!(item.is_ancestor(&root), "an item widget was recreated");
+        }
+
+        // Files' Copy is its own: the state stays.
+        select(&["c.txt"]);
+        gio::prelude::ActionGroupExt::activate_action(&w.window, "copy", None);
+        wait_for("the copy", || clip() == Some((1, false)));
+        let ctx = glib::MainContext::default();
+        let until = Instant::now() + Duration::from_millis(300);
+        while Instant::now() < until {
+            ctx.iteration(false);
+        }
+        assert_eq!(clip(), Some((1, false)), "Files' own copy was dropped");
+        drop(w);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// The item menu and the window's archive actions follow the
