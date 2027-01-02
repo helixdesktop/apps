@@ -183,6 +183,23 @@ fn mark_cut(item: &impl IsA<gtk::Widget>, cut: bool) {
     }
 }
 
+/// How long the folder must be quiet before the listing is checked, and
+/// how long to wait before a second look (#216).
+const STALL_SETTLE_MS: u64 = 1000;
+const STALL_RECHECK_MS: u64 = 2000;
+
+/// A folder listing as tabs use it: monitored from the start (GTK's
+/// default; turning monitoring on after a folder loaded makes GTK drop
+/// every item and load the folder again, so a big folder showed, went
+/// blank and refilled). A location that cannot be monitored just gets no
+/// monitor.
+fn new_dir_list() -> gtk::DirectoryList {
+    let dir_list = gtk::DirectoryList::new(Some(FILE_ATTRS), None::<&gio::File>);
+    dir_list.set_monitored(true);
+    dir_list.set_io_priority(glib::Priority::DEFAULT_IDLE);
+    dir_list
+}
+
 pub struct Tab {
     pub shared: Rc<Shared>,
     win: RefCell<Weak<Window>>,
@@ -194,7 +211,17 @@ pub struct Tab {
     other: adw::Bin,
     location: RefCell<gio::File>,
     pub history: RefCell<History>,
-    dir_list: gtk::DirectoryList,
+    /// The folder's listing. Replaced by a fresh one when GTK's stops
+    /// following the folder (see `check_stall`, #216).
+    dir_list: RefCell<gtk::DirectoryList>,
+    /// Files' own watch on the folder, to notice that stall: the files
+    /// that changed since the last check, the pending check, whether the
+    /// last one found the listing behind, and a fresh listing loading.
+    folder_watch: RefCell<Option<gio::FileMonitor>>,
+    changed_files: RefCell<Vec<gio::File>>,
+    stall_check: RefCell<Option<glib::SourceId>>,
+    stall_suspect: Cell<bool>,
+    fresh_list: RefCell<Option<gtk::DirectoryList>>,
     search_store: gio::ListStore,
     /// Starred: the starred files, read when shown and when the stars
     /// change (`starred_serial` drops late readings).
@@ -234,13 +261,7 @@ impl Tab {
     pub fn new(shared: &Rc<Shared>, win: Weak<Window>, location: &gio::File) -> Rc<Tab> {
         let settings = Rc::new(RefCell::new(shared.view_settings()));
 
-        // Monitored from the start (GTK's default). Turning monitoring on
-        // after a folder loaded makes GTK drop every item and load the
-        // folder again, so a big folder showed, went blank and refilled.
-        // A location that cannot be monitored just gets no monitor.
-        let dir_list = gtk::DirectoryList::new(Some(FILE_ATTRS), None::<&gio::File>);
-        dir_list.set_monitored(true);
-        dir_list.set_io_priority(glib::Priority::DEFAULT_IDLE);
+        let dir_list = new_dir_list();
         let search_store = gio::ListStore::new::<gio::FileInfo>();
         let starred_store = gio::ListStore::new::<gio::FileInfo>();
 
@@ -358,7 +379,12 @@ impl Tab {
             other,
             location: RefCell::new(location.clone()),
             history: RefCell::default(),
-            dir_list,
+            dir_list: RefCell::new(dir_list.clone()),
+            folder_watch: RefCell::default(),
+            changed_files: RefCell::default(),
+            stall_check: RefCell::default(),
+            stall_suspect: Cell::new(false),
+            fresh_list: RefCell::default(),
             search_store,
             starred_store,
             starred_serial: Cell::new(0),
@@ -427,7 +453,7 @@ impl Tab {
     }
 
     pub fn is_loading(&self) -> bool {
-        self.dir_list.is_loading() || self.searching.get() || self.starred_loading.get()
+        self.dir_list().is_loading() || self.searching.get() || self.starred_loading.get()
     }
 
     pub fn is_searching(&self) -> bool {
@@ -437,18 +463,24 @@ impl Tab {
     // ----- signals -----
 
     fn connect_signals(self: &Rc<Self>) {
+        self.watch_list(&self.dir_list());
+        self.connect_other_signals();
+    }
+
+    /// Follows `dl`'s loading and errors (the listing in use).
+    fn watch_list(self: &Rc<Self>, dl: &gtk::DirectoryList) {
         let weak = Rc::downgrade(self);
-        self.dir_list.connect_loading_notify(move |_| {
+        dl.connect_loading_notify(move |_| {
             if let Some(t) = weak.upgrade() {
                 t.update_status();
-                if !t.dir_list.is_loading() {
+                if !t.dir_list().is_loading() {
                     t.select_pending();
                 }
                 t.notify_window();
             }
         });
         let weak = Rc::downgrade(self);
-        self.dir_list.connect_error_notify(move |dl| {
+        dl.connect_error_notify(move |dl| {
             let Some(t) = weak.upgrade() else { return };
             if let Some(err) = dl.error() {
                 if err.matches(gio::IOErrorEnum::NotMounted) && !t.mount_attempted.get() {
@@ -459,6 +491,9 @@ impl Tab {
             }
             t.update_status();
         });
+    }
+
+    fn connect_other_signals(self: &Rc<Self>) {
         let weak = Rc::downgrade(self);
         self.selection
             .connect_items_changed(move |_, pos, _, added| {
@@ -1032,7 +1067,7 @@ impl Tab {
         self.cancel_search_worker();
         self.selected_uris.borrow_mut().clear();
         self.search_text.borrow_mut().clear();
-        self.filter_model.set_model(Some(&self.dir_list));
+        self.filter_model.set_model(Some(&self.dir_list()));
         if record {
             self.history.borrow_mut().visit(&file.uri());
         }
@@ -1041,11 +1076,11 @@ impl Tab {
         self.pending_fresh.set(true);
         self.mount_attempted.set(false);
         if file.uri() == OTHER_LOCATIONS {
-            self.dir_list.set_file(None::<&gio::File>);
+            self.dir_list().set_file(None::<&gio::File>);
             self.build_other_locations();
             self.stack.set_visible_child_name("other");
         } else if file.uri() == STARRED {
-            self.dir_list.set_file(None::<&gio::File>);
+            self.dir_list().set_file(None::<&gio::File>);
             self.starred_store.remove_all();
             self.filter_model.set_model(Some(&self.starred_store));
             self.fill_starred();
@@ -1053,13 +1088,172 @@ impl Tab {
             self.stack
                 .set_visible_child_name(if list_view { "list" } else { "grid" });
         } else {
-            self.dir_list.set_file(Some(file));
+            self.dir_list().set_file(Some(file));
             let list_view = self.settings.borrow().list_view;
             self.stack
                 .set_visible_child_name(if list_view { "list" } else { "grid" });
         }
+        let folder = file.uri() != OTHER_LOCATIONS && file.uri() != STARRED;
+        self.watch_folder(folder.then_some(file));
         self.update_status();
         self.notify_window();
+    }
+
+    // ----- GTK's listing falling behind (#216) -----
+    //
+    // GtkDirectoryList queries each file its folder monitor reports, and
+    // handles the events in order. When the query fails because the file
+    // is already gone (created and deleted again at once: temporary and
+    // lock files, atomic saves, downloads, builds), that event never
+    // becomes ready and every later one waits behind it: the listing
+    // stops following the folder for good, in every folder the list is
+    // used for afterwards (GTK 4.22, gtkdirectorylist.c handle_events).
+    // Only a new list starts clean. So Files watches the folder too, and
+    // when changes have settled and the listing still disagrees with the
+    // disk about the files that changed, twice, it loads the folder again
+    // in a fresh list and shows that once loaded (no blank view).
+
+    /// The listing in use.
+    fn dir_list(&self) -> gtk::DirectoryList {
+        self.dir_list.borrow().clone()
+    }
+
+    /// Watches `folder` (none: the listing isn't a folder's).
+    fn watch_folder(self: &Rc<Self>, folder: Option<&gio::File>) {
+        if let Some(m) = self.folder_watch.borrow_mut().take() {
+            m.cancel();
+        }
+        if let Some(id) = self.stall_check.borrow_mut().take() {
+            id.remove();
+        }
+        self.changed_files.borrow_mut().clear();
+        self.stall_suspect.set(false);
+        *self.fresh_list.borrow_mut() = None;
+        let Some(monitor) = folder.and_then(|f| {
+            f.monitor_directory(
+                gio::FileMonitorFlags::WATCH_MOVES,
+                None::<&gio::Cancellable>,
+            )
+            .ok()
+        }) else {
+            return;
+        };
+        let weak = Rc::downgrade(self);
+        monitor.connect_changed(move |_, file, other, event| {
+            let Some(t) = weak.upgrade() else { return };
+            use gio::FileMonitorEvent as E;
+            let mut changed = t.changed_files.borrow_mut();
+            match event {
+                E::Created | E::MovedIn | E::Deleted | E::MovedOut | E::AttributeChanged => {
+                    changed.push(file.clone())
+                }
+                E::Renamed => {
+                    changed.push(file.clone());
+                    changed.extend(other.cloned());
+                }
+                _ => return,
+            }
+            drop(changed);
+            t.schedule_stall_check(STALL_SETTLE_MS);
+        });
+        *self.folder_watch.borrow_mut() = Some(monitor);
+    }
+
+    /// Checks the listing `ms` after the last change (again if more come).
+    fn schedule_stall_check(self: &Rc<Self>, ms: u64) {
+        if let Some(id) = self.stall_check.borrow_mut().take() {
+            id.remove();
+        }
+        let weak = Rc::downgrade(self);
+        let id = glib::timeout_add_local_once(std::time::Duration::from_millis(ms), move || {
+            if let Some(t) = weak.upgrade() {
+                t.stall_check.borrow_mut().take();
+                t.check_stall();
+            }
+        });
+        *self.stall_check.borrow_mut() = Some(id);
+    }
+
+    /// Whether the listing agrees with the disk about the files that
+    /// changed; a second disagreement in a row means it has stalled.
+    fn check_stall(self: &Rc<Self>) {
+        let dl = self.dir_list();
+        if dl.is_loading() || self.fresh_list.borrow().is_some() {
+            self.schedule_stall_check(STALL_SETTLE_MS);
+            return;
+        }
+        let changed = std::mem::take(&mut *self.changed_files.borrow_mut());
+        let location = self.location();
+        let listed: std::collections::HashSet<String> = (0..dl.n_items())
+            .filter_map(|i| dl.item(i).and_downcast::<gio::FileInfo>())
+            .map(|i| i.name().to_string_lossy().into_owned())
+            .collect();
+        let mut behind: Vec<gio::File> = Vec::new();
+        for file in changed {
+            if !file.parent().is_some_and(|p| p.equal(&location))
+                || behind.iter().any(|f| f.equal(&file))
+            {
+                continue;
+            }
+            let Some(name) = file.basename() else {
+                continue;
+            };
+            let exists = file.query_file_type(
+                gio::FileQueryInfoFlags::NOFOLLOW_SYMLINKS,
+                None::<&gio::Cancellable>,
+            ) != gio::FileType::Unknown;
+            if exists != listed.contains(&*name.to_string_lossy()) {
+                behind.push(file);
+            }
+        }
+        if behind.is_empty() {
+            self.stall_suspect.set(false);
+        } else if !self.stall_suspect.replace(true) {
+            // Maybe only slow: look again.
+            self.changed_files.borrow_mut().extend(behind);
+            self.schedule_stall_check(STALL_RECHECK_MS);
+        } else {
+            self.stall_suspect.set(false);
+            glib::g_info!(
+                "helix-files",
+                "the folder listing stopped following {} ({} changes missing); loading it again",
+                location.uri(),
+                behind.len()
+            );
+            self.replace_dir_list();
+        }
+    }
+
+    /// Loads the folder in a fresh list, shown in place of the stalled one
+    /// once loaded; the selection is kept, and the scroll position.
+    fn replace_dir_list(self: &Rc<Self>) {
+        let location = self.location();
+        let fresh = new_dir_list();
+        let weak = Rc::downgrade(self);
+        let at = location.clone();
+        fresh.connect_loading_notify(move |fresh| {
+            let Some(t) = weak.upgrade() else { return };
+            if fresh.is_loading()
+                || t.fresh_list.borrow().as_ref() != Some(fresh)
+                || !t.location().equal(&at)
+            {
+                return;
+            }
+            t.fresh_list.borrow_mut().take();
+            let old = t.dir_list.replace(fresh.clone());
+            let scroll = t.grid_scroll.vadjustment().value();
+            if t.filter_model.model().as_ref() == Some(old.upcast_ref()) {
+                t.filter_model.set_model(Some(fresh));
+            }
+            t.watch_list(fresh);
+            drop(old);
+            let adjustment = t.grid_scroll.vadjustment();
+            glib::idle_add_local_once(move || adjustment.set_value(scroll));
+            t.update_status();
+            t.notify_window();
+        });
+        fresh.set_file(Some(&location));
+        *self.fresh_list.borrow_mut() = Some(fresh);
     }
 
     /// Reads the starred files (Starred), keeping the rows that stay.
@@ -1131,7 +1325,7 @@ impl Tab {
     pub fn reload(self: &Rc<Self>) {
         let loc = self.location();
         let selected = self.selected_files();
-        self.dir_list.set_file(None::<&gio::File>);
+        self.dir_list().set_file(None::<&gio::File>);
         self.load(&loc, false, selected);
         if !self.search_text.borrow().is_empty() {
             let text = self.search_text.borrow().clone();
@@ -1154,8 +1348,8 @@ impl Tab {
                 match res {
                     Ok(()) => {
                         let loc = t.location();
-                        t.dir_list.set_file(None::<&gio::File>);
-                        t.dir_list.set_file(Some(&loc));
+                        t.dir_list().set_file(None::<&gio::File>);
+                        t.dir_list().set_file(Some(&loc));
                     }
                     Err(e) if e.matches(gio::IOErrorEnum::FailedHandled) => t.update_status(),
                     Err(e) => {
@@ -1190,8 +1384,8 @@ impl Tab {
             return;
         }
         let empty = self.selection.n_items() == 0;
-        if let (Some(err), false) = (self.dir_list.error(), self.is_searching()) {
-            if !self.dir_list.is_loading() {
+        if let (Some(err), false) = (self.dir_list().error(), self.is_searching()) {
+            if !self.dir_list().is_loading() {
                 self.status.set_icon_name(Some("dialog-error-symbolic"));
                 self.status.set_title(tr("Unable to Open Folder"));
                 self.status
@@ -1413,7 +1607,7 @@ impl Tab {
             if self.is_starred() {
                 self.filter_model.set_model(Some(&self.starred_store));
             } else {
-                self.filter_model.set_model(Some(&self.dir_list));
+                self.filter_model.set_model(Some(&self.dir_list()));
             }
             self.update_status();
             self.notify_window();
@@ -1806,6 +2000,107 @@ mod tests {
                 assert_cut(&after, &cut, &when);
             }
         }
+        drop(window);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A file created and deleted again at once makes GTK's listing stop
+    /// following the folder (#216); Files notices and loads the folder
+    /// again in a fresh list, without the view going blank or losing the
+    /// selection, and it follows the folder from then on. Runs
+    /// [`a_stalled_listing_recovers_child`] in a child process, as GTK can
+    /// be set up once per process.
+    #[test]
+    fn a_stalled_listing_recovers() {
+        let status = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "ui::tab::tests::a_stalled_listing_recovers_child",
+            ])
+            .args(["--ignored", "--nocapture"])
+            .env("HELIX_FILES_STALL_CHILD", "1")
+            .env("GSETTINGS_BACKEND", "memory")
+            .env("GDK_DEBUG", "no-portals")
+            .status()
+            .unwrap();
+        assert!(status.success());
+    }
+
+    #[test]
+    #[ignore = "run by a_stalled_listing_recovers"]
+    fn a_stalled_listing_recovers_child() {
+        if std::env::var_os("HELIX_FILES_STALL_CHILD").is_none() {
+            return;
+        }
+        let Some(_display) = headless_gtk() else {
+            return;
+        };
+        adw::init().unwrap();
+        let dir = std::env::temp_dir().join(format!("helix-files-stall-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let shared = Rc::new(Shared {
+            app: adw::Application::builder()
+                .application_id("org.helixdesktop.Files.StallTest")
+                .flags(gio::ApplicationFlags::NON_UNIQUE)
+                .build(),
+            prefs: helix_app_common::Prefs::new(super::super::PREFS),
+            window_state: helix_app_common::Prefs::new(super::super::WINDOW_STATE),
+            list_prefs: helix_app_common::Prefs::new(super::super::LIST_VIEW),
+            icon_prefs: helix_app_common::Prefs::new(super::super::ICON_VIEW),
+            chooser_prefs: helix_app_common::Prefs::new(super::super::CHOOSER),
+            clipboard: RefCell::default(),
+            undo: RefCell::default(),
+            windows: RefCell::default(),
+            stars: super::super::starred::Stars::new(),
+        });
+        let folder = gio::File::for_path(&dir);
+        let tab = Tab::new(&shared, Weak::new(), &folder);
+        tab.settings.borrow_mut().thumbnails = "never".into();
+        tab.load(&folder, false, Vec::new());
+        let window = gtk::Window::builder()
+            .default_width(800)
+            .default_height(600)
+            .child(&tab.root)
+            .build();
+        window.present();
+        let listed = |name: &str| {
+            let dl = tab.dir_list();
+            (0..dl.n_items())
+                .filter_map(|i| dl.item(i).and_downcast::<gio::FileInfo>())
+                .any(|i| i.name().to_str() == Some(name))
+        };
+        wait_for("the folder", || !tab.dir_list().is_loading());
+
+        // Followed as usual, and selected.
+        std::fs::write(dir.join("kept.txt"), "x").unwrap();
+        wait_for("kept.txt", || listed("kept.txt"));
+        tab.select_when_listed(vec![folder.child("kept.txt")]);
+        wait_for("the selection", || tab.selected_files().len() == 1);
+        let first = tab.dir_list();
+
+        // Created and deleted before GTK reads it: GTK's list stalls.
+        for i in 0..20 {
+            let tmp = dir.join(format!(".tmp-{i}"));
+            std::fs::write(&tmp, "x").unwrap();
+            std::fs::remove_file(&tmp).unwrap();
+        }
+        std::fs::write(dir.join("lasting.txt"), "x").unwrap();
+        let blank = Cell::new(false);
+        wait_for("lasting.txt", || {
+            blank.set(blank.get() || tab.n_items() == 0);
+            listed("lasting.txt")
+        });
+        assert!(first != tab.dir_list(), "shown by a fresh list");
+        assert!(!blank.get(), "the view went blank meanwhile");
+        assert_eq!(tab.selected_files().len(), 1, "the selection is kept");
+        assert!(tab.selected_files()[0].equal(&folder.child("kept.txt")));
+
+        // The fresh list follows the folder.
+        std::fs::write(dir.join("after.txt"), "x").unwrap();
+        wait_for("after.txt", || listed("after.txt"));
+        std::fs::remove_file(dir.join("kept.txt")).unwrap();
+        wait_for("kept.txt gone", || !listed("kept.txt"));
         drop(window);
         let _ = std::fs::remove_dir_all(&dir);
     }
