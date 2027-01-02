@@ -142,6 +142,18 @@ fn preedit_and_commit_in_text_fields() {
         }
         run(200);
         ibus.clear();
+        // Laid out before the caret is reported: a widget's place in the
+        // window is known only once it is allocated. GtkText and GtkTextView
+        // report the caret again when allocated, VTE only when the caret
+        // moves or output arrives, so a rectangle VTE reported earlier
+        // stays relative to the window's corner until then (#147). (Being
+        // laid out can focus the field; `clear` came first, so FocusIn is
+        // seen either way.)
+        assert!(
+            wait_for(iterate, || field.widget.width() > 0),
+            "{}: not laid out",
+            field.name
+        );
         let target = match field.widget.clone().downcast::<gtk::ListBox>() {
             Ok(list) => list.row_at_index(0).unwrap().child().unwrap(),
             Err(w) => w,
@@ -212,14 +224,8 @@ fn preedit_and_commit_in_text_fields() {
         wait_for(iterate, || {
             field.widget.width() > 0 && field.widget.height() > 0
         });
-        let mut rect = ibus.cursor(ctx).unwrap();
+        let rect = ibus.cursor(ctx).unwrap();
         let bounds = surface_bounds(&field.widget);
-        if field.widget.is::<vte4::Terminal>() {
-            // VTE reports the caret's y without the terminal's own place
-            // in the window (#147); check x only.
-            rect.1 = bounds.1 as i32;
-            rect.3 = rect.3.min(bounds.3 as i32);
-        }
         assert!(
             inside(rect, bounds),
             "{}: caret {rect:?} outside the field {bounds:?}",
